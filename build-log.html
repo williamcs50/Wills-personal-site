@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rocket Engine Health Orchestrator — Build Log</title>
-  <meta name="description" content="A live build log for the Rocket Engine Health Orchestrator: coupled-fault detection for rocket engines, delivered against a comprehensive seven-phase development plan." />
+  <title>Rocket Engine Health Orchestrator — How It Was Built</title>
+  <meta name="description" content="How the Rocket Engine Health Orchestrator was built: what passed, what failed, and what was dropped across 12 working sessions." />
   <style>
     :root {
       --bg: #16181C; --bg-alt: #1D1F23; --bg-section: #232529;
@@ -191,6 +191,16 @@
     .tour-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .tour-btn.primary:hover { background: var(--link-hover); }
  
+    .seg.missed .seg-fill { background: var(--warn); } .seg.missed .seg-id { color: var(--bg); font-weight: 700; }
+    .status-led.missed { background: var(--warn); } .status-led.dropped { background: var(--faint); opacity: .5; }
+    .phase-tag.missed { color: var(--warn); background: var(--warn-dim); } .phase-tag.dropped { color: var(--faint); background: rgba(255,255,255,.05); }
+    .exit-test.missed { border-color: var(--warn); } .exit-test.missed .lbl { color: var(--warn); }
+    .exit-test.dropped { border-color: var(--faint); }
+    .goal-list { list-style: none; margin: 0; padding: 0; }
+    .goal-list li { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line-soft); font-size: 16px; color: var(--ink-2); }
+    .goal-list .g { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ok); padding-top: 3px; }
+    .goal-list .g.no { color: var(--warn); }
+    .gap-strip .spark { width: 420px; max-width: 100%; height: auto; }
     @media (max-width: 860px) {
       .pb-top { grid-template-columns: 1fr; gap: 26px; }
       .hero-beats { grid-template-columns: 1fr; gap: 24px; }
@@ -218,7 +228,7 @@
         <a class="nav-back" href="index.html"><span>‹</span> Work</a>
         <div class="nav-right">
           <button type="button" class="nav-tour" id="navTour">Guided tour</button>
-          <span class="nav-status"><span class="dot" id="navDot"></span> <span id="navStatusText">SINGLE TARGET TEST — PASS</span></span>
+          <span class="nav-status"><span class="dot" id="navDot"></span> <span id="navStatusText">PROJECT COMPLETE</span></span>
         </div>
       </nav>
     </div>
@@ -227,38 +237,38 @@
   <main>
     <section class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">Mission Control · Build Log</p>
+        <p class="eyebrow">Project complete · How it was built</p>
         <h1>Rocket Engine Health Orchestrator</h1>
         <div class="hero-prose">
           <p class="lede">What's more exciting than engineering economic and rapid access to space — and exploring it for the benefit of humanity? None of that happens without rocket engines that can be designed efficiently and flown reliably.</p>
-          <p class="lede" style="margin-top: 18px; font-style: italic; color: var(--muted);">This page shows how the build log will look. The entries below are sample data — real progress will replace them as development begins.</p>
+          <p class="lede" style="margin-top: 18px; color: var(--muted);">This project is complete. I built it in 12 working sessions from Nov 10 to Nov 25, 2026, and this page looks back at how it went, including the tests that failed. The full daily entries are <a href="https://github.com/williamcs50/rocket-engine-health-orchestrator/blob/main/docs/build-log.md" target="_blank" rel="noopener">on GitHub</a>.</p>
           <div class="hero-beats">
             <div class="beat">
-              <p class="beat-label">What I'm building</p>
-              <p class="beat-text">I wanted to work on that problem, so I'm building a system that reads an engine's sensor channels together to catch coupled, sub-threshold faults a per-channel redline is structurally blind to — the quiet failure behind real engine-test aborts.</p>
+              <p class="beat-label">What I built</p>
+              <p class="beat-text">I wanted to work on that problem, so I built a research prototype that reads an engine's sensor channels together to catch coupled, sub-threshold faults a per-channel redline is structurally blind to. It's trained and tested on synthetic data.</p>
             </div>
             <div class="beat">
-              <p class="beat-label">How I'm running it</p>
-              <p class="beat-text">I also wanted to learn to run a project and stay motivated the whole way — so I built the system that manages this one: nothing is done until it passes a pre-registered test <em>and</em> I can explain it from first principles, a ledger keeps my understanding in step with everything I delegate to AI, and I can see my progress build day by day.</p>
+              <p class="beat-label">How I ran it</p>
+              <p class="beat-text">I wrote each test and its pass bar down before running it, and wrote my predictions down too. A ledger tracked which AI-assisted code I could explain, and the project wasn't done until I could explain all of it.</p>
             </div>
           </div>
           <div class="hero-tour">
-            <button type="button" class="tour-start" id="heroTour"><span class="play">▶</span> Take the 90-second tour</button>
+            <button type="button" class="tour-start" id="heroTour"><span class="play">▶</span> Take the guided tour</button>
           </div>
         </div>
         <div class="progress-band">
           <div class="pb-top">
             <div class="pb-figure">
-              <span class="pb-pct" id="pbPct">0<span class="unit">%</span></span>
-              <span class="pb-cap" id="pbCap">complete</span>
+              <span class="pb-pct" id="pbPct"><span style="color:var(--ok)">✓</span></span>
+              <span class="pb-cap" id="pbCap">project complete</span>
             </div>
             <div class="pb-bars">
               <div class="bar-block">
-                <div class="bar-labels"><span>Progress by phase</span><span class="val" id="phaseNowLab"></span></div>
+                <div class="bar-labels"><span>Outcome by phase</span><span class="val" id="phaseNowLab"></span></div>
                 <div class="seg-bar" id="segBar"></div>
               </div>
               <div class="bar-block">
-                <div class="bar-labels"><span>Schedule · 30-day goal</span><span class="val" id="schedLab"></span></div>
+                <div class="bar-labels"><span>Schedule · two-week plan</span><span class="val" id="schedLab"></span></div>
                 <div class="sched-bar" id="schedBar"><span class="sched-fill" id="schedFill"></span><span class="sched-pace" id="schedPace"></span></div>
               </div>
             </div>
@@ -271,18 +281,29 @@
  
     <section class="section">
       <div class="container">
-        <p class="section-eyebrow">The destination — single target metric</p>
+        <p class="section-eyebrow">The result — faults caught</p>
         <div class="section-intro">
-          <p>Everything above is progress; this is the point of it. A <strong>coupled fault</strong> is one where several sensors each stay inside their own safe limit, but their combination is abnormal — the failure a conventional per-channel redline can't see, because no single channel ever crosses a line.</p>
-          <p>The one number that matters is how many of these the system catches — <em>recall</em> — and it has to do so without crying wolf on clean data. Recall sits near zero through the early phases, when nothing yet can reason across channels, then climbs sharply at P2 as the fusion layer comes online. The dashed line is a false-alarm budget fixed in advance: catching faults only counts while the system stays under it.</p>
+          <p>A <strong>coupled fault</strong> is one where several sensors each stay inside their own safe limit, but their combination is abnormal. A conventional per-channel redline can't see it, because no single channel crosses a line.</p>
+          <p>The number that matters is <em>recall</em>: the share of injected bearing faults caught within 15 seconds of onset. It only counts if healthy runs rarely set off an alarm, so I capped false alarms at 3% for every trained model before testing any of them.</p>
         </div>
         <div class="gap-strip">
           <div class="gap-read">
             <div class="gap-metric"><div class="gm-num" id="recallNum">—</div><p class="gm-lab" id="recallLab">coupled-fault recall</p></div>
             <div class="gap-metric"><div class="gm-num" id="faNum">—</div><p class="gm-lab" id="faLab">false-alarm rate</p></div>
           </div>
-          <svg class="spark" id="spark" viewBox="0 0 240 68" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="spark" id="spark" viewBox="0 0 420 170" role="img" aria-label="Faults caught: 1.2% for the simple baseline on day 4, 11.6% on day 6, 8.1% on day 7, 58.1% on day 8, and 58.0% on the final held-out test on day 10."></svg>
+          <p class="gap-note">Days 4 to 8 were measured on validation data, and day 10 on a held-out test set opened once. Day 4 is a simple statistical baseline, and the rest are the model, averaged over 3 training seeds. The jump on day 8 came from changing how the model's forecast errors were scored, not from changing the model. That version missed the false alarm cap by one healthy run, so I held it back until it passed on new data. On day 9, the older method I had committed to caught 7.3% on a first test set and missed the false alarm cap by one run. A stronger baseline that accounts for the throttle caught 35.0% on the final test, and redlines caught 0%.</p>
         </div>
+      </div>
+    </section>
+ 
+    <section class="section">
+      <div class="container">
+        <p class="section-eyebrow">Definition of done — 6 of 7 met</p>
+        <div class="section-intro">
+          <p>I set these seven goals before writing any code.</p>
+        </div>
+        <ul class="goal-list" id="goalList"></ul>
       </div>
     </section>
  
@@ -290,16 +311,10 @@
       <div class="container">
         <p class="section-eyebrow">The Ledger — black-box debt</p>
         <div class="section-intro">
-          <p>Delegating to AI is fine; not understanding what you delegated is not. Every component is filed as one of three things — built by hand, delegated but explainable on demand, or delegated and <em>not yet understood</em>. That last category is debt, and the rule is simple: it has to trend to zero by the end. If it ever grows, that's the signal to slow down and build the next stretch by hand.</p>
+          <p>Delegating to AI is fine, but not understanding what you delegated is not. I filed every component as built by hand, delegated and explainable, or delegated and <em>not yet understood</em>. That last category is debt.</p>
+          <p>The plan was to clear it at the end of every phase. I didn't manage that: the backlog grew through day 9. I cleared it on day 10 by explaining the whole pipeline without notes, one stage at a time. Doing that turned up a code comment that said the opposite of what the code did, which no test had caught.</p>
         </div>
-        <div class="ledger-grid">
-          <div>
-            <div class="ledger-bar" id="ledgerBar"></div>
-            <div id="ledgerDebtNames"></div>
-            <p class="ledger-caption">The bar is sized by how much of the build sits in each category. Watching the orange shrink is the point.</p>
-          </div>
-          <div class="ledger-key" id="ledgerKey"></div>
-        </div>
+        <div class="ledger-key" id="ledgerKey"></div>
       </div>
     </section>
  
@@ -307,8 +322,8 @@
       <div class="container">
         <p class="section-eyebrow">The climb — P0 → P6</p>
         <div class="section-intro">
-          <p>The build runs as seven phases in a fixed order, each a prerequisite for the next: the per-channel encoder in P1 feeds the fusion layer in P2, which feeds command-awareness in P3, and so on down the line. A slow phase moves the finish date — it doesn't get skipped.</p>
-          <p>Every phase ends in a single pass/fail <strong>exit test written down before the work began</strong>, so "done" is never a judgment call. And every task inside a phase clears two bars, not one: its test passes with captured output, <em>and</em> the work can be explained from first principles. Code I can run but can't account for isn't finished — it's debt. Open any phase to see its tasks and the test that closes it.</p>
+          <p>The plan had seven phases, each ending in an <strong>exit test written down before the work began</strong>. Three of those tests failed the first time. Two of them later passed on new, held-out data, one never did, and one phase was dropped to make room for fixes.</p>
+          <p>Open any phase to see what was built and how its test turned out.</p>
         </div>
         <div class="phase-rail" id="phaseRail"></div>
       </div>
@@ -318,7 +333,7 @@
       <div class="container">
         <p class="section-eyebrow">Decision log — chosen vs. rejected</p>
         <div class="section-intro">
-          <p>A running record of the forks in the road — what was chosen, and what was deliberately rejected. Keeping the rejected option visible is the whole point: it's the difference between "the model works" and "I know why this design, and not the obvious alternative."</p>
+          <p>The main forks in the road: what I chose, what I rejected, and why. The complete list is in the <a href="https://github.com/williamcs50/rocket-engine-health-orchestrator/blob/main/docs/architecture.md#decision-log" target="_blank" rel="noopener">decision log on GitHub</a>.</p>
         </div>
         <div class="decisions" id="decisionLog"></div>
       </div>
@@ -348,147 +363,108 @@
   </div>
  
   <script>
+  // Source: docs/build-log.md, README.md and runs/ in the rocket-engine-health-orchestrator repo.
   const PROGRESS = {
-    startDate: "2026-07-06", currentDay: 11, goalDays: 30, targetLabel: "~Aug 17",
-    targetTest: { lastRun: "PASS", lastRunDay: 11 },
-    gap: { ceiling: 0.02, series: [ {phase:"P0",recall:0.01,fa:0.010},{phase:"P1",recall:0.02,fa:0.011},{phase:"P2",recall:0.89,fa:0.014} ], target: 0.90 },
-    ledger: { hand: 8, expl: 5, debt: 1 },
+    fastTests: 351,
+    gap: { recall: 0.580, fa: "1.4–2.6", series: [
+      {day:"D4",recall:0.012},{day:"D6",recall:0.116},{day:"D7",recall:0.081},{day:"D8",recall:0.581},{day:"D10",recall:0.580} ] },
+    goals: [
+      { met:true,  text:"Beat the redline at catching coupled faults on held-out data, at the same false alarm budget. 58.0% against 0%." },
+      { met:false, text:"Show that seeing the throttle command prevents false alarms. I tested it, and the effect was too small to meet the bar." },
+      { met:true,  text:"Pass the calibration check on held-out healthy runs." },
+      { met:true,  text:"Report how well the named channels match the real fault, framed as relevance and not cause." },
+      { met:true,  text:"Have a demo that replays real runs." },
+      { met:true,  text:"Let anyone reproduce the validation numbers with one command." },
+      { met:true,  text:"Be able to explain every part of the code." }
+    ],
+    ledger: [
+      { sw:"var(--accent)", label:"Built by hand", desc:"The encoder, the attention-based forecaster, the core training loop, the data splits, the first baselines, and the scoring harness." },
+      { sw:"#5A6270", label:"Delegated & explainable", desc:"The engine simulator, confidence calibration, the final scoring method, channel attribution, the test-set lock, and the demo." },
+      { sw:"var(--ok)", label:"Not yet understood · 0", desc:"Cleared on day 10, and still empty when the project closed." }
+    ],
     phases: [
-      { id:"P0", name:"Harness and the Gap", status:"done", pivotal:false,
-        objective:"Build the thin end-to-end pipeline and prove, on our own data, that per-channel limits miss coupled sub-threshold faults.",
-        exit:{text:"Same detector, same data: high recall on single-channel faults, near-zero on the coupled fault — side by side, under the false-alarm ceiling.", passed:true},
-        tasks:[
-          {name:"Clean-signal generator",est:"1d",output:true,explained:true,mode:"hand"},
-          {name:"Command-track generator",est:"0.5d",output:true,explained:true,mode:"delegated"},
-          {name:"Fault injection + labels",est:"1d",output:true,explained:true,mode:"hand"},
-          {name:"Disjoint data splits",est:"0.5d",output:true,explained:true,mode:"delegated"},
-          {name:"Scoring harness",est:"1d",output:true,explained:true,mode:"hand"},
-          {name:"Baseline limit detector",est:"0.5d",output:true,explained:true,mode:"delegated"},
-          {name:"False-alarm budget (pre-registered)",est:"0.5d",output:true,explained:true,mode:"hand"} ] },
-      { id:"P1", name:"Single-Channel Encoder", status:"done", pivotal:false,
-        objective:"Turn one sensor's recent behavior into a compact summary, and detect single-channel faults from it.",
-        exit:{text:"On held-out single-channel faults the encoder never trained on, severity cleanly separates faulted from clean against the labels.", passed:true},
-        tasks:[
-          {name:"Input window + normalization",est:"0.5d",output:true,explained:true,mode:"hand"},
-          {name:"Encoder",est:"1.5d",output:true,explained:true,mode:"hand"},
-          {name:"Training objective",est:"1d",output:true,explained:true,mode:"hand"},
-          {name:"Severity readout",est:"1d",output:true,explained:true,mode:"delegated"} ] },
-      { id:"P2", name:"Combination Layer", status:"active", pivotal:true,
-        objective:"Reason across all channels at once and catch the coupled fault the baseline missed. If it lands, the project is largely de-risked.",
-        exit:{text:"The exact coupled fault the baseline missed in P0 is now caught, its channels named, and clean data stays quiet — same data, same harness.", passed:false},
-        tasks:[
-          {name:"Multi-channel assembly",est:"1d",output:true,explained:true,mode:"hand"},
-          {name:"Negative control — bag-of-channels",est:"0.5d",output:true,explained:true,mode:"delegated"},
-          {name:"Combination layer (attention fusion)",est:"3d",output:true,explained:false,mode:"blackbox"},
-          {name:"Verdict output",est:"1d",output:false,explained:false,mode:"delegated"},
-          {name:"Combination verdict logic",est:"1.5d",output:false,explained:false,mode:"hand"} ] },
-      { id:"P3", name:"Command Awareness", status:"locked", pivotal:false,
-        objective:"Distinguish a normal response to a command from a real fault, so commanded motion stops causing false alarms.",
-        exit:{text:"A commanded transient stays quiet, a real fault during that command still fires, and a command-mimicking fault still fires — all in one scorecard.", passed:false},
-        tasks:[
-          {name:"Command-history input",est:"1d",output:false,explained:false,mode:"hand"},
-          {name:"Command-consultation (cross-attention)",est:"2.5d",output:false,explained:false,mode:"hand"},
-          {name:"Commanded-transient test set",est:"1d",output:false,explained:false,mode:"delegated"},
-          {name:"Command-mimicking fault case",est:"1d",output:false,explained:false,mode:"hand"} ] },
-      { id:"P4", name:"Calibration and Readability", status:"locked", pivotal:false,
-        objective:"Make reported confidence trustworthy and the output legible to an operator under time pressure.",
-        exit:{text:"A reliability plot lines up with reality, a miscalibration score falls under a pre-agreed threshold, and the layout view lights the right region.", passed:false},
-        tasks:[
-          {name:"Calibration data pipeline",est:"0.5d",output:false,explained:false,mode:"delegated"},
-          {name:"Confidence adjustment (temperature scaling)",est:"1.5d",output:false,explained:false,mode:"hand"},
-          {name:"Ranked-contributor output",est:"1d",output:false,explained:false,mode:"delegated"},
-          {name:"Physical-layout view",est:"2d",output:false,explained:false,mode:"delegated"} ] },
-      { id:"P5", name:"Sanctioned Experiment", status:"locked", pivotal:false,
-        objective:"Settle on evidence: is cross-attention over command history enough, or would a small recurrent model do better?",
-        exit:{text:"Both models run on identical held-out data; the winner is chosen strictly by the pre-set rule, numbers recorded — even if the answer is 'no difference.'", passed:false},
-        tasks:[
-          {name:"Alternative model (recurrent challenger)",est:"1.5d",output:false,explained:false,mode:"hand"},
-          {name:"Head-to-head protocol",est:"1d",output:false,explained:false,mode:"delegated"} ] },
-      { id:"P6", name:"Integration and Completion", status:"locked", pivotal:false,
-        objective:"Confirm the whole system works together on data it has never seen, and that every commitment is honored.",
-        exit:{text:"The single target test passes on unseen data with no regressions, and any component can be explained on question.", passed:false},
-        tasks:[
-          {name:"End-to-end run on unseen faults",est:"1d",output:false,explained:false,mode:"hand"},
-          {name:"Regression re-run",est:"0.5d",output:false,explained:false,mode:"delegated"},
-          {name:"Commitment audit",est:"0.5d",output:false,explained:false,mode:"hand"},
-          {name:"Documentation + attribution",est:"1d",output:false,explained:false,mode:"hand"} ] }
+      { id:"P0", name:"Data and Baselines", status:"done", days:"D1–D4",
+        objective:"Build an engine simulator with realistic faults, and prove that redlines miss them.",
+        exit:{label:"passed", text:"The redline missed all 500 faults on validation data. A simple statistical baseline caught 6."},
+        tasks:[ ["Frozen contracts and CI","D1"],["Engine simulator","D2"],["Bearing wear faults and separate data splits","D3"],["Redline and statistical baselines","D4"],["Scoring harness and false alarm budget","D4"] ] },
+      { id:"P1", name:"Channel Encoder", status:"done", days:"D5",
+        objective:"Turn each sensor's recent history into a compact summary, using one shared encoder for all eight channels.",
+        exit:{label:"passed on D6", text:"The full model forecast all seven changing channels better than assuming nothing changes, and its errors rose when a fault was present."},
+        tasks:[ ["Windows and normalization","D5"],["Shared channel encoder","D5"] ] },
+      { id:"P2", name:"Combining the Channels", status:"done", days:"D5–D6",
+        objective:"Use attention to forecast each channel from the others, so a fault shows up as disagreement between them.",
+        exit:{label:"failed first, passed on D10", text:"Gate 1 needed enough faults caught with at most 3% false alarms for every trained model. On day 6 the model caught 11.6%, but two of three seeds had 3.4% false alarms. With the new scoring method it passed on a fresh test set on day 10."},
+        tasks:[ ["Attention fusion and forecaster","D5"],["Hiding each channel's own input","D5"],["Training on 3 seeds","D6"],["Gate 1 evaluation","D6"] ] },
+      { id:"P3", name:"Command Awareness", status:"missed", days:"D7, D12",
+        objective:"Let the model see the throttle, so commanded changes stop causing false alarms.",
+        exit:{label:"not met", text:"On day 7, false alarms near throttle changes barely moved, from 3.2% to 3.1%. A controlled comparison on day 12 found a small effect on every seed, but it fell short of the bar on two of the three."},
+        tasks:[ ["Cross-attention to throttle history","D7"],["Gate 1 rerun, failed again","D7"],["Comparison against models that can't see the throttle","D12"] ] },
+      { id:"P4", name:"Scoring and Calibration", status:"done", days:"D8",
+        objective:"Fix how forecast errors become an alarm, and make the reported confidence mean something.",
+        exit:{label:"failed first, passed on D9 and D10", text:"Calibration missed its 3-point tolerance on validation data for two of three seeds. It then passed on both held-out test sets."},
+        tasks:[ ["Throttle-aware statistical baseline","D8"],["Percentile confidence","D8"],["New scoring method, 8.1% to 58.1% of faults caught","D8"] ] },
+      { id:"P5", name:"Recurrent Model Experiment", status:"dropped", days:"not started",
+        objective:"Compare cross-attention with a small recurrent model for reading the throttle history.",
+        exit:{label:"not run", text:"The plan said that if Gate 1 failed, this would be cut to make time for fixes. It failed, so this was cut."},
+        tasks:[] },
+      { id:"P6", name:"Final Tests and Release", status:"done", days:"D9–D12",
+        objective:"Test on data the model has never seen, then release it so others can check the numbers.",
+        exit:{label:"passed", text:"A fresh copy from GitHub reproduced every validation number exactly. The scoring method I had committed to for the first test set failed by one healthy run on day 9. The new one passed on a second test set on day 10."},
+        tasks:[ ["Test-set lock and first test run","D9"],["Channel attribution","D9"],["Second test run and v1 release","D10"],["False alarm diagnostic, cause not found","D11"],["Demo replaying real runs","D12"] ] }
     ],
     decisions: [
-      { phase:"P2", chose:"Attention over sensor channels — a channel asks which others move with it.", rejected:"Monolithic model over all channels stacked as one vector" },
-      { phase:"P2", chose:"Bag-of-channels negative control run first, to prove the fault needs relational reasoning.", rejected:"Jumping straight to attention and assuming the win meant something" },
-      { phase:"P1", chose:"Learn-normal / flag-deviation objective (reconstruction).", rejected:"Classify-faults supervised head — faults too rare and synthetic" },
-      { phase:"P0", chose:"Pre-registered false-alarm ceiling before any detector is scored.", rejected:"Judging 'clean data stays quiet' by eye after the fact" }
+      { phase:"P0", chose:"Forecast 0.1 seconds ahead.", rejected:"Forecasting the very next sample, which a model can pass by copying the last value" },
+      { phase:"P0", chose:"A 2% false alarm budget, fixed before any model existed.", rejected:"A 5% budget, which makes it too easy to catch more than a redline that never false-alarms" },
+      { phase:"P2", chose:"Hide each channel's own history when scoring it.", rejected:"Letting a channel see itself, since the forecast simply follows a slow drift and misses the fault" },
+      { phase:"P2", chose:"A pass bar with minimum recall and a false alarm cap.", rejected:"\"Beats the redline\", which one lucky catch could pass" },
+      { phase:"P4", chose:"Confidence as a percentile against healthy runs.", rejected:"Temperature scaling, which answers a different question: whether a run is probably faulty" },
+      { phase:"P4", chose:"Hold back the new scoring method after it missed the cap by one run, then test it on fresh data.", rejected:"Adopting it anyway, or adjusting it until it passed" },
+      { phase:"P6", chose:"Name the implicated channels by forecast error.", rejected:"Attention weights, which pointed at the fault no better than on healthy runs" }
     ]
   };
  
   const $ = (id) => document.getElementById(id);
-  const pct = (x) => (x*100).toFixed(x>=0.1?0:1);
-  const isComplete = (t) => t.output && t.explained;
- 
-  function renderNav() {
-    const ok = PROGRESS.targetTest.lastRun === "PASS";
-    $("navStatusText").textContent = `SINGLE TARGET TEST — ${PROGRESS.targetTest.lastRun}`;
-    if (!ok) { $("navDot").style.background = "var(--fail)"; $("navDot").style.animation = "none"; }
-  }
+  const pct = (x) => (x*100).toFixed(1);
  
   function renderProgress() {
-    const all = PROGRESS.phases.flatMap(p => p.tasks);
-    const total = all.length, complete = all.filter(isComplete).length;
-    const overall = Math.round(100 * complete / total);
-    const phasesCleared = PROGRESS.phases.filter(p => p.status === "done").length;
-    const active = PROGRESS.phases.find(p => p.status === "active");
-    const day = PROGRESS.currentDay, goal = PROGRESS.goalDays;
-    $("pbPct").innerHTML = overall + '<span class="unit">%</span>';
-    $("pbCap").innerHTML = `complete · ${complete} of ${total} components verified`;
-    $("segBar").innerHTML = PROGRESS.phases.map(p => {
-      const tot = p.tasks.length, don = p.tasks.filter(isComplete).length;
-      const fill = p.status === "locked" ? 0 : Math.round(100 * don / tot);
-      return `<div class="seg ${p.status}" style="flex:${tot} 1 0" title="${p.id} · ${p.name} — ${don}/${tot} verified"><span class="seg-fill" style="width:${fill}%"></span><span class="seg-id">${p.id}</span></div>`;
-    }).join("");
-    $("phaseNowLab").innerHTML = active ? `on ${active.id} · ${active.name}` : "all phases cleared";
-    const elapsedPct = Math.min(100, Math.round(100 * day / goal));
-    $("schedFill").style.width = overall + "%";
-    $("schedPace").style.left = elapsedPct + "%";
-    const ahead = overall >= elapsedPct;
-    $("schedLab").innerHTML = `day ${day} / ${goal} · ${ahead ? '<span class="ok">ahead of pace</span>' : '<span class="warn">behind pace</span>'} · target ${PROGRESS.targetLabel}`;
+    const met = PROGRESS.goals.filter(g => g.met).length, total = PROGRESS.goals.length;
+    $("pbPct").innerHTML = '<span style="color:var(--ok)">✓</span>';
+    $("pbCap").textContent = "project complete";
+    const word = { done:"passed", missed:"not met", dropped:"dropped" };
+    $("segBar").innerHTML = PROGRESS.phases.map(p =>
+      `<div class="seg ${p.status}" style="flex:1 1 0" title="${p.id} · ${p.name} — ${word[p.status]}"><span class="seg-fill" style="width:${p.status === "dropped" ? 0 : 100}%"></span><span class="seg-id">${p.id}</span></div>`).join("");
+    const n = (st) => PROGRESS.phases.filter(p => p.status === st).length;
+    $("phaseNowLab").textContent = `${n("done")} passed · ${n("missed")} not met · ${n("dropped")} dropped`;
+    $("schedFill").style.width = "100%";
+    $("schedPace").style.display = "none";
+    $("schedLab").innerHTML = '<span class="ok">v1 shipped on time</span> · Nov 23, 2026';
     $("momentum").innerHTML = [
-      { num: `${phasesCleared}<span class="sub"> / 7</span>`, label: "Phases cleared" },
-      { num: `${complete}<span class="sub"> / ${total}</span>`, label: "Components verified" },
-      { num: `${PROGRESS.ledger.debt}`, label: "Black-box debt", cls: "debt" },
-      { num: `${goal - day}<span class="sub"> days</span>`, label: "Left to goal" }
-    ].map(c => `<div class="m-cell"><p class="m-num ${c.cls||''}">${c.num}</p><p class="m-label">${c.label}</p></div>`).join("");
-    $("footerStamp").textContent = "build log · day " + day + " of " + goal;
+      { num: `${pct(PROGRESS.gap.recall)}<span class="sub">%</span>`, label: "Faults caught, vs. 0% for redlines" },
+      { num: `${met}<span class="sub"> of ${total}</span>`, label: "Goals met" },
+      { num: PROGRESS.fastTests, label: "Fast tests passing" },
+      { num: 0, label: "Parts I can't explain" }
+    ].map(c => `<div class="m-cell"><p class="m-num">${c.num}</p><p class="m-label">${c.label}</p></div>`).join("");
+    $("footerStamp").textContent = "completed Nov 25, 2026";
   }
  
   function renderPhases() {
     const rail = $("phaseRail"); rail.innerHTML = "";
+    const tagText = { done:"Passed", missed:"Tested, not met", dropped:"Dropped" };
+    const exitCls = { done:"passed", missed:"missed", dropped:"dropped" };
     PROGRESS.phases.forEach(p => {
-      const total = p.tasks.length, done = p.tasks.filter(isComplete).length;
-      const barPct = Math.round(100*done/total);
-      const openByDefault = p.status === "active";
-      const tag = p.status==="done" ? '<span class="phase-tag done">Cleared</span>'
-                : p.status==="active" ? '<span class="phase-tag active">In progress</span>'
-                : '<span class="phase-tag locked">Locked</span>';
-      const pivotalTag = p.pivotal ? '<span class="phase-tag pivotal-tag">Pivotal</span>' : '';
-      const tasksHTML = p.tasks.map(t => {
-        const c = isComplete(t);
-        const outPill = `<span class="pill ${t.output?'on':''}">${t.output?'✓':'○'} output</span>`;
-        const expPill = `<span class="pill ${t.explained?'on':''}">${t.explained?'✓':'○'} explained</span>`;
-        return `<div class="task ${c?'done':''}"><div class="task-name">${t.name}<span class="task-est">${t.est}</span></div><div class="task-pills">${outPill}${expPill}</div></div>`;
-      }).join("");
-      const exitCls = p.exit.passed ? "exit-test passed" : "exit-test";
-      const exitLbl = p.exit.passed ? "Exit test — passed" : "Exit test — pending";
+      const openByDefault = p.id === "P2";
+      const tasksHTML = p.tasks.map(([name, day]) =>
+        `<div class="task done"><div class="task-name">${name}</div><div class="task-pills"><span class="pill">${day}</span></div></div>`).join("");
       const el = document.createElement("div");
-      el.className = `phase ${p.status}${p.pivotal?' pivotal':''}${openByDefault?' open':''}`;
+      el.className = `phase ${p.status}${openByDefault?' open':''}`;
       el.setAttribute("data-phase", p.id);
       el.innerHTML = `
         <button class="phase-header" aria-expanded="${openByDefault}">
           <span class="phase-id"><span class="status-led ${p.status}"></span>${p.id}</span>
           <span class="phase-body-head"><h3>${p.name}</h3><p class="phase-obj">${p.objective}</p></span>
-          <span class="phase-right">${pivotalTag}${tag}<span class="phase-count">${done}/${total}</span><span class="chev-toggle">›</span></span>
+          <span class="phase-right"><span class="phase-tag ${p.status}">${tagText[p.status]}</span><span class="phase-count">${p.days}</span><span class="chev-toggle">›</span></span>
         </button>
-        <div class="phase-progress"><span style="width:${barPct}%"></span></div>
-        <div class="phase-tasks">${tasksHTML}<div class="${exitCls}"><span class="lbl">${exitLbl}</span><p>${p.exit.text}</p></div></div>`;
+        <div class="phase-tasks">${tasksHTML}<div class="exit-test ${exitCls[p.status]}"><span class="lbl">Exit test — ${p.exit.label}</span><p>${p.exit.text}</p></div></div>`;
       const btn = el.querySelector(".phase-header");
       btn.addEventListener("click", () => { const o = el.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
       rail.appendChild(el);
@@ -497,38 +473,23 @@
  
   function renderGap() {
     const g = PROGRESS.gap;
-    const last = g.series[g.series.length-1];
-    const prev = g.series.length>1 ? g.series[g.series.length-2].recall : 0;
-    const jump = Math.round((last.recall - prev)*100);
-    $("recallNum").innerHTML = pct(last.recall) + '<span class="unit">%</span>';
-    $("recallLab").innerHTML = `coupled-fault recall · <span class="up">▲ ${jump} pts at ${last.phase}</span>`;
-    $("faNum").innerHTML = pct(last.fa) + '<span class="unit">%</span>';
-    const margin = ((g.ceiling-last.fa)*100).toFixed(1);
-    $("faLab").innerHTML = last.fa<=g.ceiling ? `false-alarm rate · <span class="ok">✓ ${margin} pts under ${pct(g.ceiling)}% ceiling</span>` : `false-alarm rate · over ceiling`;
-    const W=240,H=68,pad=7,n=g.series.length;
-    const x=(i)=>pad+(W-2*pad)*(n>1?i/(n-1):0);
-    const y=(v)=>pad+(H-2*pad)*(1-v);
-    let path=""; g.series.forEach((s,i)=>{ path+=(i===0?"M":"L")+x(i).toFixed(1)+" "+y(s.recall).toFixed(1)+" "; });
-    let pts=""; g.series.forEach((s,i)=>{ pts+=`<circle cx="${x(i).toFixed(1)}" cy="${y(s.recall).toFixed(1)}" r="3.2" fill="#2997FF"/>`; });
-    const ceilY=y(g.ceiling).toFixed(1);
-    $("spark").innerHTML = `<line x1="${pad}" y1="${ceilY}" x2="${W-pad}" y2="${ceilY}" stroke="#FFA94D" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/><path d="${path}" fill="none" stroke="#2997FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${pts}`;
+    $("recallNum").innerHTML = pct(g.recall) + '<span class="unit">%</span>';
+    $("recallLab").textContent = "faults caught, final test";
+    $("faNum").innerHTML = g.fa + '<span class="unit">%</span>';
+    $("faLab").innerHTML = 'false alarms · <span class="ok">✓ under the 3% cap</span>';
+    const x = (i) => 30 + i * 90, y = (v) => 140 - v * 185;
+    const path = g.series.map((s,i) => (i ? "L" : "M") + x(i) + " " + y(s.recall).toFixed(1)).join(" ");
+    const text = (tx, ty, fill, t) => `<text x="${tx}" y="${ty}" fill="${fill}" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">${t}</text>`;
+    $("spark").innerHTML = `<line x1="10" y1="140" x2="410" y2="140" stroke="rgba(255,255,255,0.14)"/><path d="${path}" fill="none" stroke="#2997FF" stroke-width="2.2" stroke-linejoin="round"/>` +
+      g.series.map((s,i) => `<circle cx="${x(i)}" cy="${y(s.recall).toFixed(1)}" r="4" fill="#2997FF"/>` + text(s.day === "D7" ? x(i) - 10 : x(i), (y(s.recall) - 11).toFixed(1), "#F5F5F7", pct(s.recall) + "%") + text(x(i), 160, "#98989D", s.day)).join("");
+  }
+ 
+  function renderGoals() {
+    $("goalList").innerHTML = PROGRESS.goals.map(g => `<li><span class="g${g.met?'':' no'}">${g.met?'Met':'Not met'}</span><span>${g.text}</span></li>`).join("");
   }
  
   function renderLedger() {
-    const L = PROGRESS.ledger, total = L.hand+L.expl+L.debt;
-    const seg=(cls,val,label)=>`<div class="ledger-seg ${cls}" style="flex-basis:${(100*val/total).toFixed(1)}%" title="${label}: ${val}">${val||''}</div>`;
-    $("ledgerBar").innerHTML = seg("hand",L.hand,"Built by hand")+seg("expl",L.expl,"Delegated & explainable")+seg("debt",L.debt,"Not yet understood");
-    const debtTasks = PROGRESS.phases.flatMap(p => p.tasks.filter(t => t.mode === "blackbox").map(t => ({ name: t.name, phase: p.id })));
-    if (debtTasks.length > 0) {
-      $("ledgerDebtNames").innerHTML = '<ul class="ledger-debt-list">' + debtTasks.map(d => `<li class="ledger-debt-item"><span class="debt-phase">${d.phase}</span>${d.name}</li>`).join("") + '</ul>';
-    } else {
-      $("ledgerDebtNames").innerHTML = '<p class="ledger-debt-clear">✓ No black-box debt</p>';
-    }
-    const key=[
-      {sw:"var(--accent)",label:"Built by hand",desc:"The substrate — understood from first principles.",n:L.hand},
-      {sw:"#5A6270",label:"Delegated & explainable",desc:"Delegated, but explained in own words on demand.",n:L.expl},
-      {sw:"var(--warn)",label:"Not yet understood",desc:"Black-box debt. Must trend to zero by P6.",n:L.debt} ];
-    $("ledgerKey").innerHTML = key.map(k=>`<div class="ledger-key-item"><span class="ledger-swatch" style="background:${k.sw}"></span><div><span class="k-label">${k.label} · <span class="k-count">${k.n}</span></span><p class="k-desc">${k.desc}</p></div></div>`).join("");
+    $("ledgerKey").innerHTML = PROGRESS.ledger.map(k=>`<div class="ledger-key-item"><span class="ledger-swatch" style="background:${k.sw}"></span><div><span class="k-label">${k.label}</span><p class="k-desc">${k.desc}</p></div></div>`).join("");
   }
  
   function renderDecisions() {
@@ -539,13 +500,13 @@
   // ---- Guided tour ----
   (function () {
     const steps = [
-      { sel: null, title: "This page is the build, in the open", body: "About 90 seconds to see how it works \u2014 the progress, the goal, and the one metric it all comes down to." },
-      { sel: ".pb-top", title: "Where the build stands", body: "Overall completion, progress across the seven phases, and whether the build is ahead of its 30-day schedule. A component only counts once it's both tested and explained." },
-      { sel: ".gap-strip", title: "The number it all comes down to", body: "Coupled-fault recall: catching faults no single sensor reveals, without tripping false alarms. It stays flat, then jumps at P2 when the fusion layer lands." },
-      { sel: ".ledger-bar", title: "Understanding kept honest", body: "Anything delegated to AI but not yet understood is 'debt' here \u2014 the orange slice \u2014 and it has to reach zero before the project is done." },
-      { sel: "#phaseRail .phase:first-child", title: "Seven phases, in order", body: "The work runs as a fixed sequence \u2014 green is cleared, blue is in progress, dim is still locked. Each phase depends on the one before it." },
-      { sel: ".phase.active", scrollBlock: "end", title: "Two ticks, or it isn't done", body: "Inside a phase, every task needs a passing test with captured output AND an explanation from first principles. One without the other doesn't count." },
-      { sel: "#decisionLog", scrollBlock: "end", title: "The roads taken and not taken", body: "Every major fork is logged with what was chosen and what was rejected, so the build is a set of defensible decisions, not just code that happens to work. That's the end of the tour." }
+      { sel: null, title: "How this project was built", body: "A short tour of the results, the plan, and what didn't go as planned." },
+      { sel: ".pb-top", title: "How it ended", body: "The finished system caught 58.0% of faults on the final test, and v1 shipped on the planned date. Green phases passed, orange wasn't met, and gray was dropped." },
+      { sel: ".gap-strip", title: "The number it all comes down to", body: "The share of faults caught. It stayed low until day 8, when changing how errors were scored took it from 8.1% to 58.1%." },
+      { sel: "#goalList", title: "Goals set in advance", body: "All seven were written before any code. The one that wasn't met is listed with the rest." },
+      { sel: "#ledgerKey", title: "Understanding kept honest", body: "AI-assisted code I couldn't yet explain counted as debt. It had to reach zero before the project was done." },
+      { sel: "#phaseRail .phase.open", scrollBlock: "end", title: "What happened in each phase", body: "Each phase lists its work and how its exit test turned out. This one failed first and passed later on new data." },
+      { sel: "#decisionLog", scrollBlock: "end", title: "The roads not taken", body: "The main decisions, with what was rejected and why. That's the end of the tour." }
     ];
     const overlay = $("tourOverlay"), spot = $("tourSpot"), card = $("tourCard");
     let cur = 0, curEl = null;
@@ -621,7 +582,7 @@
     window.addEventListener("resize", () => { if (overlay.classList.contains("on")) place(false); });
   })();
  
-  renderNav(); renderProgress(); renderPhases(); renderGap(); renderLedger(); renderDecisions();
+  renderProgress(); renderPhases(); renderGap(); renderGoals(); renderLedger(); renderDecisions();
   </script>
 </body>
 </html>

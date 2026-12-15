@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Turbofan Predictive Maintenance — William Opyrchal</title>
-  <meta name="description" content="A dual-head Transformer for jet-engine prognostics. I diagnosed a total model collapse to a data problem, not a model problem, rebuilt the data, and derived a cost-weighted operating point." />
+  <meta name="description" content="A dual-head Transformer for jet-engine prognostics. I diagnosed a total model collapse to a data problem, not a model problem, rebuilt the data, and tested the limits of a cost-weighted threshold." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://williamopyrchal.com/turbofan.html" />
   <meta property="og:title" content="Turbofan Predictive Maintenance — Diagnosing a Model Collapse" />
-  <meta property="og:description" content="A dual-head Transformer for jet-engine prognostics. I diagnosed a total model collapse to a data problem, not a model problem, rebuilt the data, and derived a cost-weighted operating point." />
+  <meta property="og:description" content="A dual-head Transformer for jet-engine prognostics. I diagnosed a total model collapse to a data problem, not a model problem, rebuilt the data, and tested the limits of a cost-weighted threshold." />
   <meta property="og:image" content="https://williamopyrchal.com/og-turbofan.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -506,7 +506,7 @@
         <p class="lede">
           A dual-head Transformer that predicts jet engine anomalies and Remaining Useful Life.
           My first model collapsed completely — so I diagnosed why, rebuilt the data it learned
-          from, and tuned the operating point to the real cost of a missed failure.
+          from, and then learned how a good-looking headline number can mislead.
         </p>
         <div class="hero-meta">
           <span><strong>Stack:</strong> Python · PyTorch · Transformers · Flask</span>
@@ -523,7 +523,7 @@
         <div class="prose">
           <p>
             The original goal was a NASA-CMAPSS-inspired predictive maintenance pipeline: synthetic
-            sensor data for 500 jet engines, a Transformer model predicting both <strong>anomaly
+            sensor data for a fleet of jet engines, a Transformer model predicting both <strong>anomaly
             state</strong> and <strong>Remaining Useful Life</strong>, and a live diagnostic
             dashboard. End-to-end, dual-head, multi-task — the architecture that everyone reaches
             for in time-series prognostics.
@@ -749,7 +749,7 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
           </p>
           <ul>
             <li>Loss-function tuning was the wrong tool — the issue was upstream of the model.</li>
-            <li>Cheap baseline checks (logistic regression on raw features) should precede expensive Transformer training. If a linear model can't learn the signal, the Transformer won't either.</li>
+            <li>Cheap baseline checks (logistic regression on raw features) should precede expensive Transformer training. If a linear model finds nothing, check the data before paying for a Transformer.</li>
             <li>The simulator itself is a piece of engineering — not a fixed dataset. Sensor degradation magnitudes, multi-sensor signatures per failure mode, and SNR targets are design decisions, not parameters to crank.</li>
           </ul>
         </div>
@@ -772,9 +772,9 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
             to learn from.
           </p>
           <p>
-            I also replaced the threshold-based labels that never fired with the CMAPSS convention —
-            anomaly defined by RUL proximity (<code>rul ≤ 30</code>) — swapped weighted
-            cross-entropy for focal loss (<code>gamma = 2</code>), and raised the RUL joint-loss
+            The new labels mark the whole degradation window, the <strong>last 30% of each engine's
+            life</strong>, as anomalous, so the labels and the signal finally cover the same cycles. I also
+            swapped weighted cross-entropy for focal loss (<code>gamma = 2</code>), and raised the RUL joint-loss
             weight from <code>0.001</code> to <code>0.1</code> so the regression head actually
             contributed to the objective.
           </p>
@@ -794,27 +794,27 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
         <p class="section-eyebrow">Results · test set</p>
         <h2 style="max-width: 22ch; margin-bottom: 16px;">From total collapse to a working model.</h2>
         <p class="lede" style="max-width: 60ch; margin-bottom: 36px; color: var(--ink-2);">
-          v0.1 predicted "normal" on every window — precision and recall both 0.00. The rebuilt
-          data and model (v0.2.0) learns all five failure modes. v0.2.1 then moves the operating
-          point to the real cost of a miss.
+          v0.1 predicted "normal" on every window — precision and recall both 0.00. With rebuilt
+          data, v0.2.0 learned to spot degradation. These are its results at the default threshold,
+          on 10 simulated engines it never trained on.
         </p>
         <div class="stats">
           <div class="stat">
-            <p class="stat-number">0.9957</p>
-            <p class="stat-label">Anomaly recall at the cost-optimal threshold (v0.2.1) — up from 0.00 in v0.1.</p>
+            <p class="stat-number">0.96</p>
+            <p class="stat-label">Precision. When it raises an alert, it is right 96% of the time.</p>
           </div>
           <div class="stat">
-            <p class="stat-number">13</p>
-            <p class="stat-label">Missed failures on the test set, down from 586 at the default threshold.</p>
+            <p class="stat-number">0.80</p>
+            <p class="stat-label">Recall. It flags 80% of the time windows where an engine is degrading, up from 0.</p>
           </div>
           <div class="stat">
-            <p class="stat-number">−78%</p>
-            <p class="stat-label">Total operating cost (50·FN + FP) versus the default threshold.</p>
+            <p class="stat-number">8.92</p>
+            <p class="stat-label">Typical RUL error in cycles (RMSE), down from 41.72 in v0.1.</p>
           </div>
         </div>
         <p class="prose" style="max-width: 680px; color: var(--muted); font-size: 15px;">
-          RUL regression RMSE: 8.92 cycles (v0.1 collapsed to a near-constant mean at 41.72).
-          The precision-recall curve, confusion matrix, and RUL scatter are live on the dashboard.
+          A simple linear baseline scored about the same on classification (F1 around 0.87 for both).
+          The simulated wear is a smooth ramp, which doesn't need a Transformer to spot.
         </p>
       </div>
     </section>
@@ -827,9 +827,8 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
           <h2 style="margin-bottom: 28px;">Optimizing for the cost of being wrong.</h2>
           <p>
             A working model raised a sharper question: where do you set the decision threshold?
-            v0.2.0 defaulted to <code>argmax</code> (threshold 0.50), which optimizes balanced
-            accuracy. For jet engines that's the wrong objective — a missed failure and a false
-            alarm are not equally bad.
+            v0.2.0 defaulted to <code>argmax</code> (threshold 0.50), which treats a missed failure and
+            a false alarm as equally bad. For jet engines, they aren't.
           </p>
           <p>
             A missed failure can mean an in-flight engine event: aircraft on ground, secondary
@@ -838,19 +837,39 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
             explicit and swept the validation set for the threshold that minimizes expected cost
             (<code>50·FN + FP</code>).
           </p>
+          <p>
+            The sweep picked <code>t* = 0.22</code>. On the test set, missed windows fell from 586 to
+            13, and total cost fell 78%. It looked like a clear win.
+          </p>
+          <h3 style="margin-top: 40px;">What that number hides</h3>
+          <p>
+            Precision fell from 0.96 to <strong>0.33</strong>. At this threshold the model flags 94% of
+            all windows, including 92% of the healthy ones. And the cost it reaches, 6,608, is slightly
+            <em>worse</em> than the 6,500 you would get by <strong>flagging everything, with no model at
+            all</strong>.
+          </p>
           <div class="callout">
             <p>
-              The cost-minimizing operating point was <code>t* = 0.22</code>, not 0.50. Moving
-              there dropped missed failures from 586 to 13 — a 0.4% miss rate — at the deliberate
-              cost of lower precision. Under this cost structure, that trade is correct. That's a
-              97.8% reduction in missed failures on the held-out test set.
+              The 78% saving was real against the default threshold, and meaningless against the
+              simplest alternative. When a miss costs 50 times a false alarm and nearly a third of
+              windows are anomalous, "always alarm" is very hard to beat.
             </p>
           </div>
           <p>
-            The threshold was chosen on validation and evaluated once on the held-out test set —
-            no leakage. The full derivation, including the neighbor check that confirmed
-            <code>t* = 0.22</code> sits in a stable cost basin, is in the pull request that shipped
-            v0.2.1.
+            So I don't count v0.2.1 as a better detector. The method still applies, and where failures
+            are rarer it would pick a more useful threshold. But this test needed an
+            always-alarm baseline from the start.
+          </p>
+          <p>
+            One more limit: the threshold was tuned on engines the model had also trained on. The test
+            engines were kept out of both steps.
+          </p>
+          <h3 style="margin-top: 40px;">The follow-up experiment</h3>
+          <p>
+            I then made the problem harder, with a fainter signal, to see if the Transformer would pull
+            ahead of the linear baseline. I set the bar first: an F1 score of 0.85. It reached
+            <strong>0.82, against 0.80</strong> for the baseline, so the added complexity wasn't justified.
+            The live dashboard shows this later experiment, which is why its numbers differ from the ones above.
           </p>
         </div>
       </div>
@@ -867,8 +886,8 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
               3-layer Transformer encoder, 4 attention heads, 128-dim hidden. Sliding window of
               50 timesteps × 5 sensor channels. Sinusoidal positional encoding, global average
               pooling, dual-head output (anomaly classification + RUL regression). Focal loss on
-              the classifier; MSE on the regressor. A retrieval-augmented Gemini layer turns
-              predictions into human-readable failure-mode hypotheses.
+              the classifier; MSE on the regressor. A Gemini layer combines each prediction with
+              that engine's maintenance logs to suggest a likely failure mode.
             </p>
           </div>
           <div class="stack-categories">
@@ -891,7 +910,7 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
             <div>
               <p class="stack-cat-label">Interpretation</p>
               <ul class="stack-list">
-                <li>RAG-augmented Google Gemini</li>
+                <li>Google Gemini</li>
                 <li>Prompt-engineered structured JSON</li>
                 <li>Failure-mode hypotheses from logs</li>
               </ul>
@@ -923,7 +942,7 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
           <a class="link-card" href="https://williamcs50.github.io/turbofan-predictive-maintenance/" target="_blank" rel="noopener">
             <p class="link-card-label">Demo</p>
             <p class="link-card-title">Live diagnostics dashboard</p>
-            <p class="link-card-meta">Real test metrics — PR curve, confusion matrix, RUL scatter</p>
+            <p class="link-card-meta">The follow-up experiment: PR curve, confusion matrix, RUL scatter</p>
             <span class="arrow">›</span>
           </a>
           <a class="link-card" href="https://github.com/williamcs50/turbofan-predictive-maintenance/blob/main/docs/v0.2-project-log.md" target="_blank" rel="noopener">
@@ -976,8 +995,8 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
   8. Prev / Next pager
 
   CONTENT FOR WILL TO VERIFY:
-  - The numbers in "Key findings" (500:1, 14,662, ~0.003) come from the
-    diagnostic writeup. Confirm.
+  - Results come from the project README and assets/metrics_v021.json.
+    Always-alarm cost = the 6,500 normal test windows x 1.
   - "vib_increase 0.002 on baseline 0.010-0.015" + noise estimate ~0.005 —
     confirm noise floor number against actual data.
   - The plot placeholder needs a real screenshot from

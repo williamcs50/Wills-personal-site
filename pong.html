@@ -636,6 +636,15 @@
     .spine-list li span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; letter-spacing: -0.005em; }
     @media (max-width: 640px) { .spine { grid-template-columns: 1fr; } }
 
+    /* ---------- Gameplay clips ---------- */
+    .clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+    .clip { margin: 0; }
+    .clip video { width: 100%; aspect-ratio: 480 / 630; display: block; border-radius: 10px; border: 1px solid var(--line); background: #16181C; }
+    .clip figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 12px; }
+    .clip figcaption strong { display: block; font-size: 16px; color: var(--ink); }
+    .clip figcaption span { display: block; font-family: var(--mono); font-size: 12px; margin-bottom: 6px; }
+    @media (max-width: 860px) { .clips { grid-template-columns: repeat(2, 1fr); } }
+
     /* ---------- Pong interactive embed (responsive, auto-height) ---------- */
     .pong-stage { position: relative; width: 100%; background: #16181C; }
     .pong-stage iframe { width: 100%; height: 1180px; border: 0; display: block; background: #16181C; transition: height 180ms ease; }
@@ -660,32 +669,49 @@
         <p class="lede">
           In 2013, a single neural network learned to play Atari games from nothing but the
           screen &mdash; the first time deep reinforcement learning worked at that scale, Pong
-          among the games. I&rsquo;m rebuilding that result from the ground up to actually
-          understand how it works: a deep Q-network that learns Pong from raw pixels, hand-built
-          end to end on a 6&nbsp;GB GPU.
+          among the games. I rebuilt that result from the ground up to actually
+          understand how it works: a deep Q-network that learned Pong from raw pixels, hand-built
+          end to end on a 6&nbsp;GB GPU, and now beats the built-in opponent by about 17 points a game.
         </p>
         <div class="hero-meta">
           <span><strong>Stack:</strong> Python &middot; PyTorch &middot; Gymnasium &middot; CUDA</span>
           <span><strong>Period:</strong> 2026</span>
-          <span><strong>Status:</strong> in progress &middot; phase 3 of 5</span>
+          <span><strong>Status:</strong> complete</span>
         </div>
-        <div class="hero-demo">
-          <div class="demo-frame" id="demoFrame">
-            <div class="demo-chrome">
-              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <span class="url">pong from pixels &mdash; interactive</span>
-            </div>
-            <div class="pong-stage">
-              <iframe id="pongFrame" title="Pong from Pixels &mdash; interactive learning concept"
-                      loading="lazy" src="pong-learning-concept.html"></iframe>
-            </div>
-          </div>
-          <p class="plot-caption" style="margin:14px 2px 0;">
-            Drag the slider to train the agent &middot; guided tour &middot; toggle the original sound.
-            Illustrative concept &mdash; representative animation and curve until the real training run&rsquo;s
-            data is dropped in.
-          </p>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY -->
+    <section class="section" id="gameplay">
+      <div class="container">
+        <p class="section-eyebrow">Real gameplay</p>
+        <h2 style="max-width: 22ch; margin-bottom: 18px;">Watch it learn.</h2>
+        <p class="lede" style="max-width: 62ch; color: var(--ink-2);">
+          The same network at four points in training. The agent is the green paddle on the right.
+        </p>
+        <div class="clips">
+          <figure class="clip">
+            <video src="pong-clip-random.mp4" muted loop playsinline controls preload="metadata" aria-label="Gameplay at 0 steps: untrained"></video>
+            <figcaption><strong>Untrained</strong><span>0 steps</span>Loses 21&ndash;0. It never scores a point.</figcaption>
+          </figure>
+          <figure class="clip">
+            <video src="pong-clip-first-rally.mp4" muted loop playsinline controls preload="metadata" aria-label="Gameplay at 600,000 steps: first rallies"></video>
+            <figcaption><strong>First rallies</strong><span>600,000 steps</span>Starts returning the ball, and wins its first points. It still loses this game 21&ndash;3.</figcaption>
+          </figure>
+          <figure class="clip">
+            <video src="pong-clip-winning.mp4" muted loop playsinline controls preload="metadata" aria-label="Gameplay at 2.8 million steps: first winning checkpoint"></video>
+            <figcaption><strong>First winning checkpoint</strong><span>2.8 million steps</span>Wins a close one, 21&ndash;15.</figcaption>
+          </figure>
+          <figure class="clip">
+            <video src="pong-clip-trained.mp4" muted loop playsinline controls preload="metadata" aria-label="Gameplay at 5.4 million steps: best checkpoint"></video>
+            <figcaption><strong>Best checkpoint</strong><span>5.4 million steps</span>Wins 21&ndash;3.</figcaption>
+          </figure>
         </div>
+        <p class="plot-caption" style="margin-top: 22px;">
+          Each clip is 30 seconds of one full game. Three show the end of the first evaluation game.
+          The &ldquo;first rallies&rdquo; clip is from the first game with several returns close together,
+          because most games at that stage had few or none.
+        </p>
       </div>
     </section>
 
@@ -768,18 +794,18 @@
         <div class="prose">
           <h2 style="margin-bottom: 28px;">From 210&times;160 pixels to a move.</h2>
           <p>
-            Each Atari frame arrives as a 210&times;160 colour image. It&rsquo;s converted to
+            Each Atari frame arrives as a 210&times;160 color image. It&rsquo;s converted to
             grayscale, downsampled to 84&times;84, and the last four frames are stacked so the
-            network can see motion &mdash; which way the ball is travelling, and how fast. That
+            network can see motion &mdash; which way the ball is traveling, and how fast. That
             stack is the only input. There is no score feed, no ball coordinates, no hand-built
             features.
           </p>
           <p>
             A small convolutional network maps that 84&times;84&times;4 stack to one value per
-            action &mdash; the expected return, or <em>Q-value</em>, of moving up, staying, or moving
-            down. The agent mostly takes the highest-value action and occasionally explores at
+            action &mdash; the expected return, or <em>Q-value</em>, of each of Pong&rsquo;s six joystick
+            actions, which come down to moving up, staying, or moving down. The agent mostly takes the highest-value action and occasionally explores at
             random. Each transition is stored; minibatches are replayed to break correlation; and a
-            slowly-updated copy of the network (the <strong>target network</strong>) provides a
+            periodically updated copy of the network (the <strong>target network</strong>) provides a
             stable learning signal:
           </p>
           <div class="code-block"><span class="comment"># one gradient step (Deep Q-learning)</span>
@@ -804,10 +830,28 @@ loss.backward(); opt.step()                       <span class="comment"># SGD on
         <p class="section-eyebrow">The interface</p>
         <h2 style="max-width: 22ch; margin-bottom: 18px;">One playhead, the whole story.</h2>
         <p class="lede" style="max-width: 64ch; color: var(--ink-2); margin-bottom: 36px;">
-          The demo above is a single control &mdash; how much the agent has trained &mdash; wired to
+          This demo is a single control &mdash; how much the agent has trained &mdash; wired to
           everything at once, so the abstract idea of &ldquo;learning&rdquo; becomes something you can
           watch and hear.
         </p>
+        <div style="margin-bottom: 48px;">
+          <div class="demo-frame" id="demoFrame">
+            <div class="demo-chrome">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="url">pong from pixels &mdash; interactive</span>
+            </div>
+            <div class="pong-stage">
+              <iframe id="pongFrame" title="Pong from Pixels &mdash; interactive learning concept"
+                      loading="lazy" src="pong-learning-concept.html"></iframe>
+            </div>
+          </div>
+          <p class="plot-caption" style="margin:14px 2px 0;">
+            Drag the slider to train the agent &middot; guided tour &middot; toggle the original sound.
+            The demo is an illustrative concept, with a representative animation and curve.
+            For the real agent, see the
+            <a href="#gameplay">recorded gameplay</a> and <a href="#results">results</a>.
+          </p>
+        </div>
         <div class="ui-beats">
           <div class="ui-beat">
             <p class="bn">01</p>
@@ -848,10 +892,10 @@ loss.backward(); opt.step()                       <span class="comment"># SGD on
         </div>
         <div class="prose" style="margin-top: 8px;">
           <p>
-            Everything in the demo is currently <strong>representative</strong> &mdash; a stand-in curve
-            and a hand-tuned agent &mdash; clearly labelled as such. The shipped version swaps in the
-            real per-episode reward log and recorded gameplay at each training checkpoint, so the
-            playhead scrubs between snapshots of the actual agent.
+            Everything in the demo is <strong>representative</strong> &mdash; a stand-in curve
+            and a hand-tuned agent &mdash; and labeled as such. Recorded gameplay is
+            <a href="#gameplay">above</a>, and the full reward logs are in the
+            <a href="https://github.com/williamcs50/pong-from-pixels/tree/main/docs/runs/run-02" target="_blank" rel="noopener">repository</a>.
           </p>
         </div>
       </div>
@@ -864,38 +908,69 @@ loss.backward(); opt.step()                       <span class="comment"># SGD on
         <div class="prose">
           <h2 style="margin-bottom: 28px;">Four-hour Saturdays, floor and aspiration.</h2>
           <p>
-            The project runs on a fixed cadence: one four-hour block a week. Each session is
-            pre-registered with two targets written down before it starts &mdash; a <strong>floor</strong>
+            Most of the project ran on a fixed cadence: one four-hour block a week. Each session was
+            pre-registered with two targets written down before it started &mdash; a <strong>floor</strong>
             (what must be true by the end) and an <strong>aspiration</strong> (the stretch). Writing
             both down in advance is the point: a missed aspiration isn&rsquo;t failure, it&rsquo;s
             information about where the estimate was wrong.
           </p>
           <p>
-            Three of the five phases are done &mdash; kickoff, architecture, and the core build (network,
-            replay buffer, agent, and training loop, all assembled and running). The next phase is
-            training and diagnosis: getting it to actually converge, and being honest about what that
-            takes. Shipping the finished page is the last.
+            The training runs got the same treatment. I committed each run&rsquo;s predictions before
+            launching it, so they could be proven wrong, and several were.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- WHAT'S LEFT -->
-    <section class="section">
-      <div class="container-narrow">
-        <p class="section-eyebrow">What&rsquo;s left</p>
-        <div class="prose">
-          <h2 style="margin-bottom: 28px;">Get it to convergence &mdash; then tell the truth about how.</h2>
+    <!-- RESULTS -->
+    <section class="section" id="results">
+      <div class="container">
+        <p class="section-eyebrow">Results</p>
+        <h2 style="max-width: 22ch; margin-bottom: 16px;">It learned to win. The first run didn&rsquo;t.</h2>
+        <p class="lede" style="max-width: 60ch; margin-bottom: 36px; color: var(--ink-2);">
+          Run 2 trained for 6 million steps in 6.88 hours on the RTX&nbsp;2060. A game&rsquo;s score runs
+          from &minus;21 to +21, and anything above 0 beats the built-in opponent.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat-number">+16.97</p>
+            <p class="stat-label">Best checkpoint&rsquo;s average score over 100 evaluation games, up from &minus;20.98 untrained.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">&minus;1.63</p>
+            <p class="stat-label">Best checkpoint from Run 1, which stopped at 2 million steps without beating the opponent.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">6.88 h</p>
+            <p class="stat-label">Training time for Run 2 on one 6&nbsp;GB consumer GPU.</p>
+          </div>
+        </div>
+        <div class="prose" style="max-width: 680px;">
+          <h3>Run 1: not enough steps</h3>
+          <p>
+            I predicted the agent would break even before 1.2 million steps. It never did. But its
+            training score was still climbing when the run ended, which pointed to too little
+            training rather than a broken setup. So Run 2 kept the same settings and ran three
+            times as long.
+          </p>
+          <h3>Run 2: a win, and another wrong prediction</h3>
+          <p>
+            I predicted the training average would cross 0 before 2.3 million steps. It crossed at
+            about 2.72 million. I had assumed Run 2 would retrace Run 1, since the settings and
+            random seed were identical. At 2 million steps the two were 11 points apart:
+            <strong>on this hardware, a fixed seed doesn&rsquo;t reproduce a run.</strong>
+          </p>
+          <h3>What else the logs showed</h3>
           <ul>
-            <li>Train the agent until it reliably beats the built-in opponent, on the 6&nbsp;GB card.</li>
-            <li>Log per-episode reward to disk, so the real learning curve replaces the representative one.</li>
-            <li>Checkpoint the model at milestones &mdash; random, first rally, breakthrough, trained &mdash;
-              and record a short gameplay clip at each, so the demo&rsquo;s slider scrubs through real footage.</li>
-            <li>Instrument the internals: Q-value drift, the &epsilon; schedule, replay dynamics, plus
-              wall-clock, VRAM, and GPU temperature per run.</li>
-            <li>Write up what actually worked and what didn&rsquo;t &mdash; including the dead ends, which are
-              the part most write-ups quietly drop.</li>
+            <li><strong>The last checkpoint isn&rsquo;t the best one.</strong> The peak came at 5.4 million steps. The final checkpoint scored +12.60.</li>
+            <li><strong>Training scores flatter the agent.</strong> The run finished at +16.80 in training, but that same final network scored +12.60 in evaluation.</li>
+            <li><strong>The GPU wasn&rsquo;t the bottleneck.</strong> It never passed 42% utilization. The limit was on the CPU side, running the game and the Python loop.</li>
+            <li><strong>I missed my stretch goal.</strong> I was aiming for +18.</li>
           </ul>
+          <p>
+            This is one successful run. I haven&rsquo;t measured how much the final score would vary
+            if I trained it again.
+          </p>
         </div>
       </div>
     </section>
@@ -966,9 +1041,15 @@ loss.backward(); opt.step()                       <span class="comment"># SGD on
             <p class="link-card-meta">Source &mdash; network, replay buffer, agent, and training loop</p>
             <span class="arrow">&rsaquo;</span>
           </a>
+          <a class="link-card" href="https://github.com/williamcs50/pong-from-pixels/blob/main/docs/runs/run-02.md" target="_blank" rel="noopener">
+            <p class="link-card-label">Writeup</p>
+            <p class="link-card-title">Run 2 report</p>
+            <p class="link-card-meta">Predictions, full results, and limitations</p>
+            <span class="arrow">&rsaquo;</span>
+          </a>
           <a class="link-card" href="https://github.com/williamcs50/pong-from-pixels/blob/main/docs/sessions.md" target="_blank" rel="noopener">
             <p class="link-card-label">Build log</p>
-            <p class="link-card-title">Saturday-by-Saturday</p>
+            <p class="link-card-title">Session by session</p>
             <p class="link-card-meta">Each session&rsquo;s pre-registered floor and aspiration, and how it went</p>
             <span class="arrow">&rsaquo;</span>
           </a>
@@ -1002,7 +1083,7 @@ loss.backward(); opt.step()                       <span class="comment"># SGD on
   PONG FROM PIXELS — CASE STUDY (project 05)
   ============================================================================
   Built on the canonical turbofan.html template (same head/CSS), cloned via
-  orchestrator-case-study.html. Hero embeds pong-learning-concept.html in a
+  orchestrator-case-study.html. The interface section embeds pong-learning-concept.html in a
   responsive, auto-height iframe (it posts its content height to this page).
 
   HONEST-HOMAGE GUARDRAILS (kept):
@@ -1018,11 +1099,21 @@ loss.backward(); opt.step()                       <span class="comment"># SGD on
   - feynman-blackboard.jpg (the "What I cannot create..." photo) is referenced in
     the Why-Pong section and must be hosted alongside the page. Confirm usage
     rights / add a photographer credit if required before publishing.
-  - The interactive is representative until Phase-4 training: swap in the real
-    per-episode reward CSV and recorded checkpoint clips (see "What's left").
-  - "Phase 3 of 5" status: keep in sync with the build log as phases complete.
+  - The interactive is still representative. The pong-clip-*.mp4 files are real,
+    copied from docs/runs/run-02/clips in the project repo.
   -->
   <script>
+    // Play each clip only while it's on screen, and never for reduced motion.
+    (function () {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.play().catch(function () {}); } else { en.target.pause(); }
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.clip video').forEach(function (v) { io.observe(v); });
+    })();
+
     // Auto-size the embedded interactive to its content height.
     (function () {
       var f = document.getElementById('pongFrame');

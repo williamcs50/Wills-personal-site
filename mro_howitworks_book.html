@@ -317,6 +317,7 @@ td code{font-size:.83em}
     <a class="mrail-item" href="#ch-19"><span class="rn">19</span><span class="rt">What It Claims</span></a>
     <a class="mrail-item" href="#ch-20"><span class="rn">20</span><span class="rt">Presenting</span></a>
     <a class="mrail-item" href="#ch-21"><span class="rn">21</span><span class="rt">Commitments</span></a>
+    <a class="mrail-item" href="#ch-22"><span class="rn">22</span><span class="rt">Results</span></a>
   </div>
 </nav>
 <button class="mrail-toggle" id="mrail-toggle" aria-label="Open chapter navigation">≡</button>
@@ -326,10 +327,10 @@ td code{font-size:.83em}
 <section class="plate cover" aria-label="Cover">
   <div class="cover-inner">
     <div class="cover-text">
-      <span class="eyebrow">Engineering case study · living document</span>
+      <span class="eyebrow">Engineering case study</span>
       <h1>The Manufacturing Reality Orchestrator</h1>
-      <p class="sub">How It Works — a ground-up account of a model that reads four planning systems together, catching a disturbance that lives only in the combination and surfaces where its cause isn't.</p>
-      <div class="meta"><span><b>William Opyrchal</b></span><span>2026 · in active development</span><span>Python · PyTorch · Transformers · Three.js</span></div>
+      <p class="sub">How It Works — a ground-up account of a system that reads four planning systems together, catching a disturbance that lives only in the combination and surfaces where its cause isn't.</p>
+      <div class="meta"><span><b>William Opyrchal</b></span><span>2026 · project complete</span><span>Python · PyTorch · Transformers · Three.js</span></div>
     </div>
     <div class="cover-ring"><svg id="ring-cover" viewBox="0 0 1000 1000" aria-label="Advisory ring showing the SN-9 cross-system signature"></svg></div>
   </div>
@@ -343,7 +344,7 @@ td code{font-size:.83em}
   <p class="sub">How It Works — a ground-up explanation, assuming no prior knowledge.</p>
   <div class="ornament"><span class="d"></span></div>
   <svg class="title-ring" id="ring-title" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-  <p class="imprint"><b>William Opyrchal</b><br>2026 · in active development<br>A living document, revised as the project develops.</p>
+  <p class="imprint"><b>William Opyrchal</b><br>2026 · project complete<br>Revised to match the finished system and its results.</p>
 </section>
 
 <nav class="toc-page" id="toc" aria-label="Table of contents">
@@ -373,7 +374,8 @@ td code{font-size:.83em}
   <li><span class="n">18</span><a href="#ch-18">Calibration</a><span class="lead"></span><span class="f">18</span></li>
   <li><span class="n">19</span><a href="#ch-19">What the Output Claims</a><span class="lead"></span><span class="f">19</span></li>
   <li><span class="n">20</span><a href="#ch-20">Presenting the Advisory</a><span class="lead"></span><span class="f">20</span></li>
-  <li><span class="n">21</span><a href="#ch-21">The Commitments</a><span class="lead"></span><span class="f">21</span></li></ol>
+  <li><span class="n">21</span><a href="#ch-21">The Commitments</a><span class="lead"></span><span class="f">21</span></li>
+  <li><span class="n">22</span><a href="#ch-22">The Results</a><span class="lead"></span><span class="f">22</span></li></ol>
   <p class="prow">End Matter</p>
   <ol><li><span class="n">—</span><a href="#glossary">Glossary</a><span class="lead"></span><span class="f">·</span></li>
   <li><span class="n">—</span><a href="#open-items">Open Items</a><span class="lead"></span><span class="f">·</span></li></ol>
@@ -409,7 +411,7 @@ td code{font-size:.83em}
 <p>A rocket factory runs on a stack of planning systems. A <strong>PLM</strong> system holds the evolving design. An <strong>ERP/MRP</strong> holds the plan — what is ordered, what is due, what the lead times are. An <strong>MES</strong> holds what the floor is actually doing. A <strong>procedures</strong> system holds which qualifications and requalifications run when. Each is a system of record: a database of what one part of the world is believed to be.</p>
 <p>The standard way to watch such a stack is one screen at a time. Each system has its own dashboard, internally consistent with its own data, each value inside its own acceptable range. This is simple, fast, and it catches any problem severe enough to push one number out of bounds on one screen.</p>
 <p>It has one structural blind spot. Some problems never push a single system's number out of range. They appear as a small, coordinated drift across <em>several</em> systems — engineering change orders running a little hot, a supplier's deliveries scattering a little wider, a machine's cycle time creeping up a few percent — each comfortably inside its own normal band, but <em>together</em>, and <em>in sequence</em>, forming a pattern that does not belong. This is a <strong>cross-system, sub-threshold disturbance</strong>: <em>cross-system</em> because the evidence is spread across systems that don't talk to each other, <em>sub-threshold</em> because nothing crosses a limit.</p>
-<p>A per-system dashboard cannot catch this, and not by accident: it never compares systems to each other over time, so a disturbance that exists only <em>in the combination</em> is invisible to it by construction. Worse than a redline's blind spot, because there are four systems and the drift <em>moves</em> between them.</p>
+<p>A per-system dashboard cannot catch this, and not by accident: it never compares systems to each other over time, so a disturbance that exists only <em>in the combination</em> is invisible to it by construction. Worse than a redline's blind spot, because there are four systems and the drift <em>moves</em> between them. "Cannot" is a little strong: in testing, a dashboard still caught about a third of slips (<a class="xref" href="#ch-22">Ch. 22</a>).</p>
 <p class="callout">The failure is only legible when the four systems are read together, in sequence — which is exactly what no single planning screen is built to do.</p>
 <p>Catching that class of disturbance — early, while every dashboard still reads green — is the entire purpose of this project. Everything that follows is the construction of a system that does it: first the plant and the data it learns from (<a class="xref" href="#part-2">Part II</a>), then the model that learns (<a class="xref" href="#part-3">Part III</a>), then how its output is made honest and usable (<a class="xref" href="#part-4">Part IV</a>).</p>
 
@@ -426,10 +428,10 @@ td code{font-size:.83em}
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The idea is to add one advisory layer over the existing stack. It changes nothing the planners rely on and has no authority over the schedule. It reads the four systems <em>together, over time</em>, and does two things from a <strong>single trained model</strong>.</p>
+<p>The idea is to add one advisory layer over the existing stack. It changes nothing the planners rely on and has no authority over the schedule. It reads the systems <em>together, over time</em>, and does two things with a <strong>single trained model</strong>.</p>
 <p>First, a <strong>forward</strong> output: a learned early flag that a stage is developing the shape of stages that later slipped — a schedule slip predicted from the factory's own internal, cross-system operating signals, before it surfaces on any dashboard (<a class="xref" href="#ch-12">Ch. 12</a>).</p>
-<p>Second, a <strong>backward</strong> output: an explanation of what that prediction rests on, obtained by input attribution over the same model — the upstream signature that appears to drive the flag, offered as a candidate for a human to investigate (<a class="xref" href="#ch-13">Ch. 13</a>).</p>
-<p class="callout">Two outputs, one model — one looking forward, one looking backward — and they come from the same place.</p>
+<p>Second, a <strong>backward</strong> output: an explanation of what that prediction rests on, obtained by input attribution over the same model — which signals it leaned on, offered as a starting point for a human to investigate (<a class="xref" href="#ch-13">Ch. 13</a>).</p>
+<p class="callout">Two outputs, one model — one looking forward, one looking backward — with simpler rules around it to check each flag and look for related cost.</p>
 <p>Two design commitments run through everything after this. The system is <strong>advisory</strong>: it surfaces hypotheses a human would not otherwise see; it does not make the call (<a class="xref" href="#ch-19">Ch. 19</a>). And its honesty is <strong>structural</strong>: which work is learned and which is deterministic bookkeeping, whether a signal is importance or cause — these distinctions are kept visible rather than blurred into one undifferentiated "AI" (<a class="xref" href="#ch-14">Ch. 14</a>, <a class="xref" href="#ch-19">Ch. 19</a>).</p>
 
 </div>
@@ -470,7 +472,7 @@ td code{font-size:.83em}
 <p>Two things are needed to build the detector: examples of normal operation across the four systems, and the exact cross-system disturbances we mean to catch, each labeled by what actually happened. Real production data of this kind, cleanly labeled, is not available to a prototype — so we simulate.</p>
 <p>The <strong>generator</strong> is a small model of the four systems' streams. A disturbance is injected at the <em>root</em>, and the propagation and its downstream surfacing emerge through the model's own couplings rather than being drawn in by hand (<a class="xref" href="#ch-07">Ch. 07</a>).</p>
 <p class="note"><span class="nl">Note</span>The generator is a <strong>process model written as code</strong> — relationships between the four systems, run forward to produce plausible records. It is <em>not</em> a language model inventing numbers. The couplings between systems are consequences of the model's structure, not decoration added by hand — which is the whole reason a disturbance injected at one point can surface somewhere else on its own.</p>
-<p>The seam is kept clean: synthetic streams and a real feed would present the model the same interface, so the concept can be shown honestly without claiming a trained result it does not have. The honest limits of leaning on synthetic data — that the model might learn a quirk of the generator rather than a real pattern — are stated plainly later (<a class="xref" href="#ch-15">Ch. 15</a>).</p>
+<p>The seam is kept clean: synthetic streams and a real feed would present the model the same interface, so every result here is a result on synthetic data, and says nothing yet about a real factory. The honest limits of leaning on synthetic data — that the model might learn a quirk of the generator rather than a real pattern — are stated plainly later (<a class="xref" href="#ch-15">Ch. 15</a>).</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-02"><span class="n">Previous</span>← 02 · The Idea</a><a href="#ch-04"><span class="n">Next</span>04 · The Four Systems →</a></div>
@@ -485,16 +487,16 @@ td code{font-size:.83em}
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The stack modeled here mirrors a real orbital-manufacturing environment. Four systems, read together as one sequence, with two different <em>kinds</em> of signal in them.</p>
+<p>The stack is modeled on the kinds of systems a rocket factory runs. There are four, and they play two different <em>roles</em>: three are read by the model, and one is held back to check its flags.</p>
 <div class="tablewrap"><table>
-<thead><tr><th>System</th><th>Holds</th><th>Signal kind</th></tr></thead>
+<thead><tr><th>System</th><th>Holds</th><th>How it is used</th></tr></thead>
 <tbody>
-<tr><td><strong>Teamcenter</strong> (PLM)</td><td>the evolving design — engineering change orders</td><td>sparse, discrete events</td></tr>
-<tr><td><strong>Dynamics 365</strong> (ERP/MRP)</td><td>the plan — orders, due dates, receipts, lead times</td><td>dense stream</td></tr>
-<tr><td><strong>Opcenter</strong> (MES)</td><td>the floor — dwell, cycle time, work-in-process</td><td>dense stream</td></tr>
-<tr><td><strong>Epsilon3</strong> (procedures)</td><td>qualifications and requalifications, and when they run</td><td>sparse, discrete events</td></tr>
+<tr><td><strong>Teamcenter</strong> (PLM)</td><td>the evolving design — engineering change orders</td><td>model input: a daily count of recent engineering changes</td></tr>
+<tr><td><strong>Dynamics 365</strong> (ERP/MRP)</td><td>the plan — orders, due dates, receipts, lead times</td><td>model input: receipt lateness and variance</td></tr>
+<tr><td><strong>Opcenter</strong> (MES)</td><td>the floor — dwell, cycle time, work-in-process</td><td>model input: dwell, cycle time, work-in-process</td></tr>
+<tr><td><strong>Epsilon3</strong> (procedures)</td><td>qualifications and requalifications, and when they run</td><td>held back from the model, used only to check flags</td></tr>
 </tbody></table></div>
-<p>The <strong>dense</strong> streams (D365, Opcenter) produce a value on a regular cadence — the predictive substrate. The <strong>sparse</strong> events (Teamcenter, Epsilon3) happen occasionally and irregularly — an ECO release, a requalification. They are not four of a kind, and the system does not treat them identically: the dense streams <em>detect</em>, the sparse events <em>corroborate</em> (<a class="xref" href="#ch-14">Ch. 14</a>).</p>
+<p>The three model systems become <strong>six daily channels</strong>. Engineering changes are individual events, so they are turned into a running count over the last 20 working days. Requalifications stay out of the model completely. That way, when one lines up with a flag, it is independent evidence rather than something the model already saw (<a class="xref" href="#ch-14">Ch. 14</a>).</p>
 <p class="callout">The scheduling context — which procedures run when — lives in Epsilon3, a system the MRP never reads as a constraint.</p>
 
 </div>
@@ -511,12 +513,12 @@ td code{font-size:.83em}
 <div class="body">
 
 <p>One illustrative scenario runs through the whole book, so the abstract "cross-system disturbance" has a concrete shape. A flight-critical forging — an isogrid barrel section for a second stage — is early in its life: new design, a supplier still maturing the process, low unit count. Watch one disturbance move through the four systems, in order.</p>
-<div class="diagram">ECO churn  →  supplier variance  →  mill dwell  →  downstream WIP
-(Teamcenter)     (Dynamics 365)      (Opcenter)      (surfaces elsewhere)</div>
+<div class="diagram">ECO churn  →  requalification  →  supplier variance  →  mill dwell  →  assembly waits, cost rises
+(Teamcenter)     (Epsilon3)         (Dynamics 365)      (Opcenter)      (surfaces elsewhere)</div>
 <p><strong>It starts in engineering.</strong> The barrel's design is still being resolved, so change orders on this part run above baseline. Teamcenter holds this as elevated ECO churn.</p>
-<p><strong>It reaches the supplier.</strong> Absorbing those changes, the supplier becomes less <em>predictable</em> — not yet late, but their delivery dates begin to scatter. Dynamics 365 records each receipt, and each one is within the acceptable window, so nothing flags.</p>
-<p><strong>It reaches the floor.</strong> At isogrid milling, the operator re-fixtures repeatedly to handle the incoming part variants, and cycle time drifts up a few percent. Opcenter holds this as creeping dwell.</p>
-<p class="callout">Every one of these signals is individually unremarkable. None crosses a threshold. Every dashboard stays green.</p>
+<p><strong>It reaches the supplier.</strong> Each change means part of the process has to be requalified, which Epsilon3 records. While that happens, the supplier becomes less <em>predictable</em>: deliveries arrive in lumps instead of evenly. Dynamics 365 records each receipt, and each one is within the acceptable window, so nothing flags.</p>
+<p><strong>It reaches the floor.</strong> Lumpy deliveries build a queue at milling, the bottleneck, and parts from a disrupted supplier need extra inspection, so cycle time drifts up a few percent. Opcenter holds this as creeping dwell.</p>
+<p class="callout">Every one of these signals is individually unremarkable. Most of the time, none crosses a threshold and every dashboard stays green.</p>
 <p>That is the point. The disturbance is one thing in the physical world, scattered across four partial representations that don't talk to each other. It is only legible as a single thing when the four are read together and in sequence. And it is not done — it has not yet surfaced where it will actually be noticed (<a class="xref" href="#ch-06">Ch. 06</a>).</p>
 
 </div>
@@ -532,9 +534,9 @@ td code{font-size:.83em}
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The disturbance surfaces somewhere else entirely. The cell fed by milling starves during the delays. To stay productive, it backfills with other committed jobs — and work-in-process quietly accumulates at a station that, looked at on its own, appears completely healthy.</p>
+<p>The disturbance surfaces somewhere else entirely. Assembly builds each unit from one part of every family, so when one family runs short, the whole cell waits. Its crew is still paid, and missing parts get rushed in at extra cost. Looked at on its own, the cell's flow can still appear completely healthy.</p>
 <p class="callout">Cost and disorder show up <em>where the cause isn't.</em></p>
-<p>This is the sharpest form of the problem, and the most valuable thing the system can surface. The slipping date and the cost anomaly are seen by different people, in different units — one owned by the program, one owned by finance — and nobody connects them. They are the <em>same root cause</em>. Collapsing two separately-investigated problems into one is the "untangle" the whole idea rests on (<a class="xref" href="#ch-13">Ch. 13</a>).</p>
+<p>This is the sharpest form of the problem, and one of the most useful things the system can surface. The slipping date and the cost anomaly are seen by different people, in different units — one owned by the program, one owned by finance — and nobody connects them. They are the <em>same root cause</em>. Putting those two separately investigated problems side by side is the job of a simple cost rule that runs next to the model (<a class="xref" href="#ch-13">Ch. 13</a>).</p>
 <p class="note"><span class="nl">Why this is hard</span>The affected cell is not observably broken. Its own dashboard reads nominal. Nothing measured there is wrong; the claim that it is affected is an <em>inference</em> from the cross-system signature, not a reading off a gauge. Any honest presentation has to show it as inferred, not observed (<a class="xref" href="#ch-20">Ch. 20</a>).</p>
 
 </div>
@@ -552,12 +554,13 @@ td code{font-size:.83em}
 
 <p>To learn from this class of disturbance, we have to be able to produce it — many times, with variation, each time knowing the truth. The generator models the four systems' streams and the couplings between them, then injects one disturbance at the root (the ECO churn) and lets it propagate.</p>
 <div class="diagram">inject at root (ECO churn)
-   → supplier-variance coupling
-      → mill-dwell coupling
-         → downstream-WIP coupling
-propagation + surfacing = consequences of the couplings, not scripted beats</div>
-<p>This matters for honesty. The money-shot — cost surfacing at a healthy-looking cell — is not drawn in stage by stage. It emerges because the generator's structure carries one injected cause forward. Perturb the root; the shape appears downstream on its own.</p>
-<p class="note"><span class="nl">The clean seam</span>Synthetic streams and a real feed present the model the same interface. Nothing in the model "knows" the streams are simulated. That is what lets the concept be demonstrated honestly on a synthetic scenario without claiming a trained result on real data (<a class="xref" href="#ch-15">Ch. 15</a>).</p>
+   → requalification, about 5 working days later
+      → supplier disruption, about 5 working days after that
+         → a queue at milling, and shortages at assembly
+            → higher cost at the waiting cell
+the first two delays are scheduled; everything after comes from the couplings</div>
+<p>This matters for honesty. The key effect — cost surfacing at a healthy-looking cell — is not drawn in stage by stage. It emerges because the generator's structure carries one injected cause forward. Perturb the root; the shape appears downstream on its own.</p>
+<p class="note"><span class="nl">The clean seam</span>Synthetic streams and a real feed present the model the same interface. Nothing in the model "knows" the streams are simulated. A real feed could replace them without changing the model, but the results would have to be earned again on that data (<a class="xref" href="#ch-15">Ch. 15</a>).</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-06"><span class="n">Previous</span>← 06 · Surfacing Where the Cause Isn't</a><a href="#ch-08"><span class="n">Next</span>08 · Stages, Kept Apart →</a></div>
@@ -572,10 +575,10 @@ propagation + surfacing = consequences of the couplings, not scripted beats</div
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The unit the model learns from is a <strong>stage</strong>: one part moving through the line, represented as its full multivariate event history across the four systems. Each stage carries a <strong>label</strong> recording what actually happened — did it slip, by how much, and what downstream cost and WIP anomalies came with it.</p>
-<p>The label is never shown to the model. It exists only to grade the model's answers. At inference, the model sees only the four systems' signals — the outcome stays out.</p>
-<p>Stages are partitioned into non-overlapping <strong>splits</strong> — training, validation, calibration, and test — generated separately and kept apart, so that no stage used to fit the model is ever used to judge it. The calibration split earns its own keep later, making the confidence honest (<a class="xref" href="#ch-18">Ch. 18</a>); the test split is touched once.</p>
-<p class="callout">Everything the model knows about a disturbance lives inside the <em>shape</em> of these four ordinary system streams. Nothing is stored as a hint.</p>
+<p>The unit the model learns from is a <strong>stage</strong>: one part moving through the line, represented as 60 working days of signals from the systems. Each stage carries a <strong>label</strong> recording what actually happened — did it slip, by how much, where the trouble started, and which cells it affected.</p>
+<p>The label is never shown to the model. It exists only to grade the model's answers. At inference, the model sees only its six input channels — the outcome stays out.</p>
+<p>Stages are partitioned into non-overlapping <strong>splits</strong> — training, validation, calibration, and test — generated separately and kept apart, so that no stage used to fit the model is ever used to judge it. The calibration split earns its own keep later, making the confidence honest (<a class="xref" href="#ch-18">Ch. 18</a>); the test split was opened once. One kind of disturbance, a supplier slowly losing capacity, appears <em>only</em> in test, so it measures how the model handles trouble it never saw.</p>
+<p class="callout">Everything the model knows about a disturbance lives inside the <em>shape</em> of six ordinary daily signals. Nothing is stored as a hint.</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-07"><span class="n">Previous</span>← 07 · The Generator</a><a href="#ch-09"><span class="n">Next</span>09 · Reading the Systems as One Sequence →</a></div>
@@ -590,7 +593,7 @@ propagation + surfacing = consequences of the couplings, not scripted beats</div
       <hr class="rule-red">
       <span class="num">III</span>
       <h2>The Model</h2>
-      <p class="lede">A single disturbance's meaning is relational, not self-contained. The model must read the four systems together as one sequence — and from that one model come two outputs, forward and backward.</p>
+      <p class="lede">A single disturbance's meaning is relational, not self-contained. The model reads three systems together as one sequence, and gives two outputs: a prediction and an explanation. The fourth system checks its flags.</p>
       <ul class="chlist">
         <li><a href="#ch-09"><span class="n">09</span>Reading the Systems as One Sequence</a></li>
         <li><a href="#ch-10"><span class="n">10</span>Why They Must Be Read Together</a></li>
@@ -614,11 +617,13 @@ propagation + surfacing = consequences of the couplings, not scripted beats</div
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The model reads the four systems as a single <strong>multivariate sequence</strong> per stage. "Multivariate" means each step in time is not one number but a vector of many measurements. "Sequence" means the order and timing carry meaning — the disturbance is defined by churn <em>now</em> relating to variance <em>weeks later</em> relating to dwell <em>after that</em>.</p>
-<p>The hard part is that the four systems speak in two registers. The dense operational streams (receipt timing and variance from D365; dwell, cycle time and WIP from Opcenter) arrive on a regular cadence. The sparse discrete events (ECO releases from Teamcenter; procedure and requalification events from Epsilon3) arrive irregularly — a spike on a timeline, not a stream.</p>
-<div class="diagram">dense streams  ──┬────  time-aligned  ────  one sequence  →  [ model ]
-sparse events  ──┘   (events as timestamped tokens)</div>
-<p>Getting regular streams and irregular events into one aligned sequence a single model can read — dense interleaved with sparse — is a real modeling problem, and it is where the two kinds of system are first brought together rather than watched apart.</p>
+<p>The model reads three of the systems as a single <strong>multivariate sequence</strong> per stage. "Multivariate" means each step in time is not one number but a vector of many measurements. "Sequence" means the order and timing carry meaning — the disturbance is defined by churn <em>now</em> relating to variance <em>weeks later</em> relating to dwell <em>after that</em>.</p>
+<p>The systems don't naturally speak the same language. Receipts, dwell, cycle time and WIP can be recorded every day. Engineering changes are individual events, a spike on a timeline rather than a stream. The solution is simple: count the changes over a trailing window, so they become a daily number like everything else.</p>
+<div class="diagram">Dynamics 365   receipt lateness, receipt variance   ─┐
+Opcenter       dwell, cycle time, WIP                ─┼─  60 working days × 6 channels  →  [ model ]
+Teamcenter     ECO churn (trailing count)            ─┘
+Epsilon3       requalifications  ──────────────────────  kept out, used only by the gate</div>
+<p>Each stage becomes a grid: 60 working days by 6 channels, ending 21 working days before the stage is due. From that grid the model answers one question: will this stage finish more than 5 working days late?</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-08"><span class="n">Previous</span>← 08 · Stages, Kept Apart</a><a href="#ch-10"><span class="n">Next</span>10 · Why They Must Be Read Together →</a></div>
@@ -634,9 +639,9 @@ sparse events  ──┘   (events as timestamped tokens)</div>
 <div class="body">
 
 <p>A single system's reading is not meaningful in isolation. Supplier delivery scattering a little is unremarkable on its own — suppliers vary. Cycle time creeping up a few percent is unremarkable on its own — floors drift. Elevated change-order churn is unremarkable on its own — new designs churn.</p>
-<p>The signal is the <em>conjunction</em>, in order: churn up, then variance widening, then dwell creeping, then WIP surfacing downstream — the same disturbance seen four times, from four partial vantage points, none alarming alone.</p>
+<p>The signal is the <em>conjunction</em>, in order: churn up, then variance widening, then dwell creeping, then assembly waiting on parts — the same disturbance seen several times, from partial vantage points, none alarming alone.</p>
 <p class="callout">The disturbance's meaning is <strong>relational</strong>, not self-contained. It exists only in how the systems move together.</p>
-<p>This is precisely why a per-system dashboard cannot catch it (<a class="xref" href="#ch-01">Ch. 01</a>) and why the systems must be read jointly. The mechanism that reads them jointly — letting each system's signal be placed in the context of the others — is <strong>attention</strong> (<a class="xref" href="#ch-11">Ch. 11</a>).</p>
+<p>This is precisely why a per-system dashboard cannot catch it (<a class="xref" href="#ch-01">Ch. 01</a>) and why the systems must be read jointly. The mechanism this model uses to read them jointly — letting each system's signal be placed in the context of the others — is <strong>attention</strong> (<a class="xref" href="#ch-11">Ch. 11</a>).</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-09"><span class="n">Previous</span>← 09 · Reading the Systems as One Sequence</a><a href="#ch-11"><span class="n">Next</span>11 · Attention →</a></div>
@@ -651,9 +656,10 @@ sparse events  ──┘   (events as timestamped tokens)</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>Attention is the operation that lets each element of a sequence weigh its relationship to every other element — near or far, and by an amount the model <em>learns</em> rather than fixes in advance. For this problem it is exactly the right primitive: the relevant relationships are between systems and across weeks, and which ones matter is not known ahead of time.</p>
+<p>Attention is the operation that lets each element of a sequence weigh its relationship to every other element — near or far, and by an amount the model <em>learns</em> rather than fixes in advance. It looked like a natural fit for this problem: the relevant relationships are between systems and across weeks, and which ones matter is not known ahead of time.</p>
 <p>Applied here, attention lets the model ask, for any moment, <em>how much should the milling signal be read in light of the supplier signal three weeks earlier, and the ECO churn before that?</em> — and answer with a weight computed from the data itself.</p>
-<p class="note"><span class="nl">Naming</span><em>Attention</em> is the operation; a <strong>transformer</strong> is the architecture built around it. The model here is a transformer over the four systems' interleaved sequence. Nobody derived attention from first principles — it satisfies what this problem needs and, built up and trained, it works across enormously varied sequence problems. Trust the scoreboard, not the elegance of the story.</p>
+<p class="note"><span class="nl">Naming</span><em>Attention</em> is the operation; a <strong>transformer</strong> is the architecture built around it. The model here is a transformer over those 60 days, with two blocks of four attention heads each, written by hand.</p>
+<p class="callout">Trust the scoreboard, not the elegance of the story. On the disturbance the model trained on, logistic regression on a few averages and slopes tied it. Attention only pulled ahead on a disturbance neither had seen (<a class="xref" href="#ch-22">Ch. 22</a>).</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-10"><span class="n">Previous</span>← 10 · Why They Must Be Read Together</a><a href="#ch-12"><span class="n">Next</span>12 · The Forward Prediction →</a></div>
@@ -668,7 +674,7 @@ sparse events  ──┘   (events as timestamped tokens)</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The forward output is the learned part. Trained on the history of past stages — each labeled by what actually happened to it — the transformer learns that a particular <strong>joint early signature</strong> precedes a schedule slip: churn up, variance widening, dwell creeping, all at once, none alarming alone. The output is an early flag: <em>this stage is developing the shape of stages that later slipped.</em></p>
+<p>The forward output is the learned part. Trained on the history of past stages — each labeled by what actually happened to it — the transformer learns which <strong>joint early signatures</strong> tend to precede a schedule slip, such as dwell creeping while churn is up, none alarming alone. The output is an early flag: <em>this stage is developing the shape of stages that later slipped.</em></p>
 <p class="callout">It reads as a probability of a future slip — not a fact, and not an alarm that a limit was crossed.</p>
 <p>It is worth being precise about what this is <em>not</em>. It is not demand forecasting — the mature, crowded thing most people mean by "AI in MRP." It forecasts a <em>schedule slip</em> from a factory's own internal, cross-system operating signals. That is a much less trodden claim, and it is the one this project is actually about.</p>
 <p>The prediction's honest weak point is stated where it belongs: earliness is only worth something if false positives are rare, and rarity is hardest to achieve on exactly the data-poor line where this matters most (<a class="xref" href="#ch-16">Ch. 16</a>).</p>
@@ -686,9 +692,11 @@ sparse events  ──┘   (events as timestamped tokens)</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The backward output is a by-product of the same model. Ask the model <em>what its slip prediction rests on</em> — using standard <strong>input attribution</strong>, the well-understood family of methods (SHAP and gradient-based attribution). The attribution exposes that the prediction is driven by the ECO-churn → supplier-variance → mill-dwell chain. No second model, no new machinery: the explanation falls out of the prediction already trained.</p>
+<p>The backward output is a by-product of the same model. Ask the model <em>what its slip prediction rests on</em> — using standard <strong>input attribution</strong>, the well-understood family of methods (SHAP and gradient-based attribution). No second model is needed: the explanation comes from the prediction already trained.</p>
 <p class="note"><span class="nl">The right, honest name</span>This is <strong>attribution</strong> — which inputs drove a given output — not "mechanistic interpretability," which reverse-engineers a network's internal circuits and is a different, frontier thing. And it is not raw attention weights, a known-unreliable explainer. Attribution is mature and deployed; using the accurate name is stronger than reaching for a newer-sounding one.</p>
-<p>Here the two outputs meet. The same upstream signature driving the <em>slip</em> prediction is also the likely driver of the <em>cost</em> problem downstream — the mystery WIP at the healthy-looking cell (<a class="xref" href="#ch-06">Ch. 06</a>). The model surfaces that the slipping date and the cost anomaly are one root cause. That is the untangle.</p>
+<p>I expected this to reveal the whole chain, from ECO churn to supplier variance to mill dwell. <strong>It didn't.</strong> For the slips the model caught, it named Teamcenter, where the trouble really started, only 12 to 37% of the time. Usually it named Opcenter, where the trouble shows up. The model leans on downstream symptoms, so its explanations do too.</p>
+<p>Part of that is the generator's doing: a supplier losing capacity barely shows in its Dynamics 365 data, so the model had little to point at. But the lesson stands. <em>A good explanation of a model is not an explanation of the world.</em></p>
+<p>The cost problem (<a class="xref" href="#ch-06">Ch. 06</a>) is found separately. A plain rule, not the model, looks for cells where cost runs high while their own flow looks normal, and lists them next to the predicted slip.</p>
 <p class="callout">Attribution reports <strong>importance, not causation.</strong> It is a candidate for a human to investigate — the honest hard line drawn in <a class="xref" href="#ch-19">Ch. 19</a>.</p>
 
 </div>
@@ -704,12 +712,12 @@ sparse events  ──┘   (events as timestamped tokens)</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>One move makes the whole thing materially more deployable, and it is where the two sparse systems earn their place. A flag riding only on dense-stream drift — variance and dwell creeping — is weaker than one that <em>also</em> lines up with a discrete event: an actual ECO release in Teamcenter, an actual requalification in Epsilon3.</p>
-<div class="diagram">dense streams  →  detect  (the learned signature)
-sparse events  →  confirm (a real ECO / requal in the same window)
+<p>A flag that rests only on drifting signals should be stronger if it <em>also</em> lines up with a discrete event the model never saw. That is the job of the fourth system: Epsilon3 records when a process is requalified, and a simple gate checks for one on the same part family in the 5 working days before the prediction.</p>
+<div class="diagram">three systems  →  detect  (the learned signature)
+Epsilon3       →  check   (a requalification in the same window)
 ────────────────────────────────────────
-only corroborated flags reach the queue</div>
-<p>Requiring that corroboration before a flag reaches the queue raises the hit rate without retraining anything. It is <strong>deterministic bookkeeping</strong> layered on the learned prediction.</p>
+every flag is listed, marked as passed or not passed</div>
+<p>It helped less than I hoped. Keeping only the flags that passed raised the share that really slipped from about 44% to 49%, but threw away nearly half of the slips caught. Most false alarms come from disturbed stages that still finished on time, and those have the same requalifications. So the gate is shown as information on each advisory, not used to hide flags.</p>
 <p class="note"><span class="nl">Which work is learned</span>This is the honest cut the project is organized around: the transformer does the learned prediction and its attribution; deterministic logic does the corroboration and the cost alignment. Forcing an "AI" label onto the bookkeeping would be overclaiming. Keeping the line visible is what makes the whole thing credible.</p>
 
 </div>
@@ -726,8 +734,8 @@ only corroborated flags reach the queue</div>
 <div class="body">
 
 <p>The churn that makes this problem painful is the same churn that makes it learnable. A stable line produces almost no decoupling events — nothing to learn from. A line where design and process are constantly moving generates drift as its normal condition, which means it also generates the labeled examples the model trains on.</p>
-<p>Training adjusts the model's parameters to reduce error against the labels, one small step at a time, over many passes — and stops when held-out error stops improving and begins to creep upward. That moment is where learning-the-pattern turns into memorizing-the-sample.</p>
-<p class="note"><span class="nl">The deepest risk</span>Because the demonstrable version runs on synthetic streams (<a class="xref" href="#ch-07">Ch. 07</a>), the model could latch onto a quirk of the generator — a correlation real in the simulation but incidental to the world. It would look like signal in training and evaporate on a real feed. Guarding against that — disjoint splits, a test set touched once, eventually a second structurally different disturbance — is the discipline the whole result depends on.</p>
+<p>Training adjusts the model's parameters to reduce error against the labels, one small step at a time, over many passes — and stops once held-out error has gone five passes without improving, keeping the best version. Past that point, learning-the-pattern turns into memorizing-the-sample.</p>
+<p class="note"><span class="nl">The deepest risk</span>Because everything runs on synthetic streams (<a class="xref" href="#ch-07">Ch. 07</a>), the model could latch onto a quirk of the generator — a correlation real in the simulation but incidental to the world. It would look like signal in training and evaporate on a real feed. Guarding against that — disjoint splits, a test set touched once, a second disturbance held out until test — is the discipline the whole result depends on. The two disturbances still share some of the same path to the floor, so this shows the model handles a new <em>cause</em>, not a whole new kind of trouble.</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-14"><span class="n">Previous</span>← 14 · Corroboration</a><a href="#ch-16"><span class="n">Next</span>16 · Precision on Sparse Labels →</a></div>
@@ -742,8 +750,16 @@ only corroborated flags reach the queue</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>Here is the honest gating risk, stated plainly: low unit counts mean few labeled slips. A from-scratch model trained only on a handful of slipped stages is unlikely to work.</p>
-<p>A realistic build pretrains on the abundant operational sequence data the systems already emit — the dense streams pour out constantly, labeled or not — and fine-tunes on the scarce labeled outcomes. The abundant data teaches the model what the plant's streams normally look like; the scarce labels teach it which shapes precede trouble.</p>
+<p>Here is the honest gating risk, stated plainly: low unit counts mean few labeled slips. The simulation could produce as many as it needed, 857 in training, but a real line could not. So I measured what happens with fewer.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Slipped stages to learn from</th><th>Slips caught (validation)</th></tr></thead>
+<tbody>
+<tr><td>857</td><td><strong>40%</strong></td></tr>
+<tr><td>100</td><td>32%</td></tr>
+<tr><td>30</td><td>28%</td></tr>
+<tr><td>10</td><td>23%</td></tr>
+</tbody></table></div>
+<p>The natural next step is to <strong>pretrain</strong> on the unlabeled data these systems already produce every day, then fine-tune on the few labeled slips. This version doesn't do that.</p>
 <p class="callout">Precision on a data-poor line is the genuine engineering challenge here, and any version of this that hides that is selling something.</p>
 <p>And earliness is only worth something if false positives are rare. A model that flags a slip every other week is worse than useless on a real floor — it gets ignored, and an ignored advisory is worth nothing (<a class="xref" href="#ch-17">Ch. 17</a>). The whole value of the forward output depends on a low false-positive rate, achieved on exactly the data where it is hardest.</p>
 
@@ -767,6 +783,7 @@ only corroborated flags reach the queue</div>
         <li><a href="#ch-19"><span class="n">19</span>What the Output Claims, and What It Does Not</a></li>
         <li><a href="#ch-20"><span class="n">20</span>Presenting the Advisory</a></li>
         <li><a href="#ch-21"><span class="n">21</span>The Commitments</a></li>
+        <li><a href="#ch-22"><span class="n">22</span>The Results</a></li>
       </ul>
     </div>
     <div class="ring-col"><svg id="ring-p4" viewBox="0 0 1000 1000" aria-label="Advisory ring"></svg></div>
@@ -781,8 +798,8 @@ only corroborated flags reach the queue</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>Run continuously, the two outputs become one specific, buildable thing. The model scores each stage on a schedule, computes attributions on any elevated prediction, filters by corroborating discrete events (<a class="xref" href="#ch-14">Ch. 14</a>), and emits a <strong>ranked queue of hypotheses</strong>: <em>here is the risk, here is the upstream signature that appears to drive it, go look.</em></p>
-<p>Standing this loop up is routine engineering. The difficulty is not the plumbing; it is keeping the queue worth a human's time. Because attribution surfaces whatever the model keyed on, it will sometimes key on a coincidence. Automating means generating candidate causes at volume — and most candidate causes are wrong.</p>
+<p>Together, the pieces produce one specific thing. The model scores each stage, computes attributions for every flag, checks for a corroborating event (<a class="xref" href="#ch-14">Ch. 14</a>), and emits a <strong>ranked queue of hypotheses</strong>: <em>here is the risk, here is what the model leaned on, go look.</em></p>
+<p>In this project that ran once, on the test data, and produced 260 advisories. The hard part is not the plumbing; it is keeping the queue worth a human's time. Because attribution surfaces whatever the model keyed on, it will sometimes key on a coincidence. Automating means generating candidate causes at volume — and many candidate causes are wrong.</p>
 <p>So the honest deliverable is not "the AI finds the root cause." It is a <strong>hypothesis-generation system for human investigators</strong>, judged by its <em>hit rate</em> — how often a flag, once investigated, pays off — not by whether any single flag is true.</p>
 <p class="callout">A queue that mostly wastes an investigator's time gets ignored — and an ignored advisory system is exactly as valuable as no system at all.</p>
 
@@ -803,6 +820,7 @@ only corroborated flags reach the queue</div>
 <p class="callout">Of all the moments where the system says 64%, it should be right about 64% of the time.</p>
 <p>It is enforced by a post-training rescaling fit on the held-apart calibration split (<a class="xref" href="#ch-08">Ch. 08</a>) — a standard step (temperature scaling) that does not change which stages rank as riskier, only what the numbers claim.</p>
 <p class="note"><span class="nl">Where scrutiny lands</span>Calibration is earned on data and verified — and this is a line where labeled slips are scarce (<a class="xref" href="#ch-16">Ch. 16</a>), which is exactly the regime where calibration is hardest. Stating a calibrated confidence is a commitment, not a decoration; it is the number a careful reader will test first.</p>
+<p><strong>It held on one kind of trouble and not the other.</strong> On the disturbance the model trained on, the average gap between stated and actual risk was 1 to 2 points. On the one it had never seen, the gap was 7 to 9 points, and the stated risk was too low. One fixed correction does not carry over to new conditions, and a real factory would be full of new conditions.</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-17"><span class="n">Previous</span>← 17 · From Prediction to a Ranked Queue</a><a href="#ch-19"><span class="n">Next</span>19 · What the Output Claims →</a></div>
@@ -818,7 +836,7 @@ only corroborated flags reach the queue</div>
 <div class="body">
 
 <p>Two hard lines hold, and the output must state them rather than footnote them.</p>
-<p><strong>Importance, not cause.</strong> The attribution reports which inputs the prediction leaned on. The step from "the model keyed on the ECO-churn signature" to "the design churn is what's driving the slip and the cost" is an inference the attribution <em>enables</em>, and a human confirms. What the model produces is a strong <em>candidate</em> connection — correlational, not proven.</p>
+<p><strong>Importance, not cause.</strong> The attribution reports which inputs the prediction leaned on. The step from "the model leaned on dwell" to "dwell is why this stage is late" is not one the system can make. Testing showed why that matters: the signals it leans on are usually symptoms, and the cause is often upstream of them (<a class="xref" href="#ch-13">Ch. 13</a>).</p>
 <p><strong>Advisory, not authority.</strong> The system flags for a human; it computes nothing the planners rely on and has no authority over the schedule. The advisory placement is not a limitation to engineer away — it reflects where trust in these methods actually stands.</p>
 <p class="callout">The system is worth building to surface hypotheses a human wouldn't otherwise see — not to make the call for them.</p>
 
@@ -837,9 +855,9 @@ only corroborated flags reach the queue</div>
 
 <p>This chapter adds no model, and it is still necessary — because the purpose is to get a human looking at the right place earlier than a dashboard would, and that fails entirely if the human cannot read the output.</p>
 <p>There is a symmetry worth stating. This system exists because a disturbance spread across four systems is unreadable to a per-system monitor. Hand a person four systems and a score and they face the same problem. <strong>The interface exists to do for the human what the model did for the data.</strong></p>
-<p>It is one scrolling view with two registers stacked. On top, a live 3D model of the plant — the physical floor, the ground the systems only describe — with a compact inference layer over it: an <em>advisory</em> (never a verdict) carrying the calibrated certainty, the four systems as tiles scaled by how much each drove the flag, and the implicated zones lit in two roles — the elements the inference reads <em>from</em>, and the element it infers is <em>affected</em>, drawn as inferred rather than observed. Below, the analysis: a ranked queue of flagged events; for the selected one, the advisory in a sentence, a plain-language description in the honest correlational voice, and a recommended <em>place to look</em>; then the four sources by attribution weight, the affected cell against an explicitly calm remainder, and a planned-versus-inferred schedule.</p>
+<p>It is one scrolling view with two registers stacked. On top, a live 3D model of the plant — the physical floor, the ground the systems only describe — with a compact inference layer over it: an <em>advisory</em> (never a verdict) carrying the calibrated certainty, the three systems the model reads as tiles showing how much each drove the flag, Epsilon3 apart from them showing whether the gate passed, and the implicated zones lit in two roles — the elements the inference reads <em>from</em>, and the element it infers is <em>affected</em>, drawn as inferred rather than observed. Below, the analysis: a ranked queue of flagged events; for the selected one, the advisory in a sentence, a plain-language description in the honest correlational voice, and a recommended <em>place to look</em>; then the sources by attribution weight, the affected cell, and the planned finish against the range a slip would likely fall in.</p>
 <p class="callout">Presentation is a claim. An interface that shows "SN-9 — 64%" in large type has asserted a cause, whatever the footnote says.</p>
-<p>So the honest seams are built in, not appended: two outputs kept visually distinct (forward flag versus backward attribution), learned kept distinct from deterministic, importance from causation, inferred from observed. It must also show the contrast — every individual system reading nominal while the advisory flags the combined, propagating signature. That is the claim of <a class="xref" href="#ch-01">Ch. 01</a>, demonstrated rather than asserted.</p>
+<p>So the honest seams are built in, not appended: two outputs kept visually distinct (forward flag versus backward attribution), learned kept distinct from deterministic, importance from causation, inferred from observed. Each advisory also says whether it was flagged before the per-system dashboard's first alarm. Of the 260 in the replay, 203 were.</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-19"><span class="n">Previous</span>← 19 · What the Output Claims</a><a href="#ch-21"><span class="n">Next</span>21 · The Commitments →</a></div>
@@ -854,17 +872,55 @@ only corroborated flags reach the queue</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>Five constraints hold regardless of how the design evolves:</p>
+<p>Five constraints hold for this system, and were set before it was built:</p>
 <ol>
   <li><strong>It must beat the baseline it claims to beat.</strong> The system must catch cross-system, sub-threshold disturbances that per-system dashboards miss — on the same data.</li>
-  <li><strong>The data stays disjoint.</strong> Training, validation, calibration, and test splits are generated separately and kept apart. The test split is touched once. At inference, the model sees only the systems' signals — labels stay out.</li>
+  <li><strong>The data stays disjoint.</strong> Training, validation, calibration, and test splits are generated separately and kept apart. The test split was opened once. At inference, the model sees only the systems' signals — labels stay out.</li>
   <li><strong>Attribution indicates importance, not cause</strong> — and the output says so.</li>
   <li><strong>The system advises; it does not act.</strong> The existing planning stack keeps all authority over the schedule.</li>
   <li><strong>The advisory must be legible — and honest.</strong> An output a human cannot read, or reads as a harder claim than it is, will be ignored or will mislead. Legibility and honesty are one requirement.</li>
 </ol>
 
 </div>
-<div class="ch-foot"><a href="#ch-20"><span class="n">Previous</span>← 20 · Presenting the Advisory</a><a href="#glossary"><span class="n">Next</span>Glossary →</a></div>
+<div class="ch-foot"><a href="#ch-20"><span class="n">Previous</span>← 20 · Presenting the Advisory</a><a href="#ch-22"><span class="n">Next</span>22 · The Results →</a></div>
+</section>
+
+
+<!-- ── Ch 22 ── -->
+<section id="ch-22">
+<div class="ch-band"><div class="ch-band-inner">
+  <div class="num">22</div>
+  <div class="txt"><span class="ch-label">Part IV · <b>Chapter 22</b></span><h2>The Results</h2></div>
+  <div class="mini-ring"><svg id="ring-22" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+</div></div><div class="ch-seam"></div>
+<div class="body">
+
+<p>The central claim was that reading the systems together catches slips a per-system dashboard misses. The rules for judging it were written down before any model existed: every method may flag about 5% of the stages that don't slip, and the test data is opened once.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Slips caught on test</th><th>Trouble it trained on</th><th>Trouble it never saw</th></tr></thead>
+<tbody>
+<tr><td>Per-system dashboard</td><td>32.0%</td><td>9.1%</td></tr>
+<tr><td>Logistic regression</td><td>41.9%</td><td>12.3%</td></tr>
+<tr><td><strong>Transformer</strong>, 3 training runs</td><td><strong>42.4 to 45.9%</strong></td><td><strong>17.9 to 27.4%</strong></td></tr>
+</tbody></table></div>
+<p><strong>The claim holds, narrowly.</strong> All three training runs beat the dashboard on test. The same check had failed on validation, where the model was ahead but not by enough to rule out luck. A result that fails once and passes once is close to the line.</p>
+<p><strong>A simple model ties it.</strong> Logistic regression reads across the systems too, and on the trouble both had trained on, the transformer's lead over it could be chance. The cross-system signal is real. Finding it did not take attention.</p>
+<p><strong>The transformer earned its place on new trouble.</strong> On a disturbance neither model had seen, it beat both alternatives on every run.</p>
+<p class="callout">Build the simple model first. Without it, I would have credited attention for a result a few averages can match.</p>
+<h3>What held up, and what didn't</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>What I expected</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>Reading systems together beats watching them apart</td><td>Held up</td></tr>
+<tr><td>Order and timing make attention the right tool</td><td>Mostly didn't: a model without attention tied it</td></tr>
+<tr><td>Attribution reveals the root cause</td><td>Didn't: it mostly points at symptoms (<a class="xref" href="#ch-13">Ch. 13</a>)</td></tr>
+<tr><td>A corroborating event makes flags much better</td><td>Barely, and at a high price (<a class="xref" href="#ch-14">Ch. 14</a>)</td></tr>
+<tr><td>Cost surfaces at a healthy-looking cell</td><td>Held up: found on 29 to 46% of caught slips, against under 2% of stages that didn't slip</td></tr>
+</tbody></table></div>
+<p class="note"><span class="nl">What this can't tell you</span>All of it runs on data from a generator I wrote. It says nothing yet about a real factory. The full tables are in the project's <a href="https://github.com/williamcs50/manufacturing-reality-orchestrator/blob/main/docs/results.md" target="_blank" rel="noopener">results write-up</a>.</p>
+
+</div>
+<div class="ch-foot"><a href="#ch-21"><span class="n">Previous</span>← 21 · The Commitments</a><a href="#glossary"><span class="n">Next</span>Glossary →</a></div>
 </section>
 
 <!-- END MATTER -->
@@ -875,19 +931,19 @@ only corroborated flags reach the queue</div>
 <tbody>
 <tr><td><strong>System of record</strong></td><td>One planning system's database of what its slice of the world is believed to be</td></tr>
 <tr><td><strong>Cross-system, sub-threshold disturbance</strong></td><td>A problem visible only in the joint pattern across systems over time, with no system crossing its own limit</td></tr>
-<tr><td><strong>Dense stream</strong></td><td>A continuously-sampled signal (D365 receipts/variance, Opcenter dwell/cycle/WIP) — the predictive substrate</td></tr>
-<tr><td><strong>Sparse event</strong></td><td>An occasional discrete record (a Teamcenter ECO release, an Epsilon3 requalification) — used to corroborate</td></tr>
+<tr><td><strong>Daily channel</strong></td><td>One of the six signals the model reads each working day</td></tr>
+<tr><td><strong>Requalification</strong></td><td>A supplier or process being approved again after a change. Recorded in Epsilon3 and used only by the gate</td></tr>
 <tr><td><strong>Propagation</strong></td><td>One root cause moving through systems in sequence and surfacing where it did not start</td></tr>
 <tr><td><strong>Generator</strong></td><td>The process-model code producing simulated four-system streams; couplings carry an injected root disturbance</td></tr>
-<tr><td><strong>Stage</strong></td><td>One part's full multivariate history across the four systems — the unit the model learns from</td></tr>
+<tr><td><strong>Stage</strong></td><td>One part's full multivariate history through the line — the unit the model learns from</td></tr>
 <tr><td><strong>Label</strong></td><td>Recorded outcome of a stage (slip, magnitude, downstream anomalies) — used only for grading, never shown to the model</td></tr>
 <tr><td><strong>Split</strong></td><td>A non-overlapping group of stages: training / validation / calibration / test</td></tr>
-<tr><td><strong>Multivariate sequence</strong></td><td>Per-step vectors over time; the four systems read as one ordered sequence</td></tr>
+<tr><td><strong>Multivariate sequence</strong></td><td>Per-step vectors over time; three systems read as one ordered sequence</td></tr>
 <tr><td><strong>Attention</strong></td><td>The operation letting each element weigh its learned, data-computed relevance to every other</td></tr>
-<tr><td><strong>Transformer</strong></td><td>The architecture built around attention; here, over the four systems' interleaved sequence</td></tr>
+<tr><td><strong>Transformer</strong></td><td>The architecture built around attention; here, over 60 working days of six channels</td></tr>
 <tr><td><strong>Forward prediction</strong></td><td>The learned early flag that a stage is developing the shape of stages that slipped</td></tr>
 <tr><td><strong>Input attribution</strong></td><td>SHAP / gradient methods reporting which inputs drove a given output — importance, not cause</td></tr>
-<tr><td><strong>Corroboration</strong></td><td>A deterministic gate requiring a dense-stream flag to line up with a discrete event before it queues</td></tr>
+<tr><td><strong>Corroboration</strong></td><td>A deterministic check for whether a flag lines up with a requalification the model never saw</td></tr>
 <tr><td><strong>Hypothesis queue</strong></td><td>The ranked list of flagged events emitted for human investigation</td></tr>
 <tr><td><strong>Hit rate</strong></td><td>How often a flag, once investigated, pays off — the measure the queue is judged by</td></tr>
 <tr><td><strong>Calibration</strong></td><td>A post-training rescaling so a stated confidence matches observed slip rate</td></tr>
@@ -895,25 +951,18 @@ only corroborated flags reach the queue</div>
 </tbody></table></div>
 
 <h2 id="open-items">Open Items</h2>
-<p style="color:var(--muted);font-size:.95rem">The conceptual design is complete end to end, and the interface is built. What remains is decision, construction, and measurement — not explanation.</p>
+<p style="color:var(--muted);font-size:.95rem">The system is built and tested. These are the questions it leaves open.</p>
 <ul class="openitems">
-  <p class="group">Decisions to make</p>
-  <li data-n="1">Training objective — how a stage's outcome is framed for the model, and how the two outputs (forward flag, backward attribution) are jointly trained (Ch. 12–13).</li>
-  <li data-n="2">Numerical constants — nominal operating values, variance bands, dwell ranges, ECO/requal rates, and the couplings that carry the root disturbance (Ch. 07).</li>
-  <li data-n="3">Corroboration policy — which discrete events, in what window, gate a dense-stream flag before it reaches the queue (Ch. 14).</li>
-  <li data-n="4">Flag threshold — tuned against a real human-cost function: the point where an investigated flag pays off often enough to stay trusted (Ch. 16–17).</li>
-  <p class="group">To build</p>
-  <li data-n="5">The generator — the four-system process model, the root-disturbance injector, and the split machinery (Ch. 07–08).</li>
-  <li data-n="6">The per-system baseline — the conventional dashboards we must beat. Without it, the central claim of Ch. 01 is untested.</li>
-  <li data-n="7">The model — the transformer over the interleaved sequence, the attribution pass, and the deterministic corroboration and cost-alignment layers (Ch. 09–14).</li>
-  <li data-n="8">Calibration — temperature scaling on the calibration split (Ch. 18).</li>
-  <p class="group">To prove</p>
-  <li data-n="9">The target test — hit rate at a pre-registered false-alarm ceiling, on the untouched test split, against the per-system baseline, on the same data (Ch. 16–17, Ch. 21).</li>
-  <li data-n="10">A second disturbance — structurally different from the ECO-churn chain. Until then we have shown the system detects this disturbance, not that it detects unfamiliar ones (Ch. 15).</li>
-  <p class="group">Known risks</p>
-  <li data-n="11">Generator artifacts — the deepest risk (Ch. 15). A correlation real in the synthetic runs but incidental to the world would look like signal in training and evaporate on a real feed.</li>
-  <li data-n="12">Precision on sparse labels — earliness is worthless without a low false-positive rate, hardest to achieve on exactly the data-poor line where it matters most (Ch. 16).</li>
-  <li data-n="13">Presentation as claim — the interface can betray "importance, not cause" in a single confident headline (Ch. 19–20). The honest seams must be structural, not parenthetical.</li>
+  <p class="group">What I'd do next</p>
+  <li data-n="1">Pretraining — learn what normal looks like from unlabeled data first, since more slips to learn from clearly helped (Ch. 16).</li>
+  <li data-n="2">A more different disturbance — one that doesn't reach the floor through supplier deliveries (Ch. 15).</li>
+  <li data-n="3">Confidence that adapts — one fixed correction didn't carry over to new conditions (Ch. 18).</li>
+  <li data-n="4">A better gate — evidence that separates stages that slip from stages that still finish on time (Ch. 14).</li>
+  <li data-n="5">A cost-based threshold — set by what a missed slip and a false alarm really cost, instead of a fixed 5%.</li>
+  <p class="group">Known limits</p>
+  <li data-n="6">Synthetic data — the model may have learned habits of the generator. The known gaps are listed in the project's <a href="https://github.com/williamcs50/manufacturing-reality-orchestrator/blob/main/docs/systems/realism-gaps.md" target="_blank" rel="noopener">realism notes</a>.</li>
+  <li data-n="7">It misses most slips — even the best training run caught fewer than half (Ch. 22).</li>
+  <li data-n="8">Presentation as claim — the interface can betray "importance, not cause" in a single confident headline (Ch. 19–20).</li>
 </ul>
 </div>
 
@@ -922,17 +971,17 @@ only corroborated flags reach the queue</div>
   <div class="colophon-ring"><svg id="ring-col" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
   <p class="em">"Importance, not cause — a candidate for review, not a verdict."</p>
   <p>The Manufacturing Reality Orchestrator · <b>How It Works</b><br>
-  A living document, revised as the project develops.<br>
+  Revised to match the finished system and its results.<br>
   Set in <b>Space Grotesk</b>, system sans, and <b>IBM Plex Mono</b>.<br>
   <b>William Opyrchal</b> · 2026 · williamopyrchal.com</p>
 </section>
 
 </main>
 <footer style="border-top:1px solid rgba(255,255,255,.08);padding:1.2rem clamp(1rem,4vw,2.5rem);font-family:var(--f-mono);font-size:.7rem;color:var(--muted);text-align:center;letter-spacing:.04em;background:var(--bg2)">
-  © 2026 William Opyrchal · illustrative · synthetic scenario · no proprietary data · draft complete in concept and interface; open on construction and evidence
+  © 2026 William Opyrchal · illustrative · synthetic scenario · no proprietary data · complete
 </footer>
 <script>
-var EMBLEM_INNER = '\n<path d="M910.0,97.0 Q773.0,74.0 651.6,141.6" fill="none" stroke="#ff8443" stroke-width="3.2153846153846155" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.80s" repeatCount="indefinite"/><\/path>\n<path d="M910.0,163.0 Q789.8,115.3 675.3,175.5" fill="none" stroke="#f0b93a" stroke-width="2.523076923076923" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.8"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.87s" repeatCount="indefinite"/><\/path>\n<path d="M910.0,229.0 Q799.3,160.8 681.8,216.4" fill="none" stroke="#e8a02f" stroke-width="2.330769230769231" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.7583333333333333"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.94s" repeatCount="indefinite"/><\/path>\n<path d="M910.0,295.0 Q801.1,206.4 669.7,256.0" fill="none" stroke="#3fc9c0" stroke-width="1.9076923076923078" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.6666666666666666"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.01s" repeatCount="indefinite"/><\/path>\n<path d="M503.5,178.5 Q216.9,187.0 37.2,410.4" fill="none" stroke="#ff8a3a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 9" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-19" dur="0.85s" repeatCount="indefinite"/><\/path>\n<g><polygon points="86.0,354.0 161.2,387.6 86.0,421.2 10.8,387.6" fill="none" stroke="#2a3b49" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/><polygon points="150.0,360.0 262.8,410.4 150.0,460.8 37.2,410.4" fill="#ff8a3a" fill-opacity="0.14"/><path d="M150.0,360.0 L262.8,410.4 L150.0,460.8 L37.2,410.4 Z" fill="none" stroke="#ff8a3a" stroke-width="2" stroke-dasharray="6 6" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1s" repeatCount="indefinite"/><\/path><polygon points="180.0,390.0 212.0,404.3 212.0,374.3 180.0,360.0" fill="#43b0a6" fill-opacity="0.55"/><polygon points="212.0,404.3 180.0,418.6 180.0,388.6 212.0,374.3" fill="#43b0a6" fill-opacity="0.34"/><polygon points="180.0,360.0 212.0,374.3 180.0,388.6 148.0,374.3" fill="#43b0a6" fill-opacity="0.82"/><\/g>\n<rect x="910" y="70" width="270" height="54" rx="5" fill="#0d151d" stroke="#ff8443" stroke-width="1.8"/><rect x="910" y="70" width="270" height="54" rx="5" fill="#ff8443" fill-opacity="0.10"/><circle cx="925" cy="87" r="4" fill="#ff8443"/><text x="936.0" y="91.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Teamcenter<\/text><text x="936.0" y="105.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">PLM · ECO churn<\/text><text x="1166.0" y="91.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="13" fill="#ff8443" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">42%<\/text><path d="M1145,111 A11 11 0 0 1 1167,111" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="111" x2="1165.0" y2="111.0" stroke="#ff8443" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="115.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution<\/text>\n<rect x="910" y="136" width="270" height="54" rx="5" fill="#0d151d" stroke="#f0b93a" stroke-width="1.1"/><circle cx="925" cy="153" r="4" fill="#f0b93a"/><text x="936.0" y="157.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Dynamics 365<\/text><text x="936.0" y="171.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">ERP/MRP · supplier variance<\/text><text x="1166.0" y="157.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="11" fill="#f0b93a" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">24%<\/text><path d="M1145,177 A11 11 0 0 1 1167,177" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="177" x2="1158.0" y2="168.2" stroke="#f0b93a" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="181.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution<\/text>\n<rect x="910" y="202" width="270" height="54" rx="5" fill="#0d151d" stroke="#e8a02f" stroke-width="1.1"/><circle cx="925" cy="219" r="4" fill="#e8a02f"/><text x="936.0" y="223.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Opcenter<\/text><text x="936.0" y="237.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">MES · mill dwell<\/text><text x="1166.0" y="223.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="11" fill="#e8a02f" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">19%<\/text><path d="M1145,243 A11 11 0 0 1 1167,243" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="243" x2="1154.7" y2="234.1" stroke="#e8a02f" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="247.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution<\/text>\n<rect x="910" y="268" width="270" height="54" rx="5" fill="#0d151d" stroke="#3fc9c0" stroke-width="1.1"/><circle cx="925" cy="285" r="4" fill="#3fc9c0"/><text x="936.0" y="289.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Epsilon3<\/text><text x="936.0" y="303.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">procedures · requal<\/text><text x="1166.0" y="289.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="11" fill="#3fc9c0" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">8%<\/text><path d="M1145,309 A11 11 0 0 1 1167,309" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="309" x2="1148.6" y2="303.9" stroke="#3fc9c0" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="313.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution<\/text>\n<g><circle cx="590" cy="210" r="92" fill="#05080c"/><circle cx="590" cy="210" r="92" fill="none" stroke="#26333e" stroke-width="1.5"/><line x1="679.0" y1="210.0" x2="670.0" y2="210.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="678.7" y1="217.8" x2="674.7" y2="217.4" stroke="#33424e" stroke-width="1"/><line x1="677.6" y1="225.5" x2="673.7" y2="224.8" stroke="#33424e" stroke-width="1"/><line x1="676.0" y1="233.0" x2="672.1" y2="232.0" stroke="#33424e" stroke-width="1"/><line x1="673.6" y1="240.4" x2="669.9" y2="239.1" stroke="#33424e" stroke-width="1"/><line x1="670.7" y1="247.6" x2="667.0" y2="245.9" stroke="#33424e" stroke-width="1"/><line x1="667.1" y1="254.5" x2="659.3" y2="250.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="662.9" y1="261.0" x2="659.6" y2="258.8" stroke="#33424e" stroke-width="1"/><line x1="658.2" y1="267.2" x2="655.1" y2="264.6" stroke="#33424e" stroke-width="1"/><line x1="652.9" y1="272.9" x2="650.1" y2="270.1" stroke="#33424e" stroke-width="1"/><line x1="647.2" y1="278.2" x2="644.6" y2="275.1" stroke="#33424e" stroke-width="1"/><line x1="641.0" y1="282.9" x2="638.8" y2="279.6" stroke="#33424e" stroke-width="1"/><line x1="634.5" y1="287.1" x2="630.0" y2="279.3" stroke="#5a6b78" stroke-width="1.4"/><line x1="627.6" y1="290.7" x2="625.9" y2="287.0" stroke="#33424e" stroke-width="1"/><line x1="620.4" y1="293.6" x2="619.1" y2="289.9" stroke="#33424e" stroke-width="1"/><line x1="613.0" y1="296.0" x2="612.0" y2="292.1" stroke="#33424e" stroke-width="1"/><line x1="605.5" y1="297.6" x2="604.8" y2="293.7" stroke="#33424e" stroke-width="1"/><line x1="597.8" y1="298.7" x2="597.4" y2="294.7" stroke="#33424e" stroke-width="1"/><line x1="590.0" y1="299.0" x2="590.0" y2="290.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="582.2" y1="298.7" x2="582.6" y2="294.7" stroke="#33424e" stroke-width="1"/><line x1="574.5" y1="297.6" x2="575.2" y2="293.7" stroke="#33424e" stroke-width="1"/><line x1="567.0" y1="296.0" x2="568.0" y2="292.1" stroke="#33424e" stroke-width="1"/><line x1="559.6" y1="293.6" x2="560.9" y2="289.9" stroke="#33424e" stroke-width="1"/><line x1="552.4" y1="290.7" x2="554.1" y2="287.0" stroke="#33424e" stroke-width="1"/><line x1="545.5" y1="287.1" x2="550.0" y2="279.3" stroke="#5a6b78" stroke-width="1.4"/><line x1="539.0" y1="282.9" x2="541.2" y2="279.6" stroke="#33424e" stroke-width="1"/><line x1="532.8" y1="278.2" x2="535.4" y2="275.1" stroke="#33424e" stroke-width="1"/><line x1="527.1" y1="272.9" x2="529.9" y2="270.1" stroke="#33424e" stroke-width="1"/><line x1="521.8" y1="267.2" x2="524.9" y2="264.6" stroke="#33424e" stroke-width="1"/><line x1="517.1" y1="261.0" x2="520.4" y2="258.8" stroke="#33424e" stroke-width="1"/><line x1="512.9" y1="254.5" x2="520.7" y2="250.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="509.3" y1="247.6" x2="513.0" y2="245.9" stroke="#33424e" stroke-width="1"/><line x1="506.4" y1="240.4" x2="510.1" y2="239.1" stroke="#33424e" stroke-width="1"/><line x1="504.0" y1="233.0" x2="507.9" y2="232.0" stroke="#33424e" stroke-width="1"/><line x1="502.4" y1="225.5" x2="506.3" y2="224.8" stroke="#33424e" stroke-width="1"/><line x1="501.3" y1="217.8" x2="505.3" y2="217.4" stroke="#33424e" stroke-width="1"/><line x1="501.0" y1="210.0" x2="510.0" y2="210.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="501.3" y1="202.2" x2="505.3" y2="202.6" stroke="#33424e" stroke-width="1"/><line x1="502.4" y1="194.5" x2="506.3" y2="195.2" stroke="#33424e" stroke-width="1"/><line x1="504.0" y1="187.0" x2="507.9" y2="188.0" stroke="#33424e" stroke-width="1"/><line x1="506.4" y1="179.6" x2="510.1" y2="180.9" stroke="#33424e" stroke-width="1"/><line x1="509.3" y1="172.4" x2="513.0" y2="174.1" stroke="#33424e" stroke-width="1"/><line x1="512.9" y1="165.5" x2="520.7" y2="170.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="517.1" y1="159.0" x2="520.4" y2="161.2" stroke="#33424e" stroke-width="1"/><line x1="521.8" y1="152.8" x2="524.9" y2="155.4" stroke="#33424e" stroke-width="1"/><line x1="527.1" y1="147.1" x2="529.9" y2="149.9" stroke="#33424e" stroke-width="1"/><line x1="532.8" y1="141.8" x2="535.4" y2="144.9" stroke="#33424e" stroke-width="1"/><line x1="539.0" y1="137.1" x2="541.2" y2="140.4" stroke="#33424e" stroke-width="1"/><line x1="545.5" y1="132.9" x2="550.0" y2="140.7" stroke="#5a6b78" stroke-width="1.4"/><line x1="552.4" y1="129.3" x2="554.1" y2="133.0" stroke="#33424e" stroke-width="1"/><line x1="559.6" y1="126.4" x2="560.9" y2="130.1" stroke="#33424e" stroke-width="1"/><line x1="567.0" y1="124.0" x2="568.0" y2="127.9" stroke="#33424e" stroke-width="1"/><line x1="574.5" y1="122.4" x2="575.2" y2="126.3" stroke="#33424e" stroke-width="1"/><line x1="582.2" y1="121.3" x2="582.6" y2="125.3" stroke="#33424e" stroke-width="1"/><line x1="590.0" y1="121.0" x2="590.0" y2="130.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="597.8" y1="121.3" x2="597.4" y2="125.3" stroke="#33424e" stroke-width="1"/><line x1="605.5" y1="122.4" x2="604.8" y2="126.3" stroke="#33424e" stroke-width="1"/><line x1="613.0" y1="124.0" x2="612.0" y2="127.9" stroke="#33424e" stroke-width="1"/><line x1="620.4" y1="126.4" x2="619.1" y2="130.1" stroke="#33424e" stroke-width="1"/><line x1="627.6" y1="129.3" x2="625.9" y2="133.0" stroke="#33424e" stroke-width="1"/><line x1="634.5" y1="132.9" x2="630.0" y2="140.7" stroke="#5a6b78" stroke-width="1.4"/><line x1="641.0" y1="137.1" x2="638.8" y2="140.4" stroke="#33424e" stroke-width="1"/><line x1="647.2" y1="141.8" x2="644.6" y2="144.9" stroke="#33424e" stroke-width="1"/><line x1="652.9" y1="147.1" x2="650.1" y2="149.9" stroke="#33424e" stroke-width="1"/><line x1="658.2" y1="152.8" x2="655.1" y2="155.4" stroke="#33424e" stroke-width="1"/><line x1="662.9" y1="159.0" x2="659.6" y2="161.2" stroke="#33424e" stroke-width="1"/><line x1="667.1" y1="165.5" x2="659.3" y2="170.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="670.7" y1="172.4" x2="667.0" y2="174.1" stroke="#33424e" stroke-width="1"/><line x1="673.6" y1="179.6" x2="669.9" y2="180.9" stroke="#33424e" stroke-width="1"/><line x1="676.0" y1="187.0" x2="672.1" y2="188.0" stroke="#33424e" stroke-width="1"/><line x1="677.6" y1="194.5" x2="673.7" y2="195.2" stroke="#33424e" stroke-width="1"/><line x1="678.7" y1="202.2" x2="674.7" y2="202.6" stroke="#33424e" stroke-width="1"/><path d="M590.0,127.0 A83,83 0 1 1 526.0,262.9" fill="none" stroke="#1a0d05" stroke-width="9" stroke-linecap="round" opacity="0.85"/><path d="M590.0,127.0 A83,83 0 1 1 526.0,262.9" fill="none" stroke="#ff6a3d" stroke-width="6" stroke-linecap="round"/><circle cx="590" cy="210" r="52" fill="none" stroke="#182430" stroke-width="1"/><text x="590.0" y="174.0" font-family="ui-monospace,Menlo,monospace" font-size="7.5" fill="#c9d6e2" text-anchor="middle" letter-spacing="2" font-weight="500" opacity="1">INFERENCE<\/text><text x="590.0" y="185.0" font-family="ui-monospace,Menlo,monospace" font-size="7.5" fill="#c9d6e2" text-anchor="middle" letter-spacing="2" font-weight="500" opacity="1">ADVISORY<\/text><text x="590.0" y="216.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="25" fill="#eaf1f7" text-anchor="middle" letter-spacing="0" font-weight="700" opacity="1">3–4 wk<\/text><text x="590.0" y="231.0" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#b7c4d0" text-anchor="middle" letter-spacing="0" font-weight="400" opacity="1">SN-9 · slip risk<\/text><text x="590.0" y="253.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="15" fill="#ff8a4d" text-anchor="middle" letter-spacing="0.5" font-weight="700" opacity="1">64%<\/text><\/g>\n';
+var EMBLEM_INNER = '\n<path d="M910.0,97.0 Q773.0,74.0 651.6,141.6" fill="none" stroke="#ff8443" stroke-width="3.2153846153846155" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.80s" repeatCount="indefinite"/><\/path>\n<path d="M910.0,163.0 Q789.8,115.3 675.3,175.5" fill="none" stroke="#f0b93a" stroke-width="2.523076923076923" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.8"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.87s" repeatCount="indefinite"/><\/path>\n<path d="M910.0,229.0 Q799.3,160.8 681.8,216.4" fill="none" stroke="#e8a02f" stroke-width="2.330769230769231" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.7583333333333333"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.94s" repeatCount="indefinite"/><\/path>\n<path d="M910.0,295.0 Q801.1,206.4 669.7,256.0" fill="none" stroke="#3fc9c0" stroke-width="1.9076923076923078" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.6666666666666666"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.01s" repeatCount="indefinite"/><\/path>\n<path d="M503.5,178.5 Q216.9,187.0 37.2,410.4" fill="none" stroke="#ff8a3a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 9" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-19" dur="0.85s" repeatCount="indefinite"/><\/path>\n<g><polygon points="86.0,354.0 161.2,387.6 86.0,421.2 10.8,387.6" fill="none" stroke="#2a3b49" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/><polygon points="150.0,360.0 262.8,410.4 150.0,460.8 37.2,410.4" fill="#ff8a3a" fill-opacity="0.14"/><path d="M150.0,360.0 L262.8,410.4 L150.0,460.8 L37.2,410.4 Z" fill="none" stroke="#ff8a3a" stroke-width="2" stroke-dasharray="6 6" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1s" repeatCount="indefinite"/><\/path><polygon points="180.0,390.0 212.0,404.3 212.0,374.3 180.0,360.0" fill="#43b0a6" fill-opacity="0.55"/><polygon points="212.0,404.3 180.0,418.6 180.0,388.6 212.0,374.3" fill="#43b0a6" fill-opacity="0.34"/><polygon points="180.0,360.0 212.0,374.3 180.0,388.6 148.0,374.3" fill="#43b0a6" fill-opacity="0.82"/><\/g>\n<rect x="910" y="70" width="270" height="54" rx="5" fill="#0d151d" stroke="#ff8443" stroke-width="1.8"/><rect x="910" y="70" width="270" height="54" rx="5" fill="#ff8443" fill-opacity="0.10"/><circle cx="925" cy="87" r="4" fill="#ff8443"/><text x="936.0" y="91.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Teamcenter<\/text><text x="936.0" y="105.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">PLM · ECO churn<\/text><path d="M1145,111 A11 11 0 0 1 1167,111" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="111" x2="1165.0" y2="111.0" stroke="#ff8443" stroke-width="1.6" stroke-linecap="round"/>\n<rect x="910" y="136" width="270" height="54" rx="5" fill="#0d151d" stroke="#f0b93a" stroke-width="1.1"/><circle cx="925" cy="153" r="4" fill="#f0b93a"/><text x="936.0" y="157.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Dynamics 365<\/text><text x="936.0" y="171.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">ERP/MRP · supplier variance<\/text><path d="M1145,177 A11 11 0 0 1 1167,177" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="177" x2="1158.0" y2="168.2" stroke="#f0b93a" stroke-width="1.6" stroke-linecap="round"/>\n<rect x="910" y="202" width="270" height="54" rx="5" fill="#0d151d" stroke="#e8a02f" stroke-width="1.1"/><circle cx="925" cy="219" r="4" fill="#e8a02f"/><text x="936.0" y="223.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Opcenter<\/text><text x="936.0" y="237.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">MES · mill dwell<\/text><path d="M1145,243 A11 11 0 0 1 1167,243" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="243" x2="1154.7" y2="234.1" stroke="#e8a02f" stroke-width="1.6" stroke-linecap="round"/>\n<rect x="910" y="268" width="270" height="54" rx="5" fill="#0d151d" stroke="#3fc9c0" stroke-width="1.1"/><circle cx="925" cy="285" r="4" fill="#3fc9c0"/><text x="936.0" y="289.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Epsilon3<\/text><text x="936.0" y="303.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">procedures · requal<\/text><path d="M1145,309 A11 11 0 0 1 1167,309" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="309" x2="1148.6" y2="303.9" stroke="#3fc9c0" stroke-width="1.6" stroke-linecap="round"/>\n<g><circle cx="590" cy="210" r="92" fill="#05080c"/><circle cx="590" cy="210" r="92" fill="none" stroke="#26333e" stroke-width="1.5"/><line x1="679.0" y1="210.0" x2="670.0" y2="210.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="678.7" y1="217.8" x2="674.7" y2="217.4" stroke="#33424e" stroke-width="1"/><line x1="677.6" y1="225.5" x2="673.7" y2="224.8" stroke="#33424e" stroke-width="1"/><line x1="676.0" y1="233.0" x2="672.1" y2="232.0" stroke="#33424e" stroke-width="1"/><line x1="673.6" y1="240.4" x2="669.9" y2="239.1" stroke="#33424e" stroke-width="1"/><line x1="670.7" y1="247.6" x2="667.0" y2="245.9" stroke="#33424e" stroke-width="1"/><line x1="667.1" y1="254.5" x2="659.3" y2="250.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="662.9" y1="261.0" x2="659.6" y2="258.8" stroke="#33424e" stroke-width="1"/><line x1="658.2" y1="267.2" x2="655.1" y2="264.6" stroke="#33424e" stroke-width="1"/><line x1="652.9" y1="272.9" x2="650.1" y2="270.1" stroke="#33424e" stroke-width="1"/><line x1="647.2" y1="278.2" x2="644.6" y2="275.1" stroke="#33424e" stroke-width="1"/><line x1="641.0" y1="282.9" x2="638.8" y2="279.6" stroke="#33424e" stroke-width="1"/><line x1="634.5" y1="287.1" x2="630.0" y2="279.3" stroke="#5a6b78" stroke-width="1.4"/><line x1="627.6" y1="290.7" x2="625.9" y2="287.0" stroke="#33424e" stroke-width="1"/><line x1="620.4" y1="293.6" x2="619.1" y2="289.9" stroke="#33424e" stroke-width="1"/><line x1="613.0" y1="296.0" x2="612.0" y2="292.1" stroke="#33424e" stroke-width="1"/><line x1="605.5" y1="297.6" x2="604.8" y2="293.7" stroke="#33424e" stroke-width="1"/><line x1="597.8" y1="298.7" x2="597.4" y2="294.7" stroke="#33424e" stroke-width="1"/><line x1="590.0" y1="299.0" x2="590.0" y2="290.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="582.2" y1="298.7" x2="582.6" y2="294.7" stroke="#33424e" stroke-width="1"/><line x1="574.5" y1="297.6" x2="575.2" y2="293.7" stroke="#33424e" stroke-width="1"/><line x1="567.0" y1="296.0" x2="568.0" y2="292.1" stroke="#33424e" stroke-width="1"/><line x1="559.6" y1="293.6" x2="560.9" y2="289.9" stroke="#33424e" stroke-width="1"/><line x1="552.4" y1="290.7" x2="554.1" y2="287.0" stroke="#33424e" stroke-width="1"/><line x1="545.5" y1="287.1" x2="550.0" y2="279.3" stroke="#5a6b78" stroke-width="1.4"/><line x1="539.0" y1="282.9" x2="541.2" y2="279.6" stroke="#33424e" stroke-width="1"/><line x1="532.8" y1="278.2" x2="535.4" y2="275.1" stroke="#33424e" stroke-width="1"/><line x1="527.1" y1="272.9" x2="529.9" y2="270.1" stroke="#33424e" stroke-width="1"/><line x1="521.8" y1="267.2" x2="524.9" y2="264.6" stroke="#33424e" stroke-width="1"/><line x1="517.1" y1="261.0" x2="520.4" y2="258.8" stroke="#33424e" stroke-width="1"/><line x1="512.9" y1="254.5" x2="520.7" y2="250.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="509.3" y1="247.6" x2="513.0" y2="245.9" stroke="#33424e" stroke-width="1"/><line x1="506.4" y1="240.4" x2="510.1" y2="239.1" stroke="#33424e" stroke-width="1"/><line x1="504.0" y1="233.0" x2="507.9" y2="232.0" stroke="#33424e" stroke-width="1"/><line x1="502.4" y1="225.5" x2="506.3" y2="224.8" stroke="#33424e" stroke-width="1"/><line x1="501.3" y1="217.8" x2="505.3" y2="217.4" stroke="#33424e" stroke-width="1"/><line x1="501.0" y1="210.0" x2="510.0" y2="210.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="501.3" y1="202.2" x2="505.3" y2="202.6" stroke="#33424e" stroke-width="1"/><line x1="502.4" y1="194.5" x2="506.3" y2="195.2" stroke="#33424e" stroke-width="1"/><line x1="504.0" y1="187.0" x2="507.9" y2="188.0" stroke="#33424e" stroke-width="1"/><line x1="506.4" y1="179.6" x2="510.1" y2="180.9" stroke="#33424e" stroke-width="1"/><line x1="509.3" y1="172.4" x2="513.0" y2="174.1" stroke="#33424e" stroke-width="1"/><line x1="512.9" y1="165.5" x2="520.7" y2="170.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="517.1" y1="159.0" x2="520.4" y2="161.2" stroke="#33424e" stroke-width="1"/><line x1="521.8" y1="152.8" x2="524.9" y2="155.4" stroke="#33424e" stroke-width="1"/><line x1="527.1" y1="147.1" x2="529.9" y2="149.9" stroke="#33424e" stroke-width="1"/><line x1="532.8" y1="141.8" x2="535.4" y2="144.9" stroke="#33424e" stroke-width="1"/><line x1="539.0" y1="137.1" x2="541.2" y2="140.4" stroke="#33424e" stroke-width="1"/><line x1="545.5" y1="132.9" x2="550.0" y2="140.7" stroke="#5a6b78" stroke-width="1.4"/><line x1="552.4" y1="129.3" x2="554.1" y2="133.0" stroke="#33424e" stroke-width="1"/><line x1="559.6" y1="126.4" x2="560.9" y2="130.1" stroke="#33424e" stroke-width="1"/><line x1="567.0" y1="124.0" x2="568.0" y2="127.9" stroke="#33424e" stroke-width="1"/><line x1="574.5" y1="122.4" x2="575.2" y2="126.3" stroke="#33424e" stroke-width="1"/><line x1="582.2" y1="121.3" x2="582.6" y2="125.3" stroke="#33424e" stroke-width="1"/><line x1="590.0" y1="121.0" x2="590.0" y2="130.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="597.8" y1="121.3" x2="597.4" y2="125.3" stroke="#33424e" stroke-width="1"/><line x1="605.5" y1="122.4" x2="604.8" y2="126.3" stroke="#33424e" stroke-width="1"/><line x1="613.0" y1="124.0" x2="612.0" y2="127.9" stroke="#33424e" stroke-width="1"/><line x1="620.4" y1="126.4" x2="619.1" y2="130.1" stroke="#33424e" stroke-width="1"/><line x1="627.6" y1="129.3" x2="625.9" y2="133.0" stroke="#33424e" stroke-width="1"/><line x1="634.5" y1="132.9" x2="630.0" y2="140.7" stroke="#5a6b78" stroke-width="1.4"/><line x1="641.0" y1="137.1" x2="638.8" y2="140.4" stroke="#33424e" stroke-width="1"/><line x1="647.2" y1="141.8" x2="644.6" y2="144.9" stroke="#33424e" stroke-width="1"/><line x1="652.9" y1="147.1" x2="650.1" y2="149.9" stroke="#33424e" stroke-width="1"/><line x1="658.2" y1="152.8" x2="655.1" y2="155.4" stroke="#33424e" stroke-width="1"/><line x1="662.9" y1="159.0" x2="659.6" y2="161.2" stroke="#33424e" stroke-width="1"/><line x1="667.1" y1="165.5" x2="659.3" y2="170.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="670.7" y1="172.4" x2="667.0" y2="174.1" stroke="#33424e" stroke-width="1"/><line x1="673.6" y1="179.6" x2="669.9" y2="180.9" stroke="#33424e" stroke-width="1"/><line x1="676.0" y1="187.0" x2="672.1" y2="188.0" stroke="#33424e" stroke-width="1"/><line x1="677.6" y1="194.5" x2="673.7" y2="195.2" stroke="#33424e" stroke-width="1"/><line x1="678.7" y1="202.2" x2="674.7" y2="202.6" stroke="#33424e" stroke-width="1"/><path d="M590.0,127.0 A83,83 0 1 1 526.0,262.9" fill="none" stroke="#1a0d05" stroke-width="9" stroke-linecap="round" opacity="0.85"/><path d="M590.0,127.0 A83,83 0 1 1 526.0,262.9" fill="none" stroke="#ff6a3d" stroke-width="6" stroke-linecap="round"/><circle cx="590" cy="210" r="52" fill="none" stroke="#182430" stroke-width="1"/><text x="590.0" y="174.0" font-family="ui-monospace,Menlo,monospace" font-size="7.5" fill="#c9d6e2" text-anchor="middle" letter-spacing="2" font-weight="500" opacity="1">INFERENCE<\/text><text x="590.0" y="185.0" font-family="ui-monospace,Menlo,monospace" font-size="7.5" fill="#c9d6e2" text-anchor="middle" letter-spacing="2" font-weight="500" opacity="1">ADVISORY<\/text><text x="590.0" y="216.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="25" fill="#eaf1f7" text-anchor="middle" letter-spacing="0" font-weight="700" opacity="1">3–4 wk<\/text><text x="590.0" y="231.0" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#b7c4d0" text-anchor="middle" letter-spacing="0" font-weight="400" opacity="1">SN-9 · slip risk<\/text><text x="590.0" y="253.0" font-family="\'Space Grotesk\',system-ui,sans-serif" font-size="15" fill="#ff8a4d" text-anchor="middle" letter-spacing="0.5" font-weight="700" opacity="1">64%<\/text><\/g>\n';
 
 (function(){
   var NS="http://www.w3.org/2000/svg";
@@ -964,7 +1013,7 @@ var EMBLEM_INNER = '\n<path d="M910.0,97.0 Q773.0,74.0 651.6,141.6" fill="none" 
     if(cover){cover.setAttribute('viewBox','0 0 1240 560');cover.setAttribute('preserveAspectRatio','xMidYMid meet');cover.innerHTML=EMBLEM_INNER;}
     var bigs=['ring-title','ring-p1','ring-p2','ring-p3','ring-p4','ring-col'];
     bigs.forEach(function(id){var s=document.getElementById(id);if(s)bezel(s,true);});
-    for(var n=1;n<=21;n++){var id='ring-'+(n<10?'0':'')+n;var s=document.getElementById(id);if(s)bezel(s,false);}
+    for(var n=1;n<=22;n++){var id='ring-'+(n<10?'0':'')+n;var s=document.getElementById(id);if(s)bezel(s,false);}
   }
   if(document.readyState!=='loading')drawAll();else document.addEventListener('DOMContentLoaded',drawAll);
 })();
