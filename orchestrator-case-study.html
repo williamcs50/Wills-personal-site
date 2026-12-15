@@ -719,13 +719,13 @@
           <p>
             Rather than watch readings in isolation, the system learns the engine's normal
             <strong>command-to-response behavior</strong> &mdash; given the controls and current
-            state, what the channels should do &mdash; and flags departures from it. Trained on a
-            system's abundant normal operating history rather than its scarce failures, it ignores
+            state, what the channels should do &mdash; and flags departures from it. It is trained on a
+            system's abundant normal operating history rather than its scarce failures, and the aim is to ignore
             benign changes that are merely the expected response to a command: a pressure rising
             because the engine was throttled up is expected; the same rise without the command is not.
           </p>
           <p>
-            Each sensor is treated as its own kind of signal. A dedicated <strong>encoder</strong>
+            Each sensor is treated as its own kind of signal. A shared <strong>encoder</strong>
             turns each channel into a common representation, and an <strong>attention layer</strong>
             fuses those representations to weigh the channels against one another. The model forecasts
             what each channel should do next, and the gap between forecast and reality becomes the
@@ -913,8 +913,8 @@
             the faults it's meant to catch. A <strong>physics-based synthetic generator</strong>
             supplies both for the prototype. A reduced-order engine model produces nominal telemetry
             with realistic cross-channel correlation &mdash; driven through a duty cycle (startup
-            ramp, steady state, throttle changes, shutdown) and layered with sensor noise, channel
-            lag, and run-to-run variation.
+            ramp, steady state, throttle changes, shutdown) and layered with sensor noise, calibration
+            offsets, and run-to-run variation.
           </p>
           <p>
             Faults are <strong>injected as physical perturbations</strong> in that same model &mdash;

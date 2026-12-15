@@ -738,9 +738,9 @@
 
           <h3>A forward prediction &mdash; the learned part</h3>
           <p>
-            Trained on the history of past stages, each labeled by what actually happened, the model learns that
-            a particular <em>joint early signature</em> precedes a schedule slip: churn up, variance widening,
-            dwell creeping, all at once, none alarming alone. The output is an early flag &mdash; <em>this stage
+            Trained on the history of past stages, each labeled by what actually happened, the model learns which
+            <em>early patterns</em> tend to come before a schedule slip, such as dwell creeping while churn is up,
+            none alarming alone. The output is an early flag &mdash; <em>this stage
             is developing the shape of stages that later slipped.</em> Not demand forecasting; a schedule slip
             forecast from the factory&rsquo;s own internal, cross-system operating signals.
           </p>
@@ -763,7 +763,7 @@
             The attribution reports <strong>importance, not causation.</strong> Run continuously, the model
             scores each stage, computes attributions on elevated predictions, checks for a corroborating
             requalification in Epsilon3, and emits a ranked
-            queue of hypotheses: <em>here is the risk, here is the upstream signature that appears to drive it,
+            queue of hypotheses: <em>here is the risk, here is what the model leaned on,
             go look.</em> It is judged by its hit rate, not by whether any single flag is true.
           </p>
         </div>
@@ -889,7 +889,7 @@
             <li><strong>Confidence didn&rsquo;t transfer.</strong> It was well calibrated on the disturbance the model trained on, but too low on the new one.</li>
             <li><strong>Requiring a corroborating event barely helped.</strong> It raised the share of flags that were real from about 44% to 49%, but dropped nearly half of the slips caught.</li>
           </ul>
-          <h3>What did</h3>
+          <h3>What held up</h3>
           <p>
             The cost check found spending running high at a healthy-looking cell on 29 to 46% of
             caught slips, against under 2% of stages that didn&rsquo;t slip.
@@ -963,7 +963,7 @@
           <ul>
             <li><strong>First:</strong> pretrain on unlabeled data, since more slips to learn from clearly helped.</li>
             <li><strong>Next:</strong> harden against a richer library of disturbances, and tune the flag threshold against a real human-cost function &mdash; the point where an investigated flag pays off often enough to stay trusted.</li>
-            <li><strong>Then:</strong> learn the influence topology <em>between</em> systems, so a flag traces a path through the stack &mdash; churn to supplier to cell to downstream WIP &mdash; rather than a bag of weighted inputs.</li>
+            <li><strong>Then:</strong> learn the influence topology <em>between</em> systems, so a flag traces a path through the stack &mdash; churn to supplier to cell to downstream cost &mdash; rather than a bag of weighted inputs.</li>
           </ul>
           <p>The honest unknowns sit in the same territory:</p>
           <ul>
@@ -1012,7 +1012,7 @@
               <ul class="stack-list">
                 <li>Teamcenter (PLM) &middot; Dynamics 365 (ERP/MRP)</li>
                 <li>Opcenter (MES) &middot; Epsilon3 (procedures)</li>
-                <li>Dense streams + sparse events</li>
+                <li>Six daily channels + requalification checks</li>
               </ul>
             </div>
             <div>

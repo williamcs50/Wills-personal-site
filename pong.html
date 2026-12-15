@@ -805,7 +805,7 @@
             action &mdash; the expected return, or <em>Q-value</em>, of each of Pong&rsquo;s six joystick
             actions, which come down to moving up, staying, or moving down. The agent mostly takes the highest-value action and occasionally explores at
             random. Each transition is stored; minibatches are replayed to break correlation; and a
-            slowly-updated copy of the network (the <strong>target network</strong>) provides a
+            periodically updated copy of the network (the <strong>target network</strong>) provides a
             stable learning signal:
           </p>
           <div class="code-block"><span class="comment"># one gradient step (Deep Q-learning)</span>
