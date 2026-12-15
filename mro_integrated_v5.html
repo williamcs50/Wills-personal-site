@@ -1239,7 +1239,7 @@ window.addEventListener("resize", mroBuild);
         arc.setAttribute("d","M"+best[0].toFixed(1)+","+best[1].toFixed(1)+" Q"+mx.toFixed(1)+","+my.toFixed(1)+" "+ex.toFixed(1)+","+ey.toFixed(1));}
       if(best&&lbl){
         // RCV and MILL labels sit left of their corner and INT sits right, so
-        // MILL and INT never stack on top of each other near screen centre.
+        // MILL and INT never stack on top of each other near screen center.
         var side = z.id==="INT" ? 1 : -1;
         lbl.setAttribute("x", (best[0] + side*9).toFixed(1));
         lbl.setAttribute("y", (best[1] - 7).toFixed(1));

@@ -794,9 +794,9 @@
         <div class="prose">
           <h2 style="margin-bottom: 28px;">From 210&times;160 pixels to a move.</h2>
           <p>
-            Each Atari frame arrives as a 210&times;160 colour image. It&rsquo;s converted to
+            Each Atari frame arrives as a 210&times;160 color image. It&rsquo;s converted to
             grayscale, downsampled to 84&times;84, and the last four frames are stacked so the
-            network can see motion &mdash; which way the ball is travelling, and how fast. That
+            network can see motion &mdash; which way the ball is traveling, and how fast. That
             stack is the only input. There is no score feed, no ball coordinates, no hand-built
             features.
           </p>
@@ -893,7 +893,7 @@ loss.backward(); opt.step()                       <span class="comment"># SGD on
         <div class="prose" style="margin-top: 8px;">
           <p>
             Everything in the demo is <strong>representative</strong> &mdash; a stand-in curve
-            and a hand-tuned agent &mdash; and labelled as such. Recorded gameplay is
+            and a hand-tuned agent &mdash; and labeled as such. Recorded gameplay is
             <a href="#gameplay">above</a>, and the full reward logs are in the
             <a href="https://github.com/williamcs50/pong-from-pixels/tree/main/docs/runs/run-02" target="_blank" rel="noopener">repository</a>.
           </p>
