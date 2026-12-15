@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MRO — integrated</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MRO advisory replay</title>
 <style>
 
 :root{
@@ -31,6 +31,9 @@ html,body{margin:0;background:var(--black);color:var(--ink);font-family:var(--mo
 .pill .dot{width:6px;height:6px;border-radius:50%;border:1px solid var(--faint);flex:0 0 auto;}
 .pill .lab{overflow:hidden;text-overflow:ellipsis;}
 .pill .pct{margin-left:auto;font-weight:700;color:var(--faint);}
+.q-ctl{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--panel);border:1px solid var(--tstroke);border-radius:3px;padding:4px 9px;cursor:pointer;}
+.q-ctl:hover:not(:disabled),.q-ctl:focus-visible{border-color:var(--orange);color:var(--ink);}
+.q-ctl:disabled{opacity:.35;cursor:default;}
 .pill.active{border-color:var(--orange);background:var(--riskbg);color:var(--ink);}
 .pill.active .dot{background:var(--orange);border-color:var(--orange);}
 .pill.active .pct{color:var(--orange);}
@@ -71,10 +74,11 @@ html,body{margin:0;background:var(--black);color:var(--ink);font-family:var(--mo
 .imp .l1{font-size:7.6px;margin-top:6px;} .imp .l2{font-size:6.8px;color:var(--muted);margin-top:2px;}
 .imp.primary{background:var(--riskbg);border:1.5px dashed var(--orange);} .imp.primary .code,.imp.primary .tag{color:var(--orange);} .imp.primary .l1{color:var(--amber);}
 .imp.secondary{background:var(--panel);border:1px dashed var(--orange);opacity:0.85;} .imp.secondary .code{color:var(--amber);} .imp.secondary .tag{color:var(--faint);} .imp.secondary .l1{color:var(--amber);}
+.imp.read{background:var(--panel);border:1px solid var(--teal);} .imp.read .code,.imp.read .tag{color:var(--teal);} .imp.read .l1{color:var(--ink);}
 .imp.nominal{flex:1;background:var(--panel);border:1px solid var(--tstroke);opacity:0.75;}
 .imp.nominal .code{color:var(--muted);font-size:8.5px;font-weight:600;font-family:var(--mono);}
 .imp.nominal .zs{font-size:8px;color:var(--faint);margin-top:6px;} .imp.nominal .sub{font-size:6.8px;color:var(--faint2);margin-top:2px;}
-.imp.nominal .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--nominal);margin-right:6px;}
+.imp.nominal .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--faint2);margin-right:6px;}
 .g-head{display:flex;align-items:center;cursor:pointer;margin-top:4px;}
 .g-head .sub{font-size:8px;color:var(--faint);letter-spacing:0.3px;margin-left:10px;}
 .g-head .caret{margin-left:auto;font-size:8px;color:var(--orange);}
@@ -178,35 +182,9 @@ html,body{margin:0;background:var(--black);color:var(--ink);font-family:var(--mo
 <div id="bay-root" style="width:100%;height:100%;background:#0a0d10;border-radius:8px;overflow:hidden;position:relative;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#c8d4e0;">
 <div style="position:absolute;top:12px;left:16px;z-index:2;font-size:11px;letter-spacing:1.5px;color:#6a7580;">FACTORY <span style="color:#3d4550;">//</span> <span style="color:#c8d4e0;">GS2 INTEGRATION BAY · MERRITT ISLAND</span></div>
 
-<div style="display:none;position:absolute;top:38px;left:16px;z-index:2;font-family:inherit;font-size:9px;color:#6a7580;letter-spacing:0.5px;line-height:1.7;padding:8px 10px;background:rgba(10,15,20,0.8);border:0.5px solid #2a3540;border-radius:2px;max-width:220px;">
-<div style="color:#8fa3b5;letter-spacing:1px;margin-bottom:4px;font-weight:600;">LEGEND</div>
-<div><span style="color:#4a8a9c;">●</span> zone hotspot · live signal</div>
-<div><span style="color:#4ad0e0;">━</span> attention line · signal → verdict</div>
-<div><span style="color:#e07a3a;">◉</span> fusion orb · coupled drift verdict</div>
-</div>
-
-<div style="position:absolute;top:12px;right:16px;z-index:2;display:none;gap:12px;align-items:center;">
-<span style="font-size:10px;letter-spacing:1.5px;color:#3d4550;">DRAG · SCROLL · SHIFT+DRAG PAN</span>
-<button id="bay-state" style="font-family:inherit;font-size:10px;letter-spacing:1px;color:#e07a3a;background:rgba(30,10,10,0.85);border:1px solid #e07a3a;padding:6px 10px;border-radius:2px;cursor:pointer;font-weight:600;">⚠ AT RISK</button>
-</div>
 <!-- camera preset buttons removed; CAM_PRESETS/setCameraPreset engine retained for the guided tour -->
 
-<div id="statusBar" style="position:absolute;bottom:12px;left:16px;z-index:2;font-size:11px;">
-<span style="color:#e07a3a;letter-spacing:1.5px;font-weight:600;">⚠ STAGE SN-9</span>
-<span style="color:#6a3a1a;margin:0 6px;">·</span>
-<span style="color:#e07a3a;">T-8 weeks → predicted slip: 3–4 weeks</span>
-<span style="color:#6a3a1a;margin:0 10px;">·</span>
-<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e07a3a;vertical-align:middle;margin-right:6px;animation:pulseDot 1.4s ease-in-out infinite;box-shadow:0 0 8px #e07a3a;"></span>
-<span style="color:#e07a3a;letter-spacing:1px;font-weight:700;">AT RISK</span>
-</div>
-
-<div id="causeChips" style="position:absolute;bottom:40px;left:16px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;max-width:70%;">
-<div style="font-family:inherit;font-size:10px;letter-spacing:0.5px;padding:5px 10px;border:1px solid #c9541a;border-radius:2px;color:#e07a3a;background:rgba(30,10,10,0.85);font-weight:500;">RCV · long-lead forging drift +4 wks</div>
-<div style="font-family:inherit;font-size:10px;letter-spacing:0.5px;padding:5px 10px;border:1px solid #c9541a;border-radius:2px;color:#e07a3a;background:rgba(30,10,10,0.85);font-weight:500;">MILL · ECO propagation gap Teamcenter → D365</div>
-<div style="font-family:inherit;font-size:10px;letter-spacing:0.5px;padding:5px 10px;border:1px solid #c9541a;border-radius:2px;color:#e07a3a;background:rgba(30,10,10,0.85);font-weight:500;">INT · weld cell requalification collision</div>
-</div>
-
-<div style="position:absolute;bottom:12px;right:16px;z-index:2;font-size:10px;color:#3d4550;letter-spacing:0.5px;">Illustrative · synthetic scenario · no proprietary data</div>
+<div style="position:absolute;bottom:12px;right:16px;z-index:2;font-size:10px;color:#3d4550;letter-spacing:0.5px;">Synthetic data · replay of real model output</div>
 <div id="mro-hud" style="position:absolute;inset:0;z-index:3;pointer-events:none;"><svg id="mro-svg" width="100%" height="100%" preserveAspectRatio="none" style="display:block;overflow:visible;"></svg></div>
 <div id="bay-canvas" style="position:absolute;inset:0;cursor:grab;"></div>
 </div>
@@ -219,12 +197,15 @@ html,body{margin:0;background:var(--black);color:var(--ink);font-family:var(--mo
   <div class="hz">
     <span class="h-title">MANUFACTURING REALITY ORCHESTRATOR</span>
     <span class="h-sub">advisory layer · read-only over the planning stack</span>
-    <span class="h-right">last update 2026-08-18 14:32:07Z</span>
+    <span class="h-right" id="run-info"></span>
   </div>
   <div class="rule"></div>
   <div class="queue">
-    <span class="q-lbl">FLAGGED EVENTS</span><span class="q-sub">3 · ranked</span>
+    <span class="q-lbl">FLAGGED EVENTS</span><span class="q-sub" id="q-count"></span>
+    <select class="q-ctl" id="q-copy" aria-label="Disturbance"></select>
+    <button class="q-ctl" id="q-prev" aria-label="Previous three">&lsaquo;</button>
     <div class="q-pills" id="q-pills"></div>
+    <button class="q-ctl" id="q-next" aria-label="Next three">&rsaquo;</button>
   </div>
   <div class="rule"></div>
   <div class="eyebrow">INFERENCE ADVISORY <span class="sub">— selected event · importance, not proof · for human review · verdict & systems mirrored on the floor above</span></div>
@@ -232,18 +213,18 @@ html,body{margin:0;background:var(--black);color:var(--ink);font-family:var(--mo
     <div class="dial" id="dial"></div>
     <div class="col"><div class="ct">ADVISORY</div><p id="c-adv"></p></div>
     <div class="col desc"><div class="ct">DESCRIPTION</div><div class="scroll"><p id="c-desc"></p></div><div class="scrollnote">↓ scroll for full reasoning</div></div>
-    <div class="col"><div class="ct">RECOMMENDED INTERVENTION</div><p id="c-int"></p></div>
+    <div class="col"><div class="ct">RECOMMENDED PLACE TO LOOK</div><p id="c-int"></p></div>
   </div>
   <div class="rule"></div>
-  <div class="sec-lbl">INFORMATION SOURCES <span class="sub">— all four systems read; weight = how much each drove this flag</span></div>
+  <div class="sec-lbl">INFORMATION SOURCES <span class="sub">— the model reads three systems, the gate reads Epsilon3; weight = share of the attribution</span></div>
   <div class="row4" id="sources"></div>
   <div class="rule"></div>
-  <div class="sec-lbl">RESOURCE IMPACT <span class="sub">— zones the inferred event is expected to affect · lit on the floor above (dashed = inferred, not observed)</span></div>
+  <div class="sec-lbl">RESOURCE IMPACT <span class="sub">— lit on the floor above · dashed = inferred, not observed · solid = read by the model</span></div>
   <div class="row-imp" id="impact"></div>
   <div class="rule"></div>
   <div class="g-head" id="gantt-toggle"><span class="sec-lbl">SCHEDULE IMPACT</span><span class="sub">— planned vs inferred · pulldown</span><span class="caret" id="g-caret">▴ collapse</span></div>
   <div id="gantt-body"></div>
-  <div class="foot">Illustrative · synthetic scenario · no proprietary data · integrated build v5</div>
+  <div class="foot">All data is synthetic · advisories exported from the one test run · the system only advises</div>
 </section>
 
 <!-- ===================== GUIDED TOUR ===================== -->
@@ -389,7 +370,7 @@ html,body{margin:0;background:var(--black);color:var(--ink);font-family:var(--mo
     {id:'FWD',   name:'FWD',   fullName:'GS2 FWD VERTICAL BUILD',   x:95, z:-30, w:45, d:40, tint:mats.zoneFWD,  atRisk:false},
     {id:'RCV',   name:'RCV',   fullName:'RECEIVING · FORGING INSP', x:-90,z:35,  w:55, d:35, tint:mats.zoneRCV,  atRisk:true},
     {id:'MILL',  name:'MILL',  fullName:'ISOGRID MILLING',          x:-25,z:35,  w:45, d:35, tint:mats.zoneMILL, atRisk:true},
-    {id:'INT',   name:'INT',   fullName:'STAGE SN-9 · INTEGRATION', x:35, z:35,  w:60, d:35, tint:mats.zoneINT,  atRisk:true},
+    {id:'INT',   name:'INT',   fullName:'ASSEMBLY · INTEGRATION', x:35, z:35,  w:60, d:35, tint:mats.zoneINT,  atRisk:true},
     {id:'CMP',   name:'CMP',   fullName:'COMPOSITE LAYUP',          x:105,z:35,  w:45, d:35, tint:mats.zoneCMP,  atRisk:false}
   ];
   var zoneGroups={};
@@ -1105,69 +1086,7 @@ html,body{margin:0;background:var(--black);color:var(--ink);font-family:var(--mo
     if(zg.userData.amberOverlay)zg.userData.amberOverlay.visible=false;
     if(zg.userData.alertPosts)zg.userData.alertPosts.visible=false;
   });
-  (function(){var _sb=document.getElementById('statusBar');if(_sb)_sb.style.display='none';
-   var _cc=document.getElementById('causeChips');if(_cc)_cc.style.display='none';})();
-function genHUD(W,H){
-  var tx=W-196, cx=Math.round(W/2), cy=150;
-  var F='font-family="ui-monospace,Menlo,monospace"';
-  function tile(T,c){
-    var lx=tx+16,ly=T+18,gx=tx+140,gy=T+28,s='<g>';
-    s+='<rect x="'+tx+'" y="'+T+'" width="172" height="48" rx="4" fill="'+c.fill+'" fill-opacity="'+c.op+'" stroke="'+c.stroke+'" stroke-width="'+c.sw+'"/>';
-    s+='<circle cx="'+(tx+7)+'" cy="'+(T+7)+'" r="1.3" fill="'+c.screw+'"/><circle cx="'+(tx+165)+'" cy="'+(T+7)+'" r="1.3" fill="'+c.screw+'"/><circle cx="'+(tx+7)+'" cy="'+(T+41)+'" r="1.3" fill="'+c.screw+'"/><circle cx="'+(tx+165)+'" cy="'+(T+41)+'" r="1.3" fill="'+c.screw+'"/>';
-    s+='<circle cx="'+lx+'" cy="'+ly+'" r="3.5" fill="'+c.lamp+'"/><circle cx="'+lx+'" cy="'+ly+'" r="5.5" fill="none" stroke="'+c.lamp+'" stroke-width="0.6" opacity="0.45"/>';
-    s+='<text x="'+(tx+28)+'" y="'+(T+16)+'" fill="'+c.name+'" '+F+' font-size="10">'+c.title+'</text>';
-    s+='<text x="'+(tx+28)+'" y="'+(T+28)+'" fill="'+c.subc+'" '+F+' font-size="7.5">'+c.sub+'</text>';
-    s+='<path d="M'+(gx-15)+','+gy+' A15 15 0 0 1 '+(gx+15)+','+gy+'" fill="none" stroke="'+c.gtrack+'" stroke-width="2.5"/>';
-    s+='<path d="'+c.arc(gx,gy)+'" fill="none" stroke="'+c.lamp+'" stroke-width="2.5" stroke-linecap="round"/>';
-    var n=c.needle(gx,gy);
-    s+='<line x1="'+gx+'" y1="'+gy+'" x2="'+n[0]+'" y2="'+n[1]+'" stroke="'+c.name+'" stroke-width="1.3" stroke-linecap="round"/><circle cx="'+gx+'" cy="'+gy+'" r="2" fill="'+c.name+'"/>';
-    return s+'</g>';
-  }
-  var amberLow=function(gx,gy){return 'M'+(gx-15)+','+gy+' A15 15 0 0 1 '+(gx-3)+','+(gy-13);};
-  var amberHi=function(gx,gy){return 'M'+(gx+2)+','+(gy-15)+' A15 15 0 0 1 '+(gx+15)+','+gy;};
-  var tealLow=function(gx,gy){return 'M'+(gx-15)+','+gy+' A15 15 0 0 1 '+(gx-3)+','+(gy-13);};
-  var nAmberMid=function(gx,gy){return [gx-2,gy-15];};
-  var nDrift=function(gx,gy){return [gx+13,gy-6];};
-  var nLow=function(gx,gy){return [gx-13,gy-6];};
-
-  var tiles=''
-   +tile(44,{fill:'#0d0a05',op:0.6,stroke:'#e0b23a',sw:0.9,screw:'#5a4a24',lamp:'#e0b23a',name:'#f0d89a',subc:'#b89a4a',title:'Teamcenter',sub:'PLM \u00b7 ECO spec change',gtrack:'#3a2c12',arc:amberHi,needle:nAmberMid})
-   +tile(98,{fill:'#100a05',op:0.66,stroke:'#e07a3a',sw:1.2,screw:'#5a4020',lamp:'#e07a3a',name:'#f6c495',subc:'#c87a45',title:'Dynamics 365',sub:'MRP \u00b7 lead time stale',gtrack:'#3a2412',arc:amberHi,needle:nDrift})
-   +tile(152,{fill:'#0d0a05',op:0.6,stroke:'#e0b23a',sw:0.9,screw:'#5a4a24',lamp:'#e0b23a',name:'#f0d89a',subc:'#b89a4a',title:'Opcenter',sub:'MES \u00b7 requal collision',gtrack:'#3a2c12',arc:amberHi,needle:nAmberMid})
-   +tile(206,{fill:'#080d12',op:0.55,stroke:'#3a4b57',sw:0.9,screw:'#3a4b57',lamp:'#4a8a9c',name:'#d4e0ea',subc:'#7a8a96',title:'Epsilon3',sub:'procedures \u00b7 tracking',gtrack:'#243440',arc:tealLow,needle:nLow});
-
-  var label='<text x="'+tx+'" y="36" fill="#8a97a3" '+F+' font-size="9" letter-spacing="1">GLASS \u00b7 instrument tiles</text>';
-
-  function teth(cls,sy,ex,ey,col,w,da,op){
-    return '<path class="tflow" d="M'+tx+','+sy+' C'+(tx-110)+','+(sy-46)+' '+(cx+150)+','+(ey-46)+' '+ex+','+ey+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="8 6" stroke-linecap="round" opacity="'+op+'"/>';
-  }
-  var tethers=''
-   +teth('tmed',68,cx+34,cy-24,'#e0b23a',1.1,'5 5',0.9)
-   +teth('tfast',122,cx+46,cy,'#e07a3a',1.3,'5 5',1)
-   +teth('tmed2',176,cx+34,cy+24,'#e0b23a',1.1,'5 5',0.9)
-   +teth('tslow',230,cx+18,cy+40,'#4a8a9c',0.9,'4 6',0.5);
-
-  var core=''
-   +'<text x="'+cx+'" y="'+(cy-80)+'" fill="#8a97a3" '+F+' font-size="9" letter-spacing="1.5" text-anchor="middle">VERDICT CORE</text>'
-   +'<circle cx="'+cx+'" cy="'+cy+'" r="64" fill="none" stroke="#33404a" stroke-width="0.6" stroke-dasharray="1.5 9"/>'
-   +'<circle cx="'+cx+'" cy="'+cy+'" r="64" fill="none" stroke="#e07a3a" stroke-width="3" stroke-linecap="round" stroke-dasharray="257 402" transform="rotate(-90 '+cx+' '+cy+')"/>'
-   +'<circle cx="'+cx+'" cy="'+cy+'" r="52" fill="none" stroke="#4a8a9c" stroke-width="0.75" opacity="0.35"/>'
-   +'<circle cx="'+cx+'" cy="'+cy+'" r="49" fill="none" stroke="#e0b23a" stroke-width="0.75" opacity="0.4"/>'
-   +'<circle cx="'+cx+'" cy="'+cy+'" r="46" fill="none" stroke="#e07a3a" stroke-width="0.75" opacity="0.45"/>'
-   +'<circle cx="'+cx+'" cy="'+cy+'" r="44" fill="#080c11" fill-opacity="0.97" stroke="#4a3620" stroke-width="1"/>'
-   +'<polygon points="'+cx+','+(cy-26)+' '+(cx+7)+','+(cy-13)+' '+(cx-7)+','+(cy-13)+'" fill="none" stroke="#f0a24a" stroke-width="1.4" stroke-linejoin="round"/>'
-   +'<line x1="'+cx+'" y1="'+(cy-22)+'" x2="'+cx+'" y2="'+(cy-18)+'" stroke="#f0a24a" stroke-width="1.4"/><circle cx="'+cx+'" cy="'+(cy-15.5)+'" r="0.8" fill="#f0a24a"/>'
-   +'<text x="'+cx+'" y="'+(cy+8)+'" fill="#f7ead0" '+F+' font-size="18" letter-spacing="0.5" text-anchor="middle">3\u20134 wk</text>'
-   +'<text x="'+cx+'" y="'+(cy+22)+'" fill="#d4e0ea" '+F+' font-size="8" letter-spacing="0.5" text-anchor="middle">SN-9 \u00b7 <tspan fill="#f0a24a">HIGH RISK</tspan></text>'
-   +'<text x="'+cx+'" y="'+(cy+82)+'" fill="#e88a4a" '+F+' font-size="8.5" letter-spacing="1.5" text-anchor="middle">CERTAINTY 64%</text>';
-
-  var tileHi='<rect class="tflow" x="'+(tx-3)+'" y="95" width="178" height="54" rx="7" fill="none" stroke="#f5b46a" stroke-width="2.2" stroke-dasharray="8 6" opacity="0.95"/>';
-  var dyn='<polygon id="mro-zonefoot" class="tflow" points="" fill="none" stroke="#f5b46a" stroke-width="2.4" stroke-dasharray="8 6" opacity="0.95"/>'
-   +'<path id="mro-zonearc" class="tflow" d="" fill="none" stroke="#f08a3a" stroke-width="1.9" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.95"/>'
-   +'<circle id="mro-zonedot" cx="-80" cy="-80" r="3.5" fill="#f5b46a"/>'
-   +'<text id="mro-zonelbl" x="-80" y="-80" fill="#f2c890" '+F+' font-size="10" letter-spacing="1">RCV \u00b7 forging drift</text>';
-  return {vb:'0 0 '+W+' '+H, inner:label+tiles+tileHi+tethers+dyn+core, cx:cx, cy:cy};
-}
+function genHUD(W,H){ return {vb:'0 0 '+W+' '+H, inner:'', cx:Math.round(W/2), cy:150}; }
 var mroCoreXY={x:0,y:0};
 function mroProject(){
   if(typeof mroZone==="undefined"||!mroZone)return;
@@ -1226,7 +1145,7 @@ window.addEventListener("resize", mroBuild);
   }
   requestAnimationFrame(tick);
   /* ===== MRO integration: reconciled floor HUD (verdict circle + weighted system tiles + tethers)
-     + event-driven multi-zone highlight, all keyed to the selected dashboard event ===== */
+     + event based multi-zone highlight, all keyed to the selected dashboard event ===== */
   if(typeof mroZone!=='undefined' && mroZone && mroZone._fill){ mroZone._fill.opacity=0; }
   ZONES.forEach(function(z){
     var mat=new THREE.MeshBasicMaterial({color:0xd8791f,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
@@ -1234,10 +1153,9 @@ window.addEventListener("resize", mroBuild);
     mesh.rotation.x=-Math.PI/2; mesh.position.set(z.x,0.36,z.z); world.add(mesh);
     z._hlFillMat=mat;
   });
-  var DEF_EV={cert:0.64,core:["3\u20134 wk","SN-9 \u00b7 ADVISORY"],
-    sources:[{n:"Teamcenter",r:"PLM \u00b7 ECO churn",w:0.42},{n:"Dynamics 365",r:"ERP \u00b7 supplier variance",w:0.24},
-             {n:"Opcenter",r:"MES \u00b7 mill dwell",w:0.19},{n:"Epsilon3",r:"proc \u00b7 requal",w:0.08}],
-    floor:[{id:"INT",role:"primary",label:"INT \u00b7 inferred WIP \u2191"},{id:"MILL",role:"secondary",label:"MILL \u00b7 dwell \u2191"}]};
+  var DEF_EV={cert:0,core:["",""],sources:[],floor:[]};
+  var FLOOR_DASH={"primary":"8 6","read":"none"};
+  var FLOOR_COLOR={primary:"#f08a3a",read:"#5fb0c4"};
   var MRO_EV=DEF_EV, MRO_HL={}, _lastHL=[];
   var _F='font-family="ui-monospace,Menlo,monospace"';
   function _wcol(w){ return w>=0.30?"#e07a3a":(w>=0.15?"#e0b23a":"#4a8a9c"); }
@@ -1252,7 +1170,8 @@ window.addEventListener("resize", mroBuild);
     s+='<circle cx="'+(tx+15)+'" cy="'+(T+16)+'" r="3.4" fill="'+col+'"/><circle cx="'+(tx+15)+'" cy="'+(T+16)+'" r="5.4" fill="none" stroke="'+col+'" stroke-width="0.6" opacity="0.45"/>';
     s+='<text x="'+(tx+27)+'" y="'+(T+15)+'" fill="'+name+'" '+_F+' font-size="10">'+sm.n+'</text>';
     s+='<text x="'+(tx+27)+'" y="'+(T+27)+'" fill="#9aa8b4" '+_F+' font-size="7.5">'+sm.r+'</text>';
-    s+='<text x="'+(tx+27)+'" y="'+(T+43)+'" fill="'+col+'" '+_F+' font-size="8" letter-spacing="0.5">attribution '+Math.round(w*100)+'%</text>';
+    s+='<text x="'+(tx+27)+'" y="'+(T+43)+'" fill="'+col+'" '+_F+' font-size="8" letter-spacing="0.5">'+(sm.gate||('attribution '+Math.round(w*100)+'%'))+'</text>';
+    if(sm.gate) return s+'</g>';
     s+='<path d="M'+(gx-15)+','+gy+' A15 15 0 0 1 '+(gx+15)+','+gy+'" fill="none" stroke="#2c3540" stroke-width="2.4"/>';
     s+='<path d="M'+(gx-15)+','+gy+' A15 15 0 0 1 '+wx.toFixed(1)+','+wy.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linecap="round"/>';
     s+='<line x1="'+gx+'" y1="'+gy+'" x2="'+nx.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="'+name+'" stroke-width="1.2" stroke-linecap="round"/><circle cx="'+gx+'" cy="'+gy+'" r="1.8" fill="'+name+'"/>';
@@ -1264,8 +1183,8 @@ window.addEventListener("resize", mroBuild);
     return '<path class="'+cls+'" d="M'+tx+','+sy+' C'+(tx-110)+','+(sy-46)+' '+(cx+150)+','+(ey-46)+' '+ex+','+ey+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-dasharray="8 6" stroke-linecap="round" opacity="'+op+'"/>';
   }
   function coreSVG(cx,cy,ev){
-    var cert=ev.cert||0.64;
-    var big=ev.core?ev.core[0]:"3\u20134 wk", tag=ev.core?ev.core[1]:"SN-9 \u00b7 slip risk";
+    var cert=ev.cert;
+    var big=ev.core[0], tag=ev.core[1];
     var SANS='font-family="Helvetica Neue,Arial,sans-serif"';
     var R=64, ra=R-7, s='';
     s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#05080c"/>';
@@ -1288,11 +1207,12 @@ window.addEventListener("resize", mroBuild);
   genHUD=function(W,H){
     var ev=MRO_EV||DEF_EV, LW=Math.min(W,1400), ox=(W-LW)/2, tx=ox+LW-196, cx=Math.round(ox+LW/2), cy=150, rows=[44,100,156,212], cls=['tmed','tfast','tmed2','tslow'];
     var tiles='', teth='';
-    for(var i=0;i<4;i++){ var sm=ev.sources[i]||{n:'',r:'',w:0}; tiles+=tileSVG(tx,rows[i],sm); teth+=tethSVG(tx,rows[i],cx,cy,sm.w,cls[i],i); }
-    var label='<text x="'+tx+'" y="36" fill="#8a97a3" '+_F+' font-size="9" letter-spacing="1">SYSTEMS \u00b7 four sources read together</text>';
+    for(var i=0;i<ev.sources.length;i++){ var sm=ev.sources[i]; tiles+=tileSVG(tx,rows[i],sm); if(!sm.gate||sm.passed) teth+=tethSVG(tx,rows[i],cx,cy,sm.w,cls[i],i); }
+    var label='<text x="'+tx+'" y="36" fill="#8a97a3" '+_F+' font-size="9" letter-spacing="1">SYSTEMS \u00b7 three read, one gate</text>';
     var dyn='';
     ZONES.forEach(function(z){
       dyn+='<polygon id="hlfoot-'+z.id+'" class="tflow" points="" fill="none" stroke="#f08a3a" stroke-width="2.4" stroke-dasharray="8 6" opacity="0.95"/>';
+      dyn+='<polygon id="hlread-'+z.id+'" points="" fill="none" stroke="#5fb0c4" stroke-width="2"/>';
       dyn+='<path id="hlarc-'+z.id+'" class="tflow" d="" fill="none" stroke="#f08a3a" stroke-width="1.9" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.9"/>';
       dyn+='<text id="hllbl-'+z.id+'" x="-99" y="-99" '+_F+' font-size="11" letter-spacing="1" fill="#f2c890" style="paint-order:stroke;stroke:#0a0d10;stroke-width:3px;"></text>';
     });
@@ -1304,21 +1224,23 @@ window.addEventListener("resize", mroBuild);
     function P(x,y,z){var v=new THREE.Vector3(x,y,z); world.localToWorld(v); v.project(camera); return [(v.x*0.5+0.5)*W,(-v.y*0.5+0.5)*H,v.z];}
     var cxp=mroCoreXY.x, cyp=mroCoreXY.y;
     ZONES.forEach(function(z){
-      var foot=document.getElementById("hlfoot-"+z.id), arc=document.getElementById("hlarc-"+z.id), lbl=document.getElementById("hllbl-"+z.id);
+      var foot=document.getElementById("hlfoot-"+z.id), inner=document.getElementById("hlread-"+z.id), arc=document.getElementById("hlarc-"+z.id), lbl=document.getElementById("hllbl-"+z.id);
+      if(inner)inner.setAttribute("points","");
       if(!MRO_HL[z.id]){ if(foot)foot.setAttribute("points",""); if(arc)arc.setAttribute("d",""); if(lbl)lbl.setAttribute("x","-99"); return; }
       var hw=z.w/2,hd=z.d/2;
       var cs=[P(z.x-hw,0.4,z.z-hd),P(z.x+hw,0.4,z.z-hd),P(z.x+hw,0.4,z.z+hd),P(z.x-hw,0.4,z.z+hd)];
       if(!cs.some(function(c){return c[2]<=1;})){ if(foot)foot.setAttribute("points",""); if(arc)arc.setAttribute("d",""); if(lbl)lbl.setAttribute("x","-99"); return; }
       if(foot)foot.setAttribute("points",cs.map(function(c){return c[0].toFixed(1)+","+c[1].toFixed(1);}).join(" "));
+      if(inner&&MRO_HL[z.id].both){ var iw=hw-3,id=hd-3;
+        inner.setAttribute("points",[P(z.x-iw,0.4,z.z-id),P(z.x+iw,0.4,z.z-id),P(z.x+iw,0.4,z.z+id),P(z.x-iw,0.4,z.z+id)].map(function(c){return c[0].toFixed(1)+","+c[1].toFixed(1);}).join(" ")); }
       var best=null,bd=1e18;
       for(var i=0;i<4;i++){var c=cs[i]; if(c[2]>1)continue; var dd=(c[0]-cxp)*(c[0]-cxp)+(c[1]-cyp)*(c[1]-cyp); if(dd<bd){bd=dd;best=c;}}
       if(best&&arc){var dx=best[0]-cxp,dy=best[1]-cyp,dist=Math.sqrt(dx*dx+dy*dy)||1,ex=cxp+dx/dist*46,ey=cyp+dy/dist*46,mx=(best[0]+ex)/2,my=(best[1]+ey)/2-82;
         arc.setAttribute("d","M"+best[0].toFixed(1)+","+best[1].toFixed(1)+" Q"+mx.toFixed(1)+","+my.toFixed(1)+" "+ex.toFixed(1)+","+ey.toFixed(1));}
       if(best&&lbl){
-        // push the label OUTWARD from the fusion orb and anchor it on the far
-        // side, so left-row (MILL) and right-row (INT) labels separate instead
-        // of stacking on top of each other near screen centre.
-        var side = best[0] < cxp ? -1 : 1;
+        // RCV and MILL labels sit left of their corner and INT sits right, so
+        // MILL and INT never stack on top of each other near screen centre.
+        var side = z.id==="INT" ? 1 : -1;
         lbl.setAttribute("x", (best[0] + side*9).toFixed(1));
         lbl.setAttribute("y", (best[1] - 7).toFixed(1));
         lbl.setAttribute("text-anchor", side < 0 ? "end" : "start");
@@ -1327,9 +1249,9 @@ window.addEventListener("resize", mroBuild);
   };
   function _styleActive(){
     _lastHL.forEach(function(it){
-      var prim=(it.role!=="secondary"), col=prim?"#f08a3a":"#e0b23a";
-      var foot=document.getElementById("hlfoot-"+it.id); if(foot)foot.setAttribute("stroke",col);
-      var arc=document.getElementById("hlarc-"+it.id); if(arc)arc.setAttribute("stroke",col);
+      var col=FLOOR_COLOR[it.role], dash=FLOOR_DASH[it.role];
+      var foot=document.getElementById("hlfoot-"+it.id); if(foot){foot.setAttribute("stroke",col); foot.setAttribute("stroke-dasharray",dash);}
+      var arc=document.getElementById("hlarc-"+it.id); if(arc){arc.setAttribute("stroke",col); arc.setAttribute("stroke-dasharray",dash);}
       var lbl=document.getElementById("hllbl-"+it.id); if(lbl){lbl.setAttribute("fill",col); lbl.textContent=it.label||it.id;}
     });
   }
@@ -1337,10 +1259,10 @@ window.addEventListener("resize", mroBuild);
     MRO_EV=ev||DEF_EV; _lastHL=(ev&&ev.floor)||[]; MRO_HL={};
     ZONES.forEach(function(z){ if(z._hlFillMat)z._hlFillMat.opacity=0; });
     _lastHL.forEach(function(it){
-      MRO_HL[it.id]=it.role||"primary";
+      MRO_HL[it.id]=it;
       var z=ZONES.filter(function(zz){return zz.id===it.id;})[0]; if(!z)return;
-      var prim=(it.role!=="secondary");
-      if(z._hlFillMat){ z._hlFillMat.color.set(prim?0xd8791f:0xb8902a); z._hlFillMat.opacity=prim?0.42:0.22; }
+      var prim=it.role==="primary";
+      if(z._hlFillMat){ z._hlFillMat.color.set(prim?0xd8791f:0x4a8a9c); z._hlFillMat.opacity=prim?0.42:0.22; }
     });
     mroBuild(); _styleActive();
   }
@@ -1358,39 +1280,46 @@ window.addEventListener("resize", mroBuild);
 <script>
 (function(){
   function colr(k){return ({orange:"#e07a3a",amber:"#e0b23a",teal:"#4a8a9c",red:"#d8443a",nominal:"#4e9c78"})[k]||k;}
-  var EVENTS=[
-   { rank:1, pill:"SN-9 barrel churn \u2192 slip", cert:0.64, deadline:6, core:["3\u20134 wk","SN-9 \u00b7 slip risk"],
-     adv:"SN-9 second-stage integration is at elevated risk of a 3\u20134 week slip. The isogrid barrel section is developing a joint, cross-system signature that in past stages preceded slips \u2014 while every system on its own still reads nominal.",
-     desc:"The flag rests on three signals that have moved together over recent weeks, none alarming alone: elevated ECO churn on the barrel (Teamcenter), widening supplier delivery variance (Dynamics 365, each receipt still in-window), and cycle-time dwell creeping up at isogrid milling (Opcenter). Read in isolation each stays green; read together and in sequence they match the learned shape of stages that later slipped. Attribution points upstream to the ECO churn as the strongest contributor, and the same signature aligns with work-in-process quietly building at the downstream cell fed by milling \u2014 a cell that still looks healthy on its own dashboard. An Epsilon3 requalification in the same window corroborates the timing. This is a pattern learned from history, not a proven cause \u2014 a candidate for review, not a verdict.",
-     intv:"Suggested places to look, highest-value first: confirm the open D365 purchase order for the barrel carries the current Teamcenter revision; compare the supplier's recent delivery variance against the lead time still held in master data; and check whether the Epsilon3 requalification and the barrel's arrival compete for the same cell. Leads for a human to investigate \u2014 not instructions to reschedule.",
-     sources:[{n:"Teamcenter",r:"PLM \u00b7 ECO churn",w:0.42,tag:"strongest"},{n:"Dynamics 365",r:"ERP/MRP \u00b7 supplier variance",w:0.24},{n:"Opcenter",r:"MES \u00b7 mill dwell",w:0.19},{n:"Epsilon3",r:"procedures \u00b7 requal",w:0.08,tag:"corroborates \u2713",cy:1}],
-     impact:[{id:"MILL",role:"secondary",nm:"isogrid milling",tag:"secondary",l1:"inferred: cycle-time dwell \u2191 few %",l2:"still within limits"},{id:"INT",role:"primary",nm:"integration cell",tag:"PRIMARY \u00b7 AFFECTED",l1:"inferred: WIP building \u2191",l2:"cell reads nominal \u2014 cost here, cause upstream"}],
-     nominal:["RCV","FSW","AFT","MID","FWD","CMP"],
-     floor:[{id:"INT",role:"primary",label:"INT \u00b7 inferred WIP \u2191"},{id:"MILL",role:"secondary",label:"MILL \u00b7 dwell \u2191"}],
-     gantt:[["Barrel ECO settle (TC)",0,2.0,2.6,"amber"],["Supplier delivery (D365)",1.6,2.6,3.8,"amber"],["Isogrid milling (Opcenter)",3.8,2.0,2.7,"orange"],["Downstream cell WIP",5.0,1.6,1.6,"nominal"],["SN-9 integration",5.8,1.6,3.4,"red"]],
-     slip:"inferred finish +3\u20134 wk past T\u22120  \u00b7  advisory \u2014 no schedule change made" },
-   { rank:2, pill:"FSW argon variance \u2192 weld", cert:0.41, deadline:7, core:["thru \u2193","FSW \u00b7 weld risk"],
-     adv:"Weld throughput at friction stir is at risk of falling behind as argon supply delivery grows erratic. A cross-system signature is forming while each system still reads within limits.",
-     desc:"Dynamics 365 shows argon receipt intervals scattering; Opcenter shows friction-stir cycle times lengthening as the station waits on gas readiness. Read together over recent weeks they resemble prior throughput dips. Attribution leans on the supply-variance signal, corroborated by a maintenance window logged in Epsilon3. A learned association, not a proven cause \u2014 for review.",
-     intv:"Check the argon supplier's recent delivery cadence against the buffer assumed in planning; confirm no open Epsilon3 maintenance window overlaps the next FSW run. Leads to investigate \u2014 not a schedule change.",
-     sources:[{n:"Teamcenter",r:"PLM \u00b7 no change",w:0.05},{n:"Dynamics 365",r:"ERP/MRP \u00b7 argon variance",w:0.38,tag:"strongest"},{n:"Opcenter",r:"MES \u00b7 FSW cycle time",w:0.30},{n:"Epsilon3",r:"procedures \u00b7 maint window",w:0.12,tag:"corroborates \u2713",cy:1}],
-     impact:[{id:"FSW",role:"primary",nm:"friction stir weld",tag:"PRIMARY \u00b7 AFFECTED",l1:"inferred: throughput \u2193 risk",l2:"station reads nominal"}],
-     nominal:["RCV","MILL","AFT","MID","FWD","INT","CMP"],
-     floor:[{id:"FSW",role:"primary",label:"FSW \u00b7 throughput risk"}],
-     gantt:[["Argon delivery (D365)",0.5,3.0,4.2,"amber"],["FSW cycle (Opcenter)",3.5,2.0,2.8,"orange"],["Weld throughput",5.5,1.5,2.4,"red"]],
-     slip:"inferred throughput dip near T\u22120  \u00b7  advisory \u2014 no schedule change made" },
-   { rank:3, pill:"Fwd dome requal overlap", cert:0.33, deadline:6, core:["overlap","FWD \u00b7 contention"],
-     adv:"The forward dome's requalification looks likely to land in the same window its build cell is committed elsewhere. No system flags it, because requal isn't loaded as a capacity constraint.",
-     desc:"An Epsilon3 requalification is scheduled close to when Dynamics 365's plan assumes the FWD cell is free, while Opcenter shows the cell already loaded. Read across systems, the same resource appears double-committed \u2014 a cross-system disagreement, not a temporal drift. A candidate for review.",
-     intv:"Confirm whether the Epsilon3 requal and the FWD cell's committed jobs actually overlap in time; if so, whose plan gives. A lead to investigate \u2014 not a reschedule.",
-     sources:[{n:"Teamcenter",r:"PLM \u00b7 no change",w:0.06},{n:"Dynamics 365",r:"ERP/MRP \u00b7 cell plan",w:0.26},{n:"Opcenter",r:"MES \u00b7 cell load",w:0.24},{n:"Epsilon3",r:"procedures \u00b7 requal event",w:0.44,tag:"strongest"}],
-     impact:[{id:"FWD",role:"primary",nm:"fwd vertical build",tag:"PRIMARY \u00b7 AFFECTED",l1:"inferred: cell contention",l2:"plan shows the cell free"}],
-     nominal:["RCV","MILL","FSW","AFT","MID","INT","CMP"],
-     floor:[{id:"FWD",role:"primary",label:"FWD \u00b7 cell contention"}],
-     gantt:[["FWD cell plan (D365)",1.0,3.0,3.0,"teal"],["Cell load (Opcenter)",2.0,3.0,3.6,"orange"],["Requal window (Epsilon3)",4.5,1.5,1.5,"amber"],["FWD build",4.5,2.0,3.2,"red"]],
-     slip:"inferred cell contention at T\u22120  \u00b7  advisory \u2014 no schedule change made" }
-  ];
-  var sel=0;
+  var PREDICTION_DAYS=21;
+  var SLIP_DAYS=5;
+  var DAYS_PER_WEEK=5;
+  var PILLS=3;
+  var ZONE_OF={"receiving":"RCV","machining":"MILL","assembly":"INT"};
+  var SIGNALS={receiving:"supplier receipts",machining:"dwell, cycle time",assembly:"work in progress"};
+  var ALL_ZONES=["RCV","MILL","INT","FSW","AFT","MID","FWD","CMP"];
+  var COPY_NAMES={eco_churn:"engineering change burst",supplier:"supplier losing capacity"};
+  var SYSTEMS=[{key:"Teamcenter",n:"Teamcenter",r:"PLM · ECO churn"},
+               {key:"D365",n:"Dynamics 365",r:"ERP · receipts"},
+               {key:"Opcenter",n:"Opcenter",r:"MES · dwell, WIP"}];
+  var COPIES={}, EVENTS=[], copy="", sel=0;
+  function pct(x){ return Math.round(x*100)+"%"; }
+  function toEvent(a){
+    var id=a.stage_id.split(", "), sn=id[1], low=a.inferred_slip_window[0], high=a.inferred_slip_window[1];
+    var ig=a.attribution_by_system.integrated_gradients, shap=a.attribution_by_system.gradient_shap;
+    var top=Object.keys(ig).reduce(function(b,k){return ig[k]>ig[b]?k:b;});
+    var hit=a.zone_inferred_affected, finish=PREDICTION_DAYS/DAYS_PER_WEEK;
+    var costs=a.cost_effects.filter(function(c){return c.cell!=="none";});
+    var read=a.zones_read_from.filter(function(c){return c!==hit;});
+    var lit=a.zones_read_from.concat([hit]).map(function(c){return ZONE_OF[c];});
+    function row(name,late,color){ return [name,0,finish,finish+late/DAYS_PER_WEEK,color]; }
+    return { rank:a.rank, pill:id[0]+" · "+sn+" slip risk", cert:a.p_calibrated, deadline:finish,
+      core:[low+"–"+high+" d",sn+" · late if it slips"],
+      adv:pct(a.p_calibrated)+" chance that "+sn+" finishes "+id[2]+" more than "+SLIP_DAYS+" working days late. If it does, it would likely be "+low+" to "+high+" days late. "
+        +(a.forms_before_limits?"Flagged before the dashboard's first alarm.":"Not flagged before the dashboard's first alarm."),
+      desc:a.description+" "+a.gate_evidence.join(". ")+".",
+      intv:a.look_here+". "+(costs.length?costs.map(function(c){return "Cost at "+c.cell+" ran high on "+pct(c.high_cost_day_share)+" of the gate window's days while its own flow looked normal.";}).join(" ")
+        :"No cell had high cost while its own flow looked normal.")+" A lead for a person to check, not an instruction to reschedule.",
+      sources:SYSTEMS.map(function(s){ return {n:s.n,r:s.r,w:ig[s.key],shap:shap[s.key],tag:s.key===top?"strongest":""}; })
+        .concat([{n:"Epsilon3",r:"procedures · requal",w:0,gate:a.gate_passed?"gate passed ✓":"gate not passed",passed:a.gate_passed}]),
+      impact:read.map(function(c){ return {id:ZONE_OF[c],role:"read",nm:c,tag:"READ",l1:"read: "+SIGNALS[c],l2:"one of the model's inputs"}; })
+        .concat([{id:ZONE_OF[hit],role:"primary",nm:hit,tag:"INFERRED · AFFECTED",l1:"inferred affected, not observed",
+          l2:a.zones_read_from.indexOf(hit)>=0?"also read: "+SIGNALS[hit]:""}]),
+      nominal:ALL_ZONES.filter(function(z){return lit.indexOf(z)<0;}),
+      floor:read.map(function(c){ return {id:ZONE_OF[c],role:"read",label:ZONE_OF[c]+" · read: "+SIGNALS[c]}; })
+        .concat([{id:ZONE_OF[hit],role:"primary",both:a.zones_read_from.indexOf(hit)>=0,label:ZONE_OF[hit]+" · inferred affected"}]),
+      gantt:[row("Counts as slipped",SLIP_DAYS,"amber"),row("If it slips, early end",low,"orange"),row("If it slips, late end",high,"red")],
+      slip:"if it slips: +"+low+" to "+high+" working days, an estimate  ·  no schedule change made" };
+  }
   function dialSVG(frac){
     var r=48,cx=64,cy=64,ticks="";
     for(var i=0;i<48;i++){var a=i*7.5*Math.PI/180,r0=r+2,r1=r+(i%6===0?6:3);
@@ -1404,15 +1333,15 @@ window.addEventListener("resize", mroBuild);
       +'<text x="64" y="86" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#8fa3b5" text-anchor="middle" letter-spacing="1">CERTAINTY</text></svg>';
   }
   function ganttSVG(ev){
-    var W=760,H=190,M=6,lblw=150,tlx=M+lblw,tlw=W-lblw-2*M,weeks=8,gtop=34,dl=ev.deadline;
+    var W=760,H=150,M=6,lblw=150,tlx=M+lblw,tlw=W-lblw-2*M,weeks=8,gtop=34,dl=ev.deadline;
     var s='<svg width="100%" viewBox="0 0 '+W+' '+H+'" font-family="ui-monospace,Menlo,monospace">';
     for(var i=0;i<=weeks;i++){var x=tlx+tlw*i/weeks;
-      s+='<line x1="'+x+'" y1="'+gtop+'" x2="'+x+'" y2="'+(gtop+128)+'" stroke="#182430" stroke-width="0.6" opacity="0.5"/>';
-      s+='<text x="'+x+'" y="'+(gtop-4)+'" font-size="6.5" fill="#657079" text-anchor="middle">'+(i===0||i===weeks?"wk "+i:i)+'</text>';}
+      s+='<line x1="'+x+'" y1="'+gtop+'" x2="'+x+'" y2="'+(gtop+88)+'" stroke="#182430" stroke-width="0.6" opacity="0.5"/>';
+      s+='<text x="'+x+'" y="'+(gtop-4)+'" font-size="6.5" fill="#657079" text-anchor="'+(i===weeks?"end":"middle")+'">'+(i===0?"flagged":(i===weeks?"wk "+i:i))+'</text>';}
     var dlx=tlx+tlw*dl/weeks;
-    s+='<rect x="'+dlx+'" y="'+gtop+'" width="'+(tlx+tlw-dlx)+'" height="118" fill="#d8443a" opacity="0.06"/>';
-    s+='<line x1="'+dlx+'" y1="'+(gtop-6)+'" x2="'+dlx+'" y2="'+(gtop+128)+'" stroke="#c9541a" stroke-width="1.2" stroke-dasharray="4 4"/>';
-    s+='<text x="'+dlx+'" y="'+(gtop-14)+'" font-size="6.8" fill="#c9541a" text-anchor="middle">INTEGRATION T\u22120</text>';
+    s+='<rect x="'+dlx+'" y="'+gtop+'" width="'+(tlx+tlw-dlx)+'" height="78" fill="#d8443a" opacity="0.06"/>';
+    s+='<line x1="'+dlx+'" y1="'+(gtop-6)+'" x2="'+dlx+'" y2="'+(gtop+88)+'" stroke="#c9541a" stroke-width="1.2" stroke-dasharray="4 4"/>';
+    s+='<text x="'+dlx+'" y="'+(gtop-14)+'" font-size="6.8" fill="#c9541a" text-anchor="middle">PLANNED FINISH</text>';
     var ry=gtop+16;
     ev.gantt.forEach(function(r){
       s+='<text x="'+M+'" y="'+(ry+9)+'" font-size="7.6" fill="#c8d4e0">'+r[0]+'</text>';
@@ -1427,14 +1356,18 @@ window.addEventListener("resize", mroBuild);
     return s+'</svg>';
   }
   function renderQueue(){
-    var q=document.getElementById("q-pills"); q.innerHTML="";
-    EVENTS.forEach(function(ev,i){
-      var d=document.createElement("div"); d.className="pill"+(i===sel?" active":"");
-      d.innerHTML='<span class="dot"></span><span class="lab">'+ev.rank+'  '+ev.pill+'</span><span class="pct">'+Math.round(ev.cert*100)+'%</span>';
+    var q=document.getElementById("q-pills"), first=Math.floor(sel/PILLS)*PILLS; q.innerHTML="";
+    EVENTS.slice(first,first+PILLS).forEach(function(ev,k){
+      var i=first+k, d=document.createElement("button"); d.className="pill"+(i===sel?" active":""); d.style.fontFamily="inherit";
+      d.innerHTML='<span class="dot"></span><span class="lab">'+ev.rank+'  '+ev.pill+'</span><span class="pct">'+pct(ev.cert)+'</span>';
       d.onclick=function(){ sel=i; render(); };
       q.appendChild(d);
     });
+    document.getElementById("q-count").textContent=(first+1)+"–"+Math.min(first+PILLS,EVENTS.length)+" of "+EVENTS.length+" · ranked";
+    document.getElementById("q-prev").disabled=first===0;
+    document.getElementById("q-next").disabled=first+PILLS>=EVENTS.length;
   }
+  function page(step){ sel=(Math.floor(sel/PILLS)+step)*PILLS; render(); }
   function srcCls(w){ return w>=0.30?"strong":(w>=0.15?"mid":"dim"); }
   function render(){
     var ev=EVENTS[sel];
@@ -1445,9 +1378,11 @@ window.addEventListener("resize", mroBuild);
     document.getElementById("c-int").textContent=ev.intv;
     var so=document.getElementById("sources"); so.innerHTML="";
     ev.sources.forEach(function(s){
-      var cls=srcCls(s.w), w=Math.round(s.w/0.42*100), tag=s.tag?('<div class="tag'+(s.cy?" cyan":"")+'">'+s.tag+'</div>'):"";
+      var cls=srcCls(s.w), tag=s.tag?('<div class="tag'+(s.cy?" cyan":"")+'">'+s.tag+'</div>'):"";
       var el=document.createElement("div"); el.className="src "+cls;
-      el.innerHTML='<div class="top"><span class="nm">'+s.n+'</span><span class="pct">'+Math.round(s.w*100)+'%</span></div><div class="role">'+s.r+'</div>'+tag+'<div class="attr"><span>attribution</span><div class="bar"><i style="width:'+w+'%"></i></div></div>';
+      el.innerHTML='<div class="top"><span class="nm">'+s.n+'</span><span class="pct">'+(s.gate||pct(s.w))+'</span></div><div class="role">'+s.r+'</div>'+tag
+        +(s.gate?'<div class="attr"><span>read only by the gate, never by the model</span></div>'
+          :'<div class="attr"><span>attribution</span><div class="bar"><i style="width:'+pct(s.w)+'"></i></div><span>GradientShap '+pct(s.shap)+'</span></div>');
       so.appendChild(el);
     });
     var im=document.getElementById("impact"); im.innerHTML="";
@@ -1457,10 +1392,19 @@ window.addEventListener("resize", mroBuild);
       im.appendChild(el);
     });
     var nom=document.createElement("div"); nom.className="imp nominal";
-    nom.innerHTML='<div><span class="dot"></span><span class="code">'+ev.nominal.length+' zones nominal \u2014 not implicated in this event</span></div><div class="zs">'+ev.nominal.join("  \u00b7  ")+'</div><div class="sub">(lit on the floor above)</div>';
+    nom.innerHTML='<div><span class="dot"></span><span class="code">'+ev.nominal.length+' zones not part of the simulation</span></div><div class="zs">'+ev.nominal.join("  \u00b7  ")+'</div><div class="sub">the simulated line also has heat treat, which the model never reads</div>';
     im.appendChild(nom);
     document.getElementById("gantt-body").innerHTML=ganttSVG(ev);
     if(window.setFloorEvent) window.setFloorEvent(ev);
+    history.replaceState(null,"","#"+copy+"/"+ev.rank);
+  }
+  function openCopy(name,rank){
+    copy=name; EVENTS=COPIES[name].map(toEvent); sel=Math.max(0,Math.min(EVENTS.length,rank)-1);
+    document.getElementById("q-copy").value=name; render();
+  }
+  function openFromAddress(){
+    var parts=location.hash.slice(1).split("/");
+    openCopy(COPIES[parts[0]]?parts[0]:Object.keys(COPIES)[0],Number(parts[1])||1);
   }
   document.getElementById("gantt-toggle").onclick=function(){
     var b=document.getElementById("gantt-body"), c=document.getElementById("g-caret");
@@ -1468,11 +1412,22 @@ window.addEventListener("resize", mroBuild);
     c.textContent=b.classList.contains("collapsed")?"\u25be expand":"\u25b4 collapse";
   };
   window.addEventListener("resize",function(){ if(window.__floorResize)window.__floorResize(); });
-  function boot(){ render(); if(window.__floorResize)window.__floorResize(); }
-  if(window.setFloorEvent) boot(); else setTimeout(boot,60);
+  document.getElementById("q-prev").onclick=function(){ page(-1); };
+  document.getElementById("q-next").onclick=function(){ page(1); };
+  document.getElementById("q-copy").onchange=function(e){ openCopy(e.target.value,1); };
+  window.addEventListener("hashchange",openFromAddress);
+  fetch("mro-advisories.json").then(function(response){ return response.json(); }).then(function(exported){
+    COPIES=exported.copies;
+    Object.keys(COPIES).forEach(function(name){ document.getElementById("q-copy").add(new Option(COPY_NAMES[name]||name,name)); });
+    document.getElementById("run-info").textContent="test run "+exported.test_run+" · seed "+exported.seed;
+    openFromAddress();
+    if(window.__floorResize)window.__floorResize();
+  }).catch(function(error){
+    document.getElementById("c-adv").textContent="The advisories didn't load ("+error.message+"). Try refreshing the page.";
+  });
 
   /* ---- exposed for the guided tour ---- */
-  window.mroSelectEvent=function(i){ sel=Math.max(0,Math.min(EVENTS.length-1,i|0)); render(); };
+  window.mroSelectEvent=function(i){ if(!EVENTS.length)return; sel=Math.max(0,Math.min(EVENTS.length-1,i|0)); render(); };
   window.mroExpandGantt=function(open){
     var b=document.getElementById("gantt-body"), c=document.getElementById("g-caret"); if(!b)return;
     var collapsed=b.classList.contains("collapsed");
@@ -1480,8 +1435,6 @@ window.addEventListener("resize", mroBuild);
     // no auto-collapse: gantt is open by default and stays open across tour steps.
     // Manual toggling via #gantt-toggle click still works both directions.
   };
-  window.mroEventCount=EVENTS.length;
-  window.mroEventMeta=EVENTS.map(function(e){return {rank:e.rank,pill:e.pill,cert:e.cert};});
 })();
 </script>
 
@@ -1490,7 +1443,7 @@ window.addEventListener("resize", mroBuild);
    Adapted from the Rocket Orchestrator demo mode. Differences:
    - MRO is a scrolling two-pane layout, so targets are scrolled into
      view and the spotlight LIVE-TRACKS its target every frame.
-   - Steps can drive the 3D camera (window.setCameraPreset) and select
+   - Steps can move the 3D camera (window.setCameraPreset) and select
      flagged events (window.mroSelectEvent) in addition to spotlighting.
 =================================================================== */
 (function(){
@@ -1504,39 +1457,39 @@ window.addEventListener("resize", mroBuild);
   var TOUR=[
     { step:"01 / 08", title:"Two views, one system",
       event:0, cam:"overview", target:"#pane-floor", full:true, top:true,
-      body:"Above is the integration bay \u2014 the physical build. Below is the orchestrator \u2014 an advisory reasoning layer reading across the planning stack. Both reflect the same simulated state of Stage SN\u20119." },
+      body:"Above is the integration bay. Below is the advisory layer that reads across the planning systems. Both show the same stage: one the model flagged on the test data." },
 
-    { step:"02 / 08", title:"Read\u2011only. It never acts.",
+    { step:"02 / 08", title:"Read‑only. It never acts.",
       event:0, cam:"overview", target:".hz",
       body:"The orchestrator sits on top of Teamcenter, Dynamics 365, Opcenter and Epsilon3 and only ever advises. Each planning system keeps its own authority.",
-      more:"It reads; it doesn\u2019t write. Nothing here reschedules a job or edits a PO \u2014 it surfaces a pattern and hands it to a human to judge." },
+      more:"These are real outputs from a trained model on synthetic data, exported once from the test run. Nothing here is live." },
 
-    { step:"03 / 08", title:"Flagged events, ranked",
+    { step:"03 / 08", title:"Flagged stages, ranked",
       event:0, cam:"overview", target:".queue",
-      body:"Three candidate events, ranked by a learned inference score \u2014 not by any single redline being crossed. The top flag: SN\u20119 barrel churn trending toward a 3\u20134 week slip.",
-      more:"Ranking reflects how strongly each cross\u2011system signature matches shapes that preceded real slips \u2014 a prioritized worklist, not an alarm log." },
+      body:"Every stage the model flagged, ranked by confidence. The arrows move through the list, and the menu switches between the kind of trouble the model trained on and one it never saw.",
+      more:"Some of these stages never slipped. In the test run, about 4 in 10 of the flags for the first kind did." },
 
-    { step:"04 / 08", title:"Each system still reads nominal",
+    { step:"04 / 08", title:"Three systems and a gate",
       event:0, cam:"overview", target:"#sources", withTitle:true,
-      body:"The flag rests on four systems read together: ECO churn, supplier variance, mill dwell, and a requal window. Alone, every one of them is still in\u2011window. No single dashboard alarms." },
+      body:"The model reads Teamcenter, Dynamics 365 and Opcenter, and each tile shows its share of the attribution. Epsilon3 is kept apart: only the gate reads it, to check for a requalification in the same window." },
 
-    { step:"05 / 08", title:"The combination is the signal",
+    { step:"05 / 08", title:"What the advisory says",
       event:0, cam:"overview", target:".adv-grid", withTitle:true,
-      body:"Read together and in sequence, those signals match the learned shape of stages that later slipped. The certainty dial scores that pattern \u2014 the danger lives in the coupling, not in any one reading.",
-      more:"This is a pattern learned from history, not a proven cause \u2014 importance, not proof. A candidate for human review, surfaced weeks before any single system would trip." },
+      body:"The dial is a calibrated confidence: of stages flagged at 60%, about 60% should slip. Next to it are the advisory, what moved together, and one place to look.",
+      more:"It held on the kind of trouble the model trained on and missed on the one it didn’t. This is importance, not proof." },
 
-    { step:"06 / 08", title:"Reasoning points back at the metal",
+    { step:"06 / 08", title:"Back to the floor",
       event:0, cam:"metal", target:"#pane-floor", full:true, top:true,
-      body:"The camera pushes in on the two implicated zones. INT carries the cost while MILL drifts upstream \u2014 lit on the floor, with tethers back to the fusion verdict, so an operator sees not just that something is off, but where." },
+      body:"Solid blue zones are where the model’s signals come from. The dashed orange zone is where it infers the trouble lands. Assembly is often both." },
 
-    { step:"07 / 08", title:"Impact \u2014 inferred, not observed",
+    { step:"07 / 08", title:"Inferred, not observed",
       event:0, cam:"metal", target:".row-imp", withTitle:true,
-      body:"Dashed zones are inferred, not measured. The integration cell still reads nominal on its own dashboard \u2014 the cost surfaces here even though the cause sits upstream." },
+      body:"The dashed card is an inference, not a measurement. It names the cell where cost ran high while its flow looked normal, or assembly when no cell stood out." },
 
-    { step:"08 / 08", title:"Schedule impact \u2014 advisory only",
+    { step:"08 / 08", title:"Schedule, advisory only",
       event:0, cam:"overview", target:"#gantt-toggle", union:"#gantt-body", gantt:true,
-      body:"Planned versus inferred finish, with the advisory slip called out against integration T\u20110. It\u2019s an estimate for review \u2014 no schedule is ever changed. Select any flagged event to trace its own cross\u2011system signature.",
-      more:"Clean seams at every interface mean each synthetic simulator here can be swapped for a higher\u2011fidelity model \u2014 or a live feed \u2014 without changing the orchestrator." }
+      body:"The planned finish against the range it would likely fall in if the stage slips. It’s an estimate for review, and no schedule is ever changed.",
+      more:"The range is the middle half of how late similar stages finished in the calibration data." }
   ];
 
   var $ = function(id){ return document.getElementById(id); };
@@ -1639,7 +1592,7 @@ window.addEventListener("resize", mroBuild);
     var s=TOUR[ti];
     curTarget=s; curFull=!!s.full;
 
-    // drive the visualization
+    // update the visualization
     if(typeof window.mroSelectEvent==="function" && typeof s.event==="number") window.mroSelectEvent(s.event);
     if(typeof window.mroExpandGantt==="function") window.mroExpandGantt(!!s.gantt);
     if(typeof window.setCameraPreset==="function" && s.cam) window.setCameraPreset(s.cam);

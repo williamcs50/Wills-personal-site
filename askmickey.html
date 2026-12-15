@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AskMickey — William Opyrchal</title>
-  <meta name="description" content="A classify-then-route dispatcher on Gemini — MoE-inspired but deterministic. Routes each query to one of eight handlers before any generative call. An EPCOT MVP, shipped cross-platform." />
+  <meta name="description" content="A classify-then-route dispatcher on Gemini — inspired by mixture-of-experts. Gemini classifies each query, then one dedicated handler answers it. An EPCOT MVP." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://williamopyrchal.com/askmickey.html" />
   <meta property="og:title" content="AskMickey — AI Disney World Assistant" />
-  <meta property="og:description" content="A classify-then-route dispatcher on Gemini — MoE-inspired but deterministic. Routes each query to one of eight handlers before any generative call." />
+  <meta property="og:description" content="A classify-then-route dispatcher on Gemini — inspired by mixture-of-experts. Gemini classifies each query, then one dedicated handler answers it." />
   <meta property="og:image" content="https://williamopyrchal.com/og-askmickey.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AskMickey — AI Disney World Assistant" />
-  <meta name="twitter:description" content="A classify-then-route dispatcher on Gemini — MoE-inspired but deterministic." />
+  <meta name="twitter:description" content="A classify-then-route dispatcher on Gemini — inspired by mixture-of-experts." />
   <meta name="twitter:image" content="https://williamopyrchal.com/og-askmickey.png" />
 
   <style>
@@ -500,13 +500,13 @@
         <h1>AskMickey.</h1>
         <p class="lede">
           A cross-platform Disney World assistant, built for EPCOT. A classify-then-route
-          dispatcher on top of Gemini — mixture-of-experts in spirit, deterministic in
-          implementation.
+          dispatcher on top of Gemini — mixture-of-experts in spirit, with one simple rule in
+          practice: one question, one handler.
         </p>
         <div class="hero-meta">
           <span><strong>Stack:</strong> Dart · Flutter · Gemini</span>
-          <span><strong>Period:</strong> 2025</span>
-          <span><strong>Status:</strong> MVP · iOS · Android · Web</span>
+          <span><strong>Period:</strong> 2024</span>
+          <span><strong>Status:</strong> MVP · tested on iOS, macOS, and web</span>
         </div>
       </div>
     </section>
@@ -548,7 +548,7 @@
             The pattern I converged on is <strong>classify-then-route</strong>: a lightweight
             classifier reads the incoming query, picks one of several specialized handlers, and
             dispatches the query to that handler alone. Each handler has its own context
-            (live queue data, restaurant menus, attraction status, current weather) and its own
+            (live wait times, restaurant menus, attraction details, current weather) and its own
             prompt scaffolding before calling Gemini.
           </p>
 
@@ -556,12 +556,12 @@
 <span class="label">Query</span>  <span class="arrow">→</span>  <span class="label">Classifier (Gemini)</span>  <span class="arrow">→</span>  <span class="label">Router</span>  <span class="arrow">→</span>  <span class="branch">[ one handler ]</span>  <span class="arrow">→</span>  <span class="label">Gemini</span>  <span class="arrow">→</span>  Response
 
 <span class="arrow">                                   │</span>
-<span class="arrow">                                   ├──</span> <span class="branch">AttractionInfo</span>   <span class="arrow">(status, details)</span>
+<span class="arrow">                                   ├──</span> <span class="branch">AttractionInfo</span>   <span class="arrow">(ride details)</span>
 <span class="arrow">                                   ├──</span> <span class="branch">AttractionQueue</span>  <span class="arrow">(live wait times)</span>
 <span class="arrow">                                   ├──</span> <span class="branch">Dining / Menu</span>    <span class="arrow">(menus, options)</span>
 <span class="arrow">                                   ├──</span> <span class="branch">Weather</span>          <span class="arrow">(live conditions)</span>
 <span class="arrow">                                   ├──</span> <span class="branch">Maps</span>             <span class="arrow">(geo, walking routes)</span>
-<span class="arrow">                                   ├──</span> <span class="branch">ParkingLocation</span>  <span class="arrow">(static lookup)</span>
+<span class="arrow">                                   ├──</span> <span class="branch">ParkingLocation</span>  <span class="arrow">(saved car spot)</span>
 <span class="arrow">                                   ├──</span> <span class="branch">FunFacts</span>         <span class="arrow">(park trivia)</span>
 <span class="arrow">                                   └──</span> <span class="branch">ConversationContinuation</span> <span class="arrow">(follow-ups)</span>
 
@@ -576,15 +576,15 @@
           <p>
             The technical distinction is real. Mixture-of-experts uses a <em>learned</em> gate
             trained jointly with the experts, soft-routes across multiple experts simultaneously,
-            and lives inside the model architecture. AskMickey's router is a deterministic
-            classifier — handwritten rules and a small classification model — sitting
-            <em>outside</em> the LLM, picking exactly one handler per query.
+            and lives inside the model architecture. AskMickey's gate is an ordinary Gemini
+            call, prompted to reply with exactly one category name. Plain code then matches that name
+            to a handler. Nothing is trained, and exactly one handler runs per query.
           </p>
 
           <div class="callout">
             <p>
               It performs the function MoE was invented to solve — routing inputs to specialized
-              capacity — through a simpler, deterministic mechanism that fit the problem.
+              capacity — through a much simpler mechanism that fit the problem.
             </p>
           </div>
 
@@ -594,8 +594,8 @@
             general handler:
           </p>
           <ul>
-            <li>Each handler carries its own live data — wait times for queues, conditions for weather — without polluting unrelated queries with irrelevant context.</li>
-            <li>Safety is enforced at classification time, before any generative call. Inappropriate, off-domain, or unclassifiable queries short-circuit to dedicated handlers instead of reaching the LLM — guardrails by architecture, not by hoping the prompt holds.</li>
+            <li>Each handler carries only the data it needs. Wait times and weather are fetched live, while ride details, menus, and locations come from curated content built into the app. Unrelated queries never see any of it.</li>
+            <li>Safety starts at classification. Off-topic questions get a fixed reply with no further LLM call. Inappropriate or unclear ones go to their own handlers, with prompts written only for that case.</li>
             <li>Failure isolation: if the weather data source goes down, attraction queries still work.</li>
             <li>Per-handler prompt scaffolding means each handler is tuned independently. The dining handler doesn't need to know about ride heights.</li>
           </ul>
@@ -618,7 +618,7 @@
             where they parked).
           </p>
           <p>
-            It's also a finished product, not a tech demo: consistent in-character voice, a
+            It's an MVP, but it's designed like a product: consistent in-character voice, a
             themed interface, and an animated loading state that keeps the tone while a query
             is processing.
           </p>
@@ -641,7 +641,7 @@
           </div>
           <figcaption>
             Ride info, live wait times, dining and menus, weather radar, turn-by-turn routing,
-            and a trip back to the car — each query classified, routed, and answered with real data.
+            and a trip back to the car — each query classified, routed, and answered.
           </figcaption>
         </figure>
       </div>
@@ -655,9 +655,9 @@
 
         <div class="shot-group">
           <div class="shot-group-head">
-            <h3>Real-time information, in character</h3>
+            <h3>Park information, in character</h3>
             <p>
-              Natural-language questions answered with live, accurate data — and a consistent
+              Natural-language questions answered from live and curated data, with a consistent
               Mickey voice throughout. The themed starfield interface is the app's own.
             </p>
           </div>
@@ -681,14 +681,14 @@
           <div class="shot-group-head">
             <h3>Structured retrieval at scale</h3>
             <p>
-              Dense, multi-result queries handled completely — every option, location, and price —
+              Dense, multi-result queries answered with options, locations, and prices,
               and a hand-off to the official source when that's the right answer.
             </p>
           </div>
           <div class="shot-grid">
             <figure class="shot">
               <img src="am-04-fishchips.png" alt="Every place to get fish and chips with prices" loading="lazy" />
-              <figcaption><strong>Multi-result.</strong> Every spot serving fish &amp; chips, with prices, across the park.</figcaption>
+              <figcaption><strong>Multi-result.</strong> Spots serving fish &amp; chips across the park, with prices.</figcaption>
             </figure>
             <figure class="shot">
               <img src="am-05-rosecrown-ask.png" alt="Rose and Crown menu offer" loading="lazy" />
@@ -763,7 +763,7 @@
             above — the routing pattern, the handler split, the safety paths, the data-source
             design — was worked out before any code was written. AI tooling entered once the
             specification was stable, assisting with a portion of the implementation: scaffolding
-            Flutter widgets, handler boilerplate, tests against the spec.
+            Flutter widgets and handler boilerplate.
           </p>
           <p>
             That sequence is the distinction I'd draw: <strong>concept, architecture, and
@@ -786,7 +786,7 @@
             <h2>What's under the hood.</h2>
             <p>
               Cross-platform Flutter for the client. Dart for the routing and dispatch logic.
-              Gemini as the underlying LLM. Live data sources integrated per handler.
+              Gemini as the underlying LLM. Each handler gets its own data, live or curated.
             </p>
           </div>
           <div class="stack-categories">
@@ -795,14 +795,14 @@
               <ul class="stack-list">
                 <li>Flutter</li>
                 <li>Dart</li>
-                <li>iOS · Android · Web · Desktop</li>
+                <li>iOS · macOS · Web</li>
               </ul>
             </div>
             <div>
               <p class="stack-cat-label">Routing</p>
               <ul class="stack-list">
                 <li>Classify-then-route dispatcher</li>
-                <li>Deterministic gating</li>
+                <li>Gemini classifier, one handler per query</li>
                 <li>Per-handler prompt scaffolding</li>
               </ul>
             </div>
@@ -817,7 +817,7 @@
               <p class="stack-cat-label">Data sources</p>
               <ul class="stack-list">
                 <li>Live queue / wait times</li>
-                <li>Dining menus · weather</li>
+                <li>Live weather · curated menus</li>
                 <li>Maps · geolocation</li>
               </ul>
             </div>

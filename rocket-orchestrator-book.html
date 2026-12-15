@@ -316,6 +316,7 @@ td code{font-size:.83em}
     <a class="mrail-item" href="#ch-19"><span class="rn">19</span><span class="rt">What It Claims</span></a>
     <a class="mrail-item" href="#ch-20"><span class="rn">20</span><span class="rt">Presenting</span></a>
     <a class="mrail-item" href="#ch-21"><span class="rn">21</span><span class="rt">Commitments</span></a>
+    <a class="mrail-item" href="#ch-22"><span class="rn">22</span><span class="rt">Results</span></a>
   </div>
 </nav>
 <button class="mrail-toggle" id="mrail-toggle" aria-label="Open chapter navigation">≡</button>
@@ -325,10 +326,10 @@ td code{font-size:.83em}
 <section class="plate cover" aria-label="Cover">
   <div class="cover-inner">
     <div class="cover-text">
-      <span class="eyebrow">Engineering case study · living document</span>
+      <span class="eyebrow">Engineering case study</span>
       <h1>The Rocket Engine Health Orchestrator</h1>
       <p class="sub">How It Works — a ground-up account of a model that reads the channels together, catching the fault that lives only in the combination.</p>
-      <div class="meta"><span><b>William Opyrchal</b></span><span>2026 · in active development</span><span>Python · PyTorch · Transformers</span></div>
+      <div class="meta"><span><b>William Opyrchal</b></span><span>2026 · project complete</span><span>Python · PyTorch · Transformers</span></div>
     </div>
     <div class="cover-ring"><svg id="ring-cover" viewBox="0 0 1000 1000" aria-label="Orchestrator ring showing bearing degradation verdict"></svg></div>
   </div>
@@ -342,7 +343,7 @@ td code{font-size:.83em}
   <p class="sub">How It Works — a ground-up explanation, assuming no prior knowledge.</p>
   <div class="ornament"><span class="d"></span></div>
   <svg class="title-ring" id="ring-title" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-  <p class="imprint"><b>William Opyrchal</b><br>2026 · in active development<br>A living document, revised as the project develops.</p>
+  <p class="imprint"><b>William Opyrchal</b><br>2026 · project complete<br>Revised to match the finished system and its results.</p>
 </section>
 
 <!-- ═══════════════ CONTENTS ═══════════════ -->
@@ -373,7 +374,8 @@ td code{font-size:.83em}
   <li><span class="n">18</span><a href="#ch-18">Calibration</a><span class="lead"></span><span class="f">18</span></li>
   <li><span class="n">19</span><a href="#ch-19">What the Output Claims</a><span class="lead"></span><span class="f">19</span></li>
   <li><span class="n">20</span><a href="#ch-20">Presenting the Verdict</a><span class="lead"></span><span class="f">20</span></li>
-  <li><span class="n">21</span><a href="#ch-21">The Commitments</a><span class="lead"></span><span class="f">21</span></li></ol>
+  <li><span class="n">21</span><a href="#ch-21">The Commitments</a><span class="lead"></span><span class="f">21</span></li>
+  <li><span class="n">22</span><a href="#ch-22">The Results</a><span class="lead"></span><span class="f">22</span></li></ol>
   <p class="prow">End Matter</p>
   <ol><li><span class="n">—</span><a href="#glossary">Glossary</a><span class="lead"></span><span class="f">·</span></li>
   <li><span class="n">—</span><a href="#open-items">Open Items</a><span class="lead"></span><span class="f">·</span></li></ol>
@@ -489,7 +491,7 @@ td code{font-size:.83em}
   <li><strong>Sampling period: 10 ms</strong> (100 readings/second).</li>
   <li><strong>Duration: 60 seconds</strong> — one full run, startup to shutdown.</li>
 </ul>
-<p>60 s × 100 Hz = <strong>6,000 timesteps</strong>. With 1 command + 8 sensors, a run is a <strong>9 × 6,000</strong> grid of numbers. Faulted runs carry one extra item: a <strong>label</strong> recording which fault was injected, on which channels, over which time window.</p>
+<p>60 s × 100 Hz = <strong>6,000 timesteps</strong>. With 1 command + 8 sensors, a run is a <strong>9 × 6,000</strong> grid of numbers. Faulted runs carry one extra item: a <strong>label</strong> recording which fault was injected, when it started, how fast it grew, and which channels it acts on directly.</p>
 <p>The label is never shown to the detector. It exists only to score the detector's answers (<a class="xref" href="#ch-08">Ch. 08</a>). That is the entire data format. The physics and couplings are not stored as extra fields — they live <em>inside the shape</em> of these ordinary time series.</p>
 </div>
 <div class="ch-foot"><a href="#ch-03"><span class="n">Previous</span>← 03 · Why We Simulate</a><a href="#ch-05"><span class="n">Next</span>05 · The Command →</a></div>
@@ -504,9 +506,9 @@ td code{font-size:.83em}
 </div></div><div class="ch-seam"></div>
 <div class="body">
 <p>An engine does not drift on its own; it is <em>commanded</em>. We simulate one command: <strong>throttle</strong>, the master thrust setting. This is a deliberate minimum. One command suffices because a throttle change legitimately moves many channels at once. That coordinated, <em>expected</em> motion is precisely what a fault can be mistaken for, and telling "expected response to a command" from "unexplained fault" is a hard problem in itself. Because throttle is the only command, anything else that might have been an order — such as mixture ratio — is instead a measured response, and lives on the sensor side.</p>
-<p>The throttle follows a simple <strong>profile</strong>: a startup ramp, a steady hold, and a shutdown ramp.</p>
+<p>The throttle follows a simple <strong>profile</strong>: a startup ramp, a hold with one or two mid-run throttle steps, and a shutdown ramp. The steps are there on purpose, to test whether a commanded change sets off a false alarm.</p>
 <p class="callout">"Steady" does not mean "flat."</p>
-<p>At constant throttle, the fast mechanical and pressure channels settle to nearly level values, but the <strong>thermal</strong> channels do not: bearing and nozzle temperatures keep <em>rising</em> as heat accumulates. Normal behavior during the hold is therefore an <strong>expected trajectory</strong> — some channels level, others on a slow warming curve. The fault must be distinguished not from a static value but from that expected trajectory: a degrading bearing warms <em>faster</em> than the normal curve while staying under its redline. That is a departure from an expected path — exactly what a redline misses and a model of normal can catch.</p>
+<p>After a throttle change, the fast mechanical and pressure channels settle almost at once, but the <strong>thermal</strong> channels lag: bearing and nozzle temperatures keep moving for many seconds before they level off. Normal behavior during the hold is therefore an <strong>expected trajectory</strong> — some channels level, others still catching up. The fault must be distinguished not from a static value but from that expected trajectory: a degrading bearing warms <em>faster</em> than the normal curve while staying under its redline. That is a departure from an expected path — exactly what a redline misses and a model of normal can catch.</p>
 </div>
 <div class="ch-foot"><a href="#ch-04"><span class="n">Previous</span>← 04 · The Shape of a Run</a><a href="#ch-06"><span class="n">Next</span>06 · The Channels and Their Physics →</a></div>
 </section>
@@ -528,12 +530,12 @@ td code{font-size:.83em}
 <caption>Table — the eight channel models</caption>
 <thead><tr><th>Channel</th><th>Type</th><th>Model</th></tr></thead>
 <tbody>
-<tr><td>Chamber pressure</td><td>algebraic</td><td><code>Pc ≈ Pc_max · f(throttle)</code></td></tr>
+<tr><td>Chamber pressure</td><td>algebraic</td><td><code>Pc ≈ Pc_max · Q / Q_max</code> — follows flow, not throttle directly</td></tr>
 <tr><td>Turbopump speed</td><td><strong>dynamic</strong></td><td><code>dN/dt = (N_target − N)/τ_N</code></td></tr>
 <tr><td>Feed-line pressure</td><td>algebraic</td><td><code>Pf ≈ k · N²</code> — pump affinity laws</td></tr>
 <tr><td>Coolant flow</td><td>algebraic</td><td><code>Q ≈ c · √(ΔP)</code> — Bernoulli flow</td></tr>
-<tr><td>Mixture ratio</td><td>algebraic</td><td>oxidizer/fuel ratio; drifts only if flows imbalance</td></tr>
-<tr><td>Turbopump vibration</td><td>amplitude</td><td><code>V ≈ g(N) + noise</code></td></tr>
+<tr><td>Mixture ratio</td><td>algebraic</td><td>oxidizer/fuel ratio; constant plus noise, since one pump feeds both flows</td></tr>
+<tr><td>Turbopump vibration</td><td>algebraic</td><td><code>V ≈ V_max · N² · (1 + k·wear) + noise</code></td></tr>
 <tr><td>Bearing temperature</td><td><strong>dynamic</strong></td><td><code>dTb/dt = (1/C)[Q_friction(N) − h·(Tb − T_amb)]</code></td></tr>
 <tr><td>Nozzle/coolant temp</td><td><strong>dynamic</strong></td><td><code>dTn/dt = (1/C)[k₁·Pc − k₂·Q·(Tn − T_in)]</code></td></tr>
 </tbody></table></div>
@@ -553,18 +555,18 @@ td code{font-size:.83em}
 <div class="body">
 <p>We have described the <em>class</em> of fault we are hunting. Now we must specify one, precisely — because a fault that is not defined cannot be injected, and a fault that is not injected cannot be detected.</p>
 <h3>The requirement</h3>
-<p>The fault has to satisfy three conditions simultaneously: <strong>coupled</strong> (it must move several channels), <strong>sub-threshold</strong> (no single channel may cross its redline), and <strong>detectable</strong> (the joint pattern must become clearly abnormal within the 60-second window). Condition 2 fights condition 3: push the fault harder and it trips a redline; soften it and it never becomes findable. <strong>The fault must live in the narrow band between those two failures.</strong></p>
+<p>The fault has to satisfy three conditions simultaneously: <strong>coupled</strong> (it must move several channels), <strong>sub-threshold</strong> (no single channel may cross its redline before the system has had a fair chance to catch it), and <strong>detectable</strong> (the joint pattern must become clearly abnormal within the 60-second window). Condition 2 fights condition 3: push the fault harder and it trips a redline; soften it and it never becomes findable. <strong>The fault must live in the narrow band between those two failures.</strong></p>
 <h3>The v1 fault: bearing degradation</h3>
 <p>We inject a single physical perturbation: <strong>progressive bearing wear</strong>, expressed as a slowly rising friction coefficient in the turbopump. We perturb one term in the bearing-temperature equation:</p>
 <div class="diagram">dTb/dt = (1/C)[ Q_friction(N) − h·(Tb − T_amb) ]
                 └──────────┘
                  we perturb this term</div>
-<p>Everything that follows happens <strong>through the model's own couplings</strong>: bearing temperature rises, vibration grows, turbopump speed sags slightly, feed-line pressure and coolant flow ease with it. Five channels have moved. <em>Not one</em> has moved far. <strong>Every one stays comfortably inside its redline.</strong></p>
+<p>Everything that follows happens <strong>through the model's own couplings</strong>: bearing temperature rises, vibration grows, turbopump speed sags slightly, and feed-line pressure, coolant flow and chamber pressure ease with it. Several channels have moved. <em>Not one</em> has moved far. <strong>In the window that matters, each stays inside its redline.</strong></p>
 <p>But the <em>combination</em> is impossible. In normal operation, at fixed throttle, bearing temperature does not climb <em>while</em> speed droops <em>while</em> vibration grows. It is a broken relationship — precisely what a model of normal, reading the channels together, can see.</p>
 <h3>The onset</h3>
-<p>The fault begins partway through the steady hold, where throttle is constant, and grows gradually. Onset <strong>rate</strong> is the parameter that must be tuned into the narrow band: too fast and a channel eventually crosses a redline; too slow and the deviation stays buried in sensor noise when the run ends.</p>
-<p>There is no way to derive the right rate from first principles. It is set by generating candidate faults and checking two things directly: does every channel stay under its redline for the whole run, and does the joint deviation clear the noise floor before shutdown? The rate that satisfies both is the one we keep. <em>(Open item 3.)</em></p>
-<p class="note"><span class="nl">Limitation</span>A v1 with a single fault type proves the thesis but does not prove generality. Until we test a second, structurally different fault, we will have shown the system detects <em>this</em> fault, not that it detects <em>unfamiliar</em> faults. That distinction matters and is easy to blur.</p>
+<p>The fault begins at a random moment between 10 and 30 seconds into the run, and grows gradually. Onset <strong>rate</strong> is the parameter that must be tuned into the narrow band: too fast and a channel eventually crosses a redline; too slow and the deviation stays buried in sensor noise when the run ends.</p>
+<p>There is no way to derive the right rate from first principles. I set it by generating candidate faults and checking two things: do the channels stay under their redlines for 15 seconds after onset in at least 80% of runs, and does the fault show clearly above the noise? The rate was then <strong>locked before any model existed</strong>. That 15-second window is also how long the system has to catch a fault.</p>
+<p class="note"><span class="nl">Limitation</span>A v1 with a single fault type proves the thesis but does not prove generality. Until we test a second, structurally different fault, we have only shown the system detects <em>this</em> fault, not that it detects <em>unfamiliar</em> faults. That distinction matters and is easy to blur.</p>
 </div>
 <div class="ch-foot"><a href="#ch-06"><span class="n">Previous</span>← 06 · The Channels</a><a href="#ch-08"><span class="n">Next</span>08 · Many Runs, Kept Apart →</a></div>
 </section>
@@ -577,15 +579,15 @@ td code{font-size:.83em}
   <div class="mini-ring"><svg id="ring-08" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
-<p>One run is never enough. "Normal" is a <strong>range</strong>, not a single trace. So the generator produces many normal runs (varying slightly, so the system learns normal as a <em>distribution</em>) and many faulted runs (differing in fault type, severity, and onset time).</p>
+<p>One run is never enough. "Normal" is a <strong>range</strong>, not a single trace. So the generator produces many normal runs (varying slightly, so the system learns normal as a <em>distribution</em>) and many faulted runs (differing in severity and onset time).</p>
 <h3>The four splits</h3>
 <p><strong>1. Training</strong> — <em>normal runs only.</em> The runs the model learns from. Nothing about quality can be judged here, because it has effectively been given the answers.</p>
 <p><strong>2. Validation</strong> — <em>held out, but consulted repeatedly</em> while building the model. Because we make decisions against it, we gradually tune ourselves toward it. Validation is honest but <strong>consumable</strong>.</p>
-<p><strong>3. Calibration</strong> — a separate set, held out from training. Used after training to rescale the model's confidence so it matches observed accuracy. Must be fitted on runs the model did <strong>not</strong> train on.</p>
-<p><strong>4. Test</strong> — runs the model has never seen, in any capacity. Touched <strong>once</strong>, at the very end, to produce the number we report.</p>
+<p><strong>3. Calibration</strong> — a separate set, held out from training. Used after training to set the alarm threshold and to give the confidence its meaning (<a class="xref" href="#ch-18">Ch. 18</a>). Must be fitted on runs the model did <strong>not</strong> train on.</p>
+<p><strong>4. Test</strong> — runs the model has never seen, in any capacity. Opened <strong>once</strong>, at the very end, to produce the number we report. This project ended up using two test sets, each opened once (<a class="xref" href="#ch-22">Ch. 22</a>).</p>
 <div class="takeaway"><span class="label">The principle underneath</span><p><strong>Telemetry goes in; the answers stay out.</strong> The data used to <em>produce</em> an answer can never also be used to <em>check</em> it — because a system tested on what it was built from is grading its own work.</p></div>
 <p><strong>Leakage destroys the instrument.</strong> If a test run appears in training, the model can score well simply by recognizing it. The test then measures memory rather than understanding, and reports a reassuring result that means nothing.</p>
-<p>Keeping the splits disjoint requires more than good intent. In practice: no run appears in more than one split; random seeds differ so the generator cannot accidentally reproduce an assignment; fault signatures are not shared across splits; and the test split is committed before any result is seen. Violate any of these conditions and the score you report is not the one the system actually earned.</p>
+<p>Keeping the splits disjoint requires more than good intent. In practice: no run appears in more than one split; random seeds differ so the generator cannot accidentally reproduce an assignment; the test split is locked in code; and the method and pass bar are committed before it is opened. Violate any of these conditions and the score you report is not the one the system actually earned.</p>
 </div>
 <div class="ch-foot"><a href="#ch-07"><span class="n">Previous</span>← 07 · The Fault We Inject</a><a href="#ch-09"><span class="n">Next</span>09 · The Encoder →</a></div>
 </section>
@@ -626,12 +628,12 @@ td code{font-size:.83em}
 <p class="callout">One encoder reads one window of one channel. Not the whole run; not all eight channels.</p>
 <p>With a window of <strong>100 samples</strong> compressed to an embedding of <strong>16 numbers</strong>:</p>
 <div class="diagram">100 numbers in  →  [encoder]  →  16 numbers out</div>
-<p>There are <strong>eight encoders</strong>, one per channel, run in parallel. The model <strong>slides the window</strong> along the run one position at a time, yielding a <strong>sequence of ~6,000 verdicts</strong> — not one summary. That is what lets us watch a fault <em>develop</em>. Whether those eight encoders share a single set of weights — one encoder applied to each channel in turn — or each has its own is left open; it is a design choice settled empirically in early testing, not a matter of principle. Either way the structure is identical; only the number of distinct weight sets differs.</p>
+<p>The encoder runs <strong>eight times</strong>, once per channel, in parallel. The model <strong>slides the window</strong> along the run one position at a time, yielding a <strong>sequence of ~6,000 verdicts</strong> — not one summary. That is what lets us watch a fault <em>develop</em>. All eight channels <strong>share one set of weights</strong>. Each embedding then gets a learned <strong>channel tag</strong> added to it, so the next layer knows which sensor it came from.</p>
 <h3>The atom: weighted sum, bias, squash</h3>
 <p>Take the input numbers, multiply each by a <strong>weight</strong>, add them, add a <strong>bias</strong>. Then apply a <strong>squash</strong> (ReLU: if negative, output 0; otherwise pass through). Stacked weighted sums without a squash collapse back into a single straight line; the squash is what supplies the bend that lets the encoder represent curved, thresholded relationships.</p>
 <div class="worked">
 <span class="label">Worked example — hand size (3 → 2)</span>
-<p>The real encoder is 100 → 16 (1,600 weights). Here is the identical structure shrunk so every number is visible:</p>
+<p>The real encoder has a middle layer, 100 → 64 → 16 (7,424 weights), and uses a smoother squash called GELU. Here is the identical structure shrunk so every number is visible:</p>
 <div class="diagram">out_1 = squash( w11·t1 + w12·t2 + w13·t3 + b1 )
 out_2 = squash( w21·t1 + w22·t2 + w23·t3 + b2 )</div>
 <p>3 inputs × 2 outputs = <strong>6 weights</strong> (+ 2 biases). <strong>The embedding size (2) is how many numbers come out; the weights (6) are the knobs inside.</strong> Nothing changes at full size but the counts.</p>
@@ -642,7 +644,7 @@ out_2 = squash( w21·t1 + w22·t2 + w23·t3 + b2 )</div>
 <tbody>
 <tr><td>Window in</td><td>3 samples</td><td><strong>100 samples</strong></td></tr>
 <tr><td>Embedding out</td><td>2 numbers</td><td><strong>16 numbers</strong></td></tr>
-<tr><td>Weights</td><td>6</td><td><strong>1,600</strong></td></tr>
+<tr><td>Weights</td><td>6</td><td><strong>7,424</strong></td></tr>
 </tbody></table></div>
 <p class="note"><span class="nl">Honest note</span>Nobody proved that multiply-add-and-bend is the right primitive. It is simple, cheap, tunable — and when built up and trained, <strong>it turned out to work</strong>, repeatedly, across enormously varied problems. The tidy justifications came <em>after</em> the results. Trust the scoreboard, not the elegance of the story.</p>
 </div>
@@ -737,7 +739,8 @@ score(speed → beartemp) = 2 + 12 + 9 = 23</div>
 CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
 <p>Each channel asks <em>"what in the recent throttle history explains what I am doing?"</em> and pulls in whatever is relevant. Or it attends and finds nothing — throttle is flat, no part of it explains a bearing warming while speed droops.</p>
 <p class="callout">That is the fault signal: not "the sensors moved," but "the sensors moved and the command history offers no account of it."</p>
-<p>The command side must be a short <em>sequence</em> of recent throttle readings — not a single value — because the dynamic channels have time constants: bearing temperature is still warming from a ramp that finished seconds ago.</p>
+<p>The command side is a short <em>sequence</em>, not a single value, because channels are still responding to changes that have already happened. The model sees the last second of throttle plus the moment it is forecasting, cut into 11 small chunks. That is enough for the fast channels, but shorter than the several seconds the temperatures need to settle.</p>
+<p class="note"><span class="nl">What testing showed</span>I compared the model with identical copies that could not see the throttle. Seeing it made the forecasts more accurate, and the score reacted a little less after throttle changes in every case. But the effect was smaller than the bar I had set in advance, so <strong>I can't claim that command awareness prevents false alarms</strong>.</p>
 </div>
 <div class="ch-foot"><a href="#ch-11"><span class="n">Previous</span>← 11 · Attention</a><a href="#ch-13"><span class="n">Next</span>13 · Inside a Transformer Block →</a></div>
 </section>
@@ -763,7 +766,7 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
 <tr><td><strong>FFN</strong></td><td>processes information <strong>within</strong> each channel</td></tr>
 </tbody></table></div>
 <h3>Residual connections, normalization, stacking</h3>
-<p>A <strong>residual connection</strong> adds the block's output to its input (<code>output = input + block(input)</code>), so each block learns a <em>correction</em>. <strong>Normalization</strong> keeps training stable. <strong>Stacking</strong> lets relationships compose. For eight channels, starting with one or two blocks is right.</p>
+<p>A <strong>residual connection</strong> adds the block's output to its input (<code>output = input + block(input)</code>), so each block learns a <em>correction</em>. <strong>Normalization</strong> keeps training stable. <strong>Stacking</strong> lets relationships compose. For eight channels, one block was enough.</p>
 <div class="diagram">8 channel embeddings
         │
    ┌────▼──────────────────────────────┐
@@ -792,14 +795,18 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 <p>The encoder's weights start <strong>random</strong>, so the encoder starts useless. Learning is the process of tuning them, repeated over the normal training runs: <strong>predict</strong> (feed a slice through the model), <strong>measure the error</strong> (the loss function), <strong>assign blame</strong> (the gradient, computed by backpropagation), <strong>step</strong> (nudge every weight downhill by the learning rate), and <strong>repeat</strong> until the loss falls and levels off — this is called <strong>convergence</strong>.</p>
-<p><strong>Updates happen per batch, not per run.</strong> A <strong>batch</strong> is a small chunk of data; many batches fit inside one 6,000-step run. The weights are nudged many times within each run — a steady trickle of tiny adjustments, not one correction at the end.</p>
+<p><strong>Updates happen per batch, not per run.</strong> A <strong>batch</strong> is a small random handful of windows, 256 here, drawn from 500 healthy runs. The weights are nudged after every batch — a steady trickle of tiny adjustments, not one correction at the end.</p>
 <p>Because the model only ever sees <strong>normal</strong> runs, the only way it can lower its loss is to internalize the real structure of normal operation. Shown a fault later, it predicts poorly — and that poor prediction is the signal.</p>
 <h3>Two ways to phrase the prediction</h3>
-<p><strong>Forecasting</strong>: show timesteps 1–100, predict 101. <strong>Reconstruction</strong>: show 1–100, rebuild 1–100 through the embedding bottleneck. Both yield a residual; both work for anomaly detection. Which suits this problem is an empirical question. <em>(Open item.)</em></p>
+<p><strong>Forecasting</strong>: show timesteps 1–100, predict 101. <strong>Reconstruction</strong>: show 1–100, rebuild 1–100 through the embedding bottleneck. Both yield a residual, and both can work for anomaly detection. <strong>This model forecasts</strong>, 0.1 seconds ahead. Forecasting just one sample ahead would be too easy: a model could pass by copying the last value.</p>
+<h3>Hiding each channel from itself</h3>
+<p>There is a trap here. A bearing warms slowly, so a model that can see the bearing's own recent history simply continues the drift, forecasts it correctly, and never notices the fault.</p>
+<p>The fix is <strong>masking</strong>. During training, channels are hidden at random. During scoring, each channel is forecast with <em>its own history hidden</em>, so the forecast has to come from the other seven channels and the throttle. Now a worn bearing stands out, because its temperature no longer matches what the rest of the engine implies.</p>
+<p class="callout">Don't ask a channel whether it looks normal. Ask the other seven what it should be.</p>
 <h3>Epochs: the same data, many times over</h3>
 <p>One full pass through the training data is an <strong>epoch</strong>, and training runs for many of them — tens, sometimes hundreds.</p>
 <p>Why repeat? Because each update is deliberately tiny — that is what the learning rate is for. One pass nudges the weights a little way toward good values, nowhere near all the way.</p>
-<p>But repetition is also precisely the pressure that tips into memorization (<a class="xref" href="#ch-15">Ch. 15</a>). So the number of epochs is not fixed in advance; it is watched. Train until held-out error stops improving and begins to creep upward, then stop. That moment is where learning-the-pattern turns into memorizing-the-sample. This is <strong>early stopping</strong> (<a class="xref" href="#ch-16">Ch. 16</a>).</p>
+<p>But repetition is also precisely the pressure that tips into memorization (<a class="xref" href="#ch-15">Ch. 15</a>). The usual guard is <strong>early stopping</strong>: train until held-out error stops improving, then stop. This project used something simpler, a fixed 10,000 updates, after a shorter run of 3,000 left one channel poorly forecast.</p>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>Training</th><th>Inference</th></tr></thead>
 <tbody>
@@ -847,20 +854,21 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
 <div class="body">
 <p>Training sets the <strong>parameters</strong>. It cannot set the <strong>hyperparameters</strong> — the choices that define the model before training starts.</p>
 <div class="tablewrap"><table>
-<thead><tr><th>Hyperparameter</th><th>Provisional value</th></tr></thead>
+<thead><tr><th>Hyperparameter</th><th>Value used</th></tr></thead>
 <tbody>
 <tr><td>Window size <em>x</em></td><td>100 samples (1 s)</td></tr>
 <tr><td>Embedding size <em>y</em></td><td>16</td></tr>
 <tr><td>Attention heads</td><td>4</td></tr>
-<tr><td>Blocks</td><td>1–2</td></tr>
-<tr><td>Learning rate</td><td>—</td></tr>
-<tr><td>Batch size</td><td>—</td></tr>
-<tr><td>Number of epochs</td><td>governed by early stopping</td></tr>
-<tr><td>Objective</td><td>forecast vs. reconstruct (open)</td></tr>
+<tr><td>Blocks</td><td>1</td></tr>
+<tr><td>Learning rate</td><td>0.001</td></tr>
+<tr><td>Batch size</td><td>256 windows</td></tr>
+<tr><td>Training length</td><td>10,000 updates</td></tr>
+<tr><td>Chance of hiding each channel</td><td>25%</td></tr>
+<tr><td>Objective</td><td>forecast, 0.1 s ahead</td></tr>
 </tbody></table></div>
-<p>Embedding size has a U shape: too small and the fault's subtle signature is compressed away; too large and the encoder memorizes training-run quirks; right-sized and the bottleneck forces distillation of signal from noise. <strong>Finding that band is a sweep, not a derivation.</strong></p>
+<p>Embedding size has a U shape: too small and the fault's subtle signature is compressed away; too large and the encoder memorizes training-run quirks; right-sized and the bottleneck forces distillation of signal from noise. <strong>Finding that band takes a sweep, not a derivation.</strong> I didn't run one here: these values were set up front and checked on validation.</p>
 <p class="callout">After any search, automated or not, the test set is the only honest number left.</p>
-<p><strong>Early stopping</strong>: train until held-out error stops improving and starts creeping upward — then stop. That moment is where learning-the-pattern turns into memorizing-the-sample.</p>
+<p><strong>Early stopping</strong>: train until held-out error stops improving and starts creeping upward — then stop. That moment is where learning-the-pattern turns into memorizing-the-sample. It is the standard approach, though this project used a fixed length instead.</p>
 <p>The honest approach is manual before automated. Vary one hyperparameter at a time, form a hypothesis, confirm or refute it, then move to the next. Manual search builds intuition and catches obvious mistakes before they compound. Automated search — grid, random, or Bayesian — covers more ground but creates a specific trap: run it long enough and you find not the best hyperparameters, but the ones that got lucky on the validation set. The callout above is the only real protection.</p>
 </div>
 <div class="ch-foot"><a href="#ch-15"><span class="n">Previous</span>← 15 · Pattern vs. Sample</a><a href="#ch-17"><span class="n">Next</span>17 · Anomaly Score →</a></div>
@@ -880,6 +888,7 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
         <li><a href="#ch-19"><span class="n">19</span>What the Output Claims</a></li>
         <li><a href="#ch-20"><span class="n">20</span>Presenting the Verdict</a></li>
         <li><a href="#ch-21"><span class="n">21</span>The Commitments</a></li>
+        <li><a href="#ch-22"><span class="n">22</span>The Results</a></li>
       </ul>
     </div>
     <div class="ring-col"><svg id="ring-p4" viewBox="0 0 1000 1000" aria-label="Orchestrator ring, coupled verdict active"></svg></div>
@@ -894,10 +903,18 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
   <div class="mini-ring"><svg id="ring-17" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
-<p>At inference the model predicts what each channel <em>should</em> be doing given the throttle and recent past. The gap between prediction and reality is the <strong>residual</strong>. On a normal run, residuals stay small. When a fault develops, the joint prediction degrades and residuals grow.</p>
+<p>At inference the model predicts what each channel <em>should</em> be doing given the throttle and recent past. The gap between prediction and reality is the <strong>residual</strong>. On a normal run, residuals stay small. When a fault develops, the joint prediction degrades and residuals grow. Averaging the eight channels' residuals gives one number per moment.</p>
 <p>This catches the coupled fault because the model learned the normal <strong>relationships between</strong> channels, not merely their normal levels. A coupled fault breaks those relationships while each channel stays in range — so the residual is large <em>because the joint pattern is wrong</em>. Scoring happens <em>after</em> the combination, which is exactly what lets a single number reflect a pattern spread across channels.</p>
+<h3>Why the raw number wasn't enough</h3>
+<p>Used directly, that average caught only about <strong>8%</strong> of faults. Healthy engines differ from one another, and startup is hard to forecast, so some healthy runs scored higher than faulty ones. The threshold had to sit above all of them.</p>
+<p>The final score asks a better question: <em>how unusual is this, for this engine, at this point in the run?</em> It does that in two steps:</p>
+<ol>
+  <li><strong>Compare the run with itself.</strong> Subtract its own average from 15 to 20 seconds earlier, which removes whatever is simply particular to that engine. Early in a run, before that history exists, this step is skipped.</li>
+  <li><strong>Compare it with healthy runs at the same point in the throttle profile.</strong> Startup is judged against startup, and steady running against steady running.</li>
+</ol>
+<p class="callout">Same trained models, different scoring: from 8% of faults caught to 58%.</p>
 <p>To turn a score into a decision we draw a <strong>threshold</strong>, which forces an unavoidable trade-off: too low catches every fault but fires on normal runs; too high is quiet but misses subtle faults.</p>
-<div class="takeaway"><span class="label">The honest goal</span><p><strong>High fault recall at an acceptable false-alarm rate</strong> — measured against a false-alarm ceiling <strong>fixed in advance</strong>, so the result cannot be massaged afterward.</p></div>
+<div class="takeaway"><span class="label">The honest goal</span><p><strong>High fault recall at an acceptable false-alarm rate</strong> — measured against a false-alarm ceiling <strong>fixed in advance</strong>, so the result cannot be massaged afterward. Here the threshold allows 2% of healthy runs to alarm.</p></div>
 </div>
 <div class="ch-foot"><a href="#ch-16"><span class="n">Previous</span>← 16 · Choosing the Hyperparameters</a><a href="#ch-18"><span class="n">Next</span>18 · Calibration →</a></div>
 </section>
@@ -910,10 +927,12 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
   <div class="mini-ring"><svg id="ring-18" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
-<p>The system reports a <strong>confidence</strong>, and by default it is systematically <strong>overconfident</strong>: it will report 95% certainty where it is right only 70% of the time. For an advisory safety system that is unacceptable — an operator told "95% confident nothing is wrong" by a 70%-reliable system is being <strong>actively misled toward complacency</strong>.</p>
-<p class="callout">Of all the moments where the system says 85%, it should be right about 85% of the time.</p>
-<p>The fix is <strong>post-hoc calibration</strong>: a small adjustment applied after training. The standard method is <strong>temperature scaling</strong> — divide the raw scores by a single learned number before converting to probabilities. It must be fitted on the calibration split — runs the model did not train on — because on its own training runs the model's errors are unrepresentatively small.</p>
-<p>Calibration does <strong>not</strong> improve detection. It is monotonic — it does not reorder anything, so recall and false-alarm rate are unchanged; any threshold you could set before calibration you can still set after. <strong>What it changes is whether the number attached to a verdict can be trusted.</strong> For an advisory system, that is not optional. For this system, a score of 0.85 after calibration means the current engine state is more unusual than 85% of the normal states the model has seen, evaluated under similar commanded conditions — so a throttle ramp does not register as anomalous simply because it is rare.</p>
+<p>The system reports a <strong>confidence</strong>, and a raw model score is not one. It is just a number, with no promise about what it means. For an advisory safety system that is unacceptable: an operator who misreads it can be <strong>misled into complacency</strong>, or into chasing nothing.</p>
+<p class="callout">A confidence of 0.85 means this run looks more unusual than 85% of healthy runs.</p>
+<p>That definition can be applied directly. Score a set of healthy runs the model never trained on, the calibration split, and keep each run's highest score. A new run's confidence is the <strong>share of those healthy scores it exceeds</strong>. The common alternative, <strong>temperature scaling</strong>, answers a different question, whether a run is <em>probably faulty</em>, which a model trained only on healthy runs has no basis to say.</p>
+<p>Calibration does <strong>not</strong> improve detection. It doesn't reorder anything, so recall and false alarms are unchanged. <strong>What it changes is whether the number attached to a verdict can be trusted.</strong></p>
+<p>It can also be checked. If the number is honest, about 10% of healthy runs should reach 0.9 or higher. On both test sets the share landed within 3 points of its target at 0.8, 0.9 and 0.95.</p>
+<p class="note"><span class="nl">What it is not</span>It is <strong>not</strong> the probability of a fault. A healthy run can reach 0.98, and about 2% of them will.</p>
 </div>
 <div class="ch-foot"><a href="#ch-17"><span class="n">Previous</span>← 17 · Anomaly Score</a><a href="#ch-19"><span class="n">Next</span>19 · What the Output Claims →</a></div>
 </section>
@@ -926,7 +945,8 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
   <div class="mini-ring"><svg id="ring-19" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
-<p>The output is an anomaly flag, a confidence, and a short ranked list of the channels the model weighted most. Those channels are <strong>relevant, not causal</strong>. Where a fault <em>originates</em> and where it <em>shows up</em> are often different channels. The ranking comes from attention weights — and what a model attends to is not guaranteed to be what it truly relied on.</p>
+<p>The output is an anomaly flag, a confidence, and a short ranked list of the channels that strayed furthest from their forecasts. Those channels are <strong>relevant, not causal</strong>. Where a fault <em>originates</em> and where it <em>shows up</em> are often different channels. </p>
+<p>The original plan was to rank channels by <strong>attention weight</strong>. Testing ruled that out. The three channels whose forecast misses rose most overlapped the fault's true channels 62% of the time, against 37.5% by chance. Attention managed 42%, no better than it did on healthy runs with no fault at all. Attention shows where the model looks to make a forecast, not where something is wrong.</p>
 <div class="ledger">
   <div class="head">What the output claims — and what it does not</div>
   <div class="cols">
@@ -934,7 +954,7 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
       <h4>Claims</h4>
       <ul>
         <li>Here is where the pattern broke — <strong>start looking here.</strong></li>
-        <li>These are the channels the model weighted most.</li>
+        <li>These are the channels furthest from their forecasts.</li>
         <li>A starting point for investigation, earlier than a redline would give.</li>
       </ul>
     </div>
@@ -943,7 +963,7 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
       <ul>
         <li>This is what <strong>caused</strong> the fault.</li>
         <li>This is a diagnosis.</li>
-        <li>Attention weight equals what the model truly relied on.</li>
+        <li>The top channel is where the fault began.</li>
       </ul>
     </div>
   </div>
@@ -963,14 +983,14 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
 <div class="body">
 <p>This chapter adds no mechanism, and it is still necessary — because the system's purpose is to get <em>a human engineer</em> looking at the right place earlier than a redline would, and that purpose fails entirely if the human cannot read the output.</p>
 <p class="callout">An unreadable verdict is not a partial success. It is ignored — and an ignored advisory system is exactly as valuable as no system at all.</p>
-<p>There is a symmetry worth stating. This system exists because high-dimensional, correlated state is unreadable to a per-channel monitor. Hand a person eight channels, a score, and a set of attention weights and they face the same problem. <strong>The interface exists to do for the human what the fusion layer did for the data.</strong></p>
+<p>There is a symmetry worth stating. This system exists because high-dimensional, correlated state is unreadable to a per-channel monitor. Hand a person eight channels, a score, and eight forecast errors and they face the same problem. <strong>The interface exists to do for the human what the fusion layer did for the data.</strong></p>
 <p>Three things must land, in descending order of how fast they must land: <strong>State</strong> (is anything wrong — legible before a single number is read, carried by color), <strong>Where</strong> (which channels carry the anomaly), and <strong>How sure</strong> (the calibrated confidence).</p>
 <h3>The verdict must point at metal</h3>
 <p>A ranked list of channel names is an abstraction. <strong>A glowing bearing on a picture of the engine is a location.</strong> The verdict is mapped back onto a spatial layout of the physical engine — a ring layout, channels arranged around the engine, the implicated ones brightening and drawing inward as a verdict forms. The evidence visibly assembles from several channels into one conclusion — the thesis itself made visible.</p>
-<p>And it must show the contrast: the same drift run <strong>side by side with the conventional per-channel view</strong>, every individual limit sitting quiet while the orchestrator flags the combined signature. That is the entire claim of <a class="xref" href="#ch-01">Ch. 01</a>, demonstrated rather than asserted.</p>
+<p>And it must show the contrast: <strong>each channel is displayed as a share of its own redline</strong>, so you can see every individual limit sitting quiet while the orchestrator flags the combined signature. That is the entire claim of <a class="xref" href="#ch-01">Ch. 01</a>, demonstrated rather than asserted. The demo replays real recorded runs, including a fault it caught too late and a false alarm.</p>
 <h3>Honesty must be built into the design, not appended to it</h3>
 <p><a class="xref" href="#ch-19">Ch. 19</a> committed to a hard line: the ranked channels indicate relevance, not cause. That commitment is easy to honor in a document and easy to betray in an interface. An interface that displays <em>"Bearing degradation — 87%"</em> in large type has made a causal claim, whatever the footnote says. <strong>Presentation is a claim.</strong></p>
-<p>The design must convey, structurally and not parenthetically: these are the channels the model weighted, not the channels that failed; this is a starting point for investigation, not a diagnosis. If the interface cannot say those things while still being fast to read, then it is the interface that must be redesigned — not the honesty that must be relaxed.</p>
+<p>The design must convey, structurally and not parenthetically: these are the channels that strayed from their forecasts, not the channels that failed; this is a starting point for investigation, not a diagnosis. If the interface cannot say those things while still being fast to read, then it is the interface that must be redesigned — not the honesty that must be relaxed.</p>
 </div>
 <div class="ch-foot"><a href="#ch-19"><span class="n">Previous</span>← 19 · What the Output Claims</a><a href="#ch-21"><span class="n">Next</span>21 · The Commitments →</a></div>
 </section>
@@ -983,16 +1003,56 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
   <div class="mini-ring"><svg id="ring-21" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
-<p>Five constraints hold regardless of how the design evolves:</p>
+<p>Five constraints hold for this system, and were set before it was built:</p>
 <ol>
   <li><strong>It must beat the baseline it claims to beat.</strong> The system must catch coupled, sub-threshold faults that per-channel redlines miss <em>on the same data</em>.</li>
-  <li><strong>The data stays disjoint.</strong> Training, validation, calibration, and test splits are generated separately and kept apart. The test split is touched once. At inference, the model sees only commands and telemetry — labels stay out.</li>
-  <li><strong>Attention indicates relevance, not cause</strong> — and the output says so.</li>
+  <li><strong>The data stays disjoint.</strong> Training, validation, calibration, and test splits are generated separately and kept apart. Each test split is opened once. At inference, the model sees only commands and telemetry — labels stay out.</li>
+  <li><strong>The ranked channels indicate relevance, not cause</strong> — and the output says so.</li>
   <li><strong>The system advises; it does not act.</strong> Deterministic redline protection keeps all authority.</li>
   <li><strong>The verdict must be legible.</strong> An output a human cannot read under pressure is an output that will be ignored.</li>
 </ol>
 </div>
-<div class="ch-foot"><a href="#ch-20"><span class="n">Previous</span>← 20 · Presenting the Verdict</a><a href="#glossary"><span class="n">Next</span>Glossary →</a></div>
+<div class="ch-foot"><a href="#ch-20"><span class="n">Previous</span>← 20 · Presenting the Verdict</a><a href="#ch-22"><span class="n">Next</span>22 · The Results →</a></div>
+</section>
+
+
+<!-- ── Ch 22 ── -->
+<section id="ch-22">
+<div class="ch-band"><div class="ch-band-inner">
+  <div class="num">22</div>
+  <div class="txt"><span class="ch-label">Part IV · <b>Chapter 22</b></span><h2>The Results</h2></div>
+  <div class="mini-ring"><svg id="ring-22" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+</div></div><div class="ch-seam"></div>
+<div class="body">
+
+<p>The central claim was that reading the channels together catches faults that redlines miss. The bar was set before testing: catch enough faults within 15 seconds of onset, with false alarms on no more than 3% of healthy runs for any of three separately trained models.</p>
+<div class="tablewrap"><table>
+<caption>Table — final held-out test</caption>
+<thead><tr><th>Detector</th><th>Faults caught</th><th>False alarms</th></tr></thead>
+<tbody>
+<tr><td>Redlines</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>Simple statistical check</td><td>1.2%</td><td>2.2%</td></tr>
+<tr><td>Statistical check that accounts for throttle</td><td>35.0%</td><td>2.4%</td></tr>
+<tr><td><strong>Orchestrator</strong>, average of 3 models</td><td><strong>58.0%</strong></td><td>1.4 to 2.6%</td></tr>
+</tbody></table></div>
+<p><strong>The claim holds.</strong> Redlines caught none of these faults. The fairest comparison is the throttle-aware check, which has no learning in it at all and still caught 35%. The gap between 35% and 58% is what the model adds.</p>
+<h3>Why there were two test sets</h3>
+<p>The better scoring method (<a class="xref" href="#ch-17">Ch. 17</a>) first missed the bar on validation by a single healthy run. I kept to the rule and did not adopt it, so the first test set was judged on the older method, which failed. The new method did well there, but only as a side note.</p>
+<p>To make it count, I wrote down the method, the bar and a no-retry rule, and only then generated a second test set. It was opened once, and the new method passed.</p>
+<p class="callout">Holding the rule is what made the pass mean something.</p>
+<h3>What held up, and what didn't</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>What I expected</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>Reading channels together beats redlines</td><td>Held up</td></tr>
+<tr><td>Confidence can be made honest</td><td>Held up on both test sets (<a class="xref" href="#ch-18">Ch. 18</a>)</td></tr>
+<tr><td>Attention shows where to look</td><td>Didn't: forecast misses do (<a class="xref" href="#ch-19">Ch. 19</a>)</td></tr>
+<tr><td>Seeing the throttle prevents false alarms</td><td>Not shown: the effect was too small (<a class="xref" href="#ch-12">Ch. 12</a>)</td></tr>
+</tbody></table></div>
+<p class="note"><span class="nl">What this can't tell you</span>The data is synthetic, from a simplified engine, with one kind of fault. The story of the build, including the failed tests, is on the <a href="build-log.html">How It Was Built</a> page.</p>
+
+</div>
+<div class="ch-foot"><a href="#ch-21"><span class="n">Previous</span>← 21 · The Commitments</a><a href="#glossary"><span class="n">Next</span>Glossary →</a></div>
 </section>
 
 <!-- ═══════════════ END MATTER ═══════════════ -->
@@ -1030,33 +1090,26 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
 <tr><td><strong>Transformer</strong></td><td>The architecture built around attention</td></tr>
 <tr><td><strong>Epoch</strong></td><td>One full pass over the training data</td></tr>
 <tr><td><strong>Early stopping</strong></td><td>Halting training when held-out error stops improving</td></tr>
-<tr><td><strong>Calibration</strong></td><td>A post-training rescaling so a stated confidence matches observed accuracy</td></tr>
+<tr><td><strong>Calibration</strong></td><td>Giving the confidence a checkable meaning: here, the share of healthy runs a run looks more unusual than</td></tr>
 <tr><td><strong>Residual</strong></td><td>The gap between predicted-normal and actual</td></tr>
-<tr><td><strong>Anomaly score</strong></td><td>A single number per moment, summarizing how far the joint state is from normal</td></tr>
+<tr><td><strong>Anomaly score</strong></td><td>A single number per moment, summarizing how unusual the forecast misses are for that engine at that point in the run</td></tr>
+<tr><td><strong>Masking</strong></td><td>Hiding a channel's own history so its forecast must come from the other channels</td></tr>
 <tr><td><strong>Threshold</strong></td><td>The line on the anomaly score that turns it into a flag</td></tr>
 <tr><td><strong>Recall / false-alarm rate</strong></td><td>Fraction of faults caught / fraction of normal runs wrongly flagged</td></tr>
 </tbody></table></div>
 
 <h2 id="open-items">Open Items</h2>
-<p style="color:var(--muted);font-size:.95rem">The conceptual design is complete end to end. What remains is decision and measurement, not explanation.</p>
+<p style="color:var(--muted);font-size:.95rem">The system is built and tested. These are the questions it leaves open.</p>
 <ul class="openitems">
-  <p class="group">Decisions to make</p>
-  <li data-n="1">Training objective — forecasting or reconstruction (Ch. 14). A fork, not a sequence; pick one and justify it on held-out score.</li>
-  <li data-n="2">Numerical constants — nominal operating values, ranges, noise magnitudes, redline limits, and the time constants τ for the three dynamic channels (Ch. 6).</li>
-  <li data-n="3">Fault onset rate — tuned into the narrow band where no channel crosses a redline yet the joint deviation clears the noise floor within the run (Ch. 7).</li>
-  <li data-n="4">Hyperparameters — window size x, embedding size y, heads, blocks, learning rate, batch size (Ch. 16). Manual exploration first; automated sweep second.</li>
-  <p class="group">To build</p>
-  <li data-n="5">The generator — the reduced-order physics model (Ch. 6), the fault injector (Ch. 7), and the split machinery (Ch. 8).</li>
-  <li data-n="6">The redline baseline — the conventional per-channel detector we must beat. Without it, the central claim of Ch. 1 is untested.</li>
-  <li data-n="7">The model — encoders (Ch. 9), fusion layer with self- and cross-attention (Ch. 11–13), training loop (Ch. 14).</li>
-  <li data-n="8">Calibration — temperature scaling on the calibration split (Ch. 18).</li>
-  <p class="group">To prove</p>
-  <li data-n="9">The target test — recall at a pre-registered false-alarm ceiling, on the untouched test split, against the redline baseline, on the same data (Ch. 17, Ch. 21).</li>
-  <li data-n="10">A second fault type — structurally different from bearing wear (Ch. 7). Until then we have shown the system detects this fault, not that it detects unfamiliar ones.</li>
-  <p class="group">Known risks</p>
-  <li data-n="11">Generator artifacts — the deepest risk in the project (Ch. 15). A correlation that is real but incidental to our synthetic runs would look like signal in training and evaporate on new data.</li>
-  <li data-n="12">Interpretability limits — attention weights show what the model attended to, not what it relied on, and never what caused the fault (Ch. 19). The output must say so.</li>
-  <li data-n="13">The interface — the ring layout, severity colour, verdict routing, and the side-by-side contrast against the per-channel view (Ch. 20). The contrast display is not a nicety: it is the claim of Ch. 1, demonstrated.</li>
+  <p class="group">What I'd do next</p>
+  <li data-n="1">A second fault type — structurally different from bearing wear (Ch. 7). Until then we have shown the system detects this fault, not that it detects unfamiliar ones.</li>
+  <li data-n="2">Better channel ranking — the live verdict ranks channels by their average miss over the run so far. Ranking by how much each miss <em>rose</em> is the version that tested well (Ch. 19).</li>
+  <li data-n="3">False alarms — they sit close to the 3% cap. I tested one explanation, sensor calibration offsets, and ruled it out, so the cause is still unknown.</li>
+  <li data-n="4">A recurrent model — compare it with cross-attention for reading the throttle. This was planned, then cut to make time for fixes (Ch. 12).</li>
+  <p class="group">Known limits</p>
+  <li data-n="5">Generator artifacts — the deepest risk in the project (Ch. 15). All the data is synthetic, so the model may rely on patterns a real engine wouldn't show.</li>
+  <li data-n="6">Missed faults — about four in ten are not caught within 15 seconds (Ch. 22).</li>
+  <li data-n="7">Relevance, not cause — the ranked channels are a place to start looking, and never a diagnosis (Ch. 19).</li>
 </ul>
 </div>
 
@@ -1065,14 +1118,14 @@ CROSS-ATTENTION:  queries ← 8 channels,  keys/values ← command history</div>
   <div class="colophon-ring"><svg id="ring-col" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
   <p class="em">"Trust the scoreboard, not the elegance of the story."</p>
   <p>The Rocket Engine Health Orchestrator · <b>How It Works</b><br>
-  A living document, revised as the project develops.<br>
+  Revised to match the finished system and its results.<br>
   Set in <b>Space Grotesk</b>, system sans, and <b>IBM Plex Mono</b>.<br>
   <b>William Opyrchal</b> · 2026 · williamopyrchal.com</p>
 </section>
 
 </main>
 <footer style="border-top:1px solid rgba(255,255,255,.08);padding:1.2rem clamp(1rem,4vw,2.5rem);font-family:var(--f-mono);font-size:.7rem;color:var(--muted);text-align:center;letter-spacing:.04em;background:var(--bg2)">
-  © 2026 William Opyrchal · draft complete in concept; open on decisions, construction, and evidence
+  © 2026 William Opyrchal · synthetic data · complete
 </footer>
 <script>
 (function(){
@@ -1336,7 +1389,7 @@ Object.keys(partRings).forEach(id=>{
 
 // Chapter bands — tiny, no labels, no sparks
 const chRings = {};
-for(let i=1;i<=21;i++){
+for(let i=1;i<=22;i++){
   const id="ring-"+String(i).padStart(2,"0");
   const svg=document.getElementById(id);
   if(svg) chRings[id] = buildRing(svg,{R:320,HUB:120,tiny:true});
@@ -1356,7 +1409,7 @@ const chScenarios = {
   "ring-09":"nominal","ring-10":"nominal","ring-11":"bearing","ring-12":"feed",
   "ring-13":"bearing","ring-14":"nominal","ring-15":"nominal","ring-16":"nominal",
   "ring-17":"bearing","ring-18":"nominal","ring-19":"bearing","ring-20":"bearing",
-  "ring-21":"nominal"
+  "ring-21":"nominal","ring-22":"bearing"
 };
 
 let last=performance.now();

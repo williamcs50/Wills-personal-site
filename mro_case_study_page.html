@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manufacturing Reality Orchestrator — William Opyrchal</title>
-  <meta name="description" content="A design-stage prototype that reads four rocket-factory planning systems together to flag a schedule slip before it surfaces — and traces the same signature to a cost problem no one had connected to it." />
+  <meta name="description" content="A research prototype that reads rocket-factory planning systems together to flag schedule slips before they surface, tested on synthetic data against a per-system dashboard." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://williamopyrchal.com/mro_case_study_page.html" />
   <meta property="og:title" content="Manufacturing Reality Orchestrator — Cross-System Disturbance Detection" />
-  <meta property="og:description" content="A rocket line's four planning systems each stay within their own limits while what they believe drifts from what's true on the floor. An advisory layer reads them together, flags a schedule slip before it surfaces, and traces the same signature to a cost problem no one had connected to it." />
+  <meta property="og:description" content="A rocket line's four planning systems each stay within their own limits while what they believe drifts from what's true on the floor. An advisory layer reads them together, flags a schedule slip before it surfaces, and points to a related cost problem downstream." />
   <meta property="og:image" content="https://williamopyrchal.com/og-mro.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Manufacturing Reality Orchestrator — Cross-System Disturbance Detection" />
-  <meta name="twitter:description" content="Reading four planning systems together to flag a schedule slip before it surfaces, and trace the same signature to an unconnected cost problem. A design-stage research prototype." />
+  <meta name="twitter:description" content="Reading rocket-factory planning systems together to flag schedule slips before they surface, tested on synthetic data against a per-system dashboard." />
   <meta name="twitter:image" content="https://williamopyrchal.com/og-mro.png" />
 
   <style>
@@ -639,20 +639,20 @@
         <p class="lede">
           A rocket factory runs on planning systems built for stable production &mdash; but a rocket line
           is not stable, and under the churn what the systems <em>believe</em> quietly drifts from what is
-          <em>true</em> on the floor, invisibly on any single screen. This is a designed system that reads the
-          four planning systems <em>together</em>, flags a schedule slip before it surfaces, and &mdash; from the
-          same model &mdash; surfaces the likely cause of a cost problem no one had connected to it.
+          <em>true</em> on the floor, invisibly on any single screen. This is a research prototype that reads the
+          four planning systems <em>together</em>, flags a schedule slip before it surfaces, and points to a
+          related cost problem downstream.
         </p>
         <div class="hero-meta">
           <span><strong>Stack:</strong> Python &middot; PyTorch &middot; Transformers &middot; Three.js</span>
           <span><strong>Period:</strong> 2026</span>
-          <span><strong>Status:</strong> Design stage &mdash; the concept and interactive interface are built; no model has been trained. Illustrative, synthetic scenario, no proprietary data. The full technical account is in the <a href="mro_howitworks_book.html">How It Works</a> book.</span>
+          <span><strong>Status:</strong> Complete. Trained and tested on synthetic data, with no proprietary data. The full technical account is in the <a href="mro_howitworks_book.html">How It Works</a> book.</span>
         </div>
         <div class="hero-demo">
           <div class="demo-frame" id="demoFrame">
             <div class="demo-chrome">
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <span class="url">orchestrator &mdash; interface prototype</span>
+              <span class="url">orchestrator &mdash; replay of real advisories</span>
             </div>
             <div class="demo-stage">
               <div class="demo-scaler"></div>
@@ -665,17 +665,17 @@
 <path d="M910.0,295.0 Q801.1,206.4 669.7,256.0" fill="none" stroke="#3fc9c0" stroke-width="1.9076923076923078" stroke-linecap="round" stroke-dasharray="9 9" opacity="0.6666666666666666"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.01s" repeatCount="indefinite"/></path>
 <path d="M503.5,178.5 Q216.9,187.0 37.2,410.4" fill="none" stroke="#ff8a3a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 9" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-19" dur="0.85s" repeatCount="indefinite"/></path>
 <g><polygon points="86.0,354.0 161.2,387.6 86.0,421.2 10.8,387.6" fill="none" stroke="#2a3b49" stroke-width="1" stroke-dasharray="3 5" opacity="0.5"/><polygon points="150.0,360.0 262.8,410.4 150.0,460.8 37.2,410.4" fill="#ff8a3a" fill-opacity="0.14"/><path d="M150.0,360.0 L262.8,410.4 L150.0,460.8 L37.2,410.4 Z" fill="none" stroke="#ff8a3a" stroke-width="2" stroke-dasharray="6 6" opacity="0.95"><animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1s" repeatCount="indefinite"/></path><polygon points="180.0,390.0 212.0,404.3 212.0,374.3 180.0,360.0" fill="#43b0a6" fill-opacity="0.55"/><polygon points="212.0,404.3 180.0,418.6 180.0,388.6 212.0,374.3" fill="#43b0a6" fill-opacity="0.34"/><polygon points="180.0,360.0 212.0,374.3 180.0,388.6 148.0,374.3" fill="#43b0a6" fill-opacity="0.82"/></g>
-<rect x="910" y="70" width="270" height="54" rx="5" fill="#0d151d" stroke="#ff8443" stroke-width="1.8"/><rect x="910" y="70" width="270" height="54" rx="5" fill="#ff8443" fill-opacity="0.10"/><circle cx="925" cy="87" r="4" fill="#ff8443"/><text x="936.0" y="91.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Teamcenter</text><text x="936.0" y="105.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">PLM · ECO churn</text><text x="1166.0" y="91.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="13" fill="#ff8443" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">42%</text><path d="M1145,111 A11 11 0 0 1 1167,111" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="111" x2="1165.0" y2="111.0" stroke="#ff8443" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="115.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution</text>
-<rect x="910" y="136" width="270" height="54" rx="5" fill="#0d151d" stroke="#f0b93a" stroke-width="1.1"/><circle cx="925" cy="153" r="4" fill="#f0b93a"/><text x="936.0" y="157.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Dynamics 365</text><text x="936.0" y="171.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">ERP/MRP · supplier variance</text><text x="1166.0" y="157.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" fill="#f0b93a" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">24%</text><path d="M1145,177 A11 11 0 0 1 1167,177" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="177" x2="1158.0" y2="168.2" stroke="#f0b93a" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="181.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution</text>
-<rect x="910" y="202" width="270" height="54" rx="5" fill="#0d151d" stroke="#e8a02f" stroke-width="1.1"/><circle cx="925" cy="219" r="4" fill="#e8a02f"/><text x="936.0" y="223.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Opcenter</text><text x="936.0" y="237.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">MES · mill dwell</text><text x="1166.0" y="223.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" fill="#e8a02f" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">19%</text><path d="M1145,243 A11 11 0 0 1 1167,243" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="243" x2="1154.7" y2="234.1" stroke="#e8a02f" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="247.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution</text>
-<rect x="910" y="268" width="270" height="54" rx="5" fill="#0d151d" stroke="#3fc9c0" stroke-width="1.1"/><circle cx="925" cy="285" r="4" fill="#3fc9c0"/><text x="936.0" y="289.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Epsilon3</text><text x="936.0" y="303.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">procedures · requal</text><text x="1166.0" y="289.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" fill="#3fc9c0" text-anchor="end" letter-spacing="0" font-weight="700" opacity="1">8%</text><path d="M1145,309 A11 11 0 0 1 1167,309" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="309" x2="1148.6" y2="303.9" stroke="#3fc9c0" stroke-width="1.6" stroke-linecap="round"/><text x="925.0" y="313.0" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">attribution</text>
+<rect x="910" y="70" width="270" height="54" rx="5" fill="#0d151d" stroke="#ff8443" stroke-width="1.8"/><rect x="910" y="70" width="270" height="54" rx="5" fill="#ff8443" fill-opacity="0.10"/><circle cx="925" cy="87" r="4" fill="#ff8443"/><text x="936.0" y="91.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Teamcenter</text><text x="936.0" y="105.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">PLM · ECO churn</text><path d="M1145,111 A11 11 0 0 1 1167,111" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="111" x2="1165.0" y2="111.0" stroke="#ff8443" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="910" y="136" width="270" height="54" rx="5" fill="#0d151d" stroke="#f0b93a" stroke-width="1.1"/><circle cx="925" cy="153" r="4" fill="#f0b93a"/><text x="936.0" y="157.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Dynamics 365</text><text x="936.0" y="171.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">ERP/MRP · supplier variance</text><path d="M1145,177 A11 11 0 0 1 1167,177" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="177" x2="1158.0" y2="168.2" stroke="#f0b93a" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="910" y="202" width="270" height="54" rx="5" fill="#0d151d" stroke="#e8a02f" stroke-width="1.1"/><circle cx="925" cy="219" r="4" fill="#e8a02f"/><text x="936.0" y="223.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Opcenter</text><text x="936.0" y="237.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">MES · mill dwell</text><path d="M1145,243 A11 11 0 0 1 1167,243" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="243" x2="1154.7" y2="234.1" stroke="#e8a02f" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="910" y="268" width="270" height="54" rx="5" fill="#0d151d" stroke="#3fc9c0" stroke-width="1.1"/><circle cx="925" cy="285" r="4" fill="#3fc9c0"/><text x="936.0" y="289.0" font-family="'Space Grotesk',system-ui,sans-serif" font-size="12" fill="#eaf1f7" text-anchor="start" letter-spacing="0" font-weight="600" opacity="1">Epsilon3</text><text x="936.0" y="303.0" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7d8b98" text-anchor="start" letter-spacing="0" font-weight="400" opacity="1">procedures · requal</text><path d="M1145,309 A11 11 0 0 1 1167,309" fill="none" stroke="#2a3b49" stroke-width="2"/><line x1="1156" y1="309" x2="1148.6" y2="303.9" stroke="#3fc9c0" stroke-width="1.6" stroke-linecap="round"/>
 <g><circle cx="590" cy="210" r="92" fill="#05080c"/><circle cx="590" cy="210" r="92" fill="none" stroke="#26333e" stroke-width="1.5"/><line x1="679.0" y1="210.0" x2="670.0" y2="210.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="678.7" y1="217.8" x2="674.7" y2="217.4" stroke="#33424e" stroke-width="1"/><line x1="677.6" y1="225.5" x2="673.7" y2="224.8" stroke="#33424e" stroke-width="1"/><line x1="676.0" y1="233.0" x2="672.1" y2="232.0" stroke="#33424e" stroke-width="1"/><line x1="673.6" y1="240.4" x2="669.9" y2="239.1" stroke="#33424e" stroke-width="1"/><line x1="670.7" y1="247.6" x2="667.0" y2="245.9" stroke="#33424e" stroke-width="1"/><line x1="667.1" y1="254.5" x2="659.3" y2="250.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="662.9" y1="261.0" x2="659.6" y2="258.8" stroke="#33424e" stroke-width="1"/><line x1="658.2" y1="267.2" x2="655.1" y2="264.6" stroke="#33424e" stroke-width="1"/><line x1="652.9" y1="272.9" x2="650.1" y2="270.1" stroke="#33424e" stroke-width="1"/><line x1="647.2" y1="278.2" x2="644.6" y2="275.1" stroke="#33424e" stroke-width="1"/><line x1="641.0" y1="282.9" x2="638.8" y2="279.6" stroke="#33424e" stroke-width="1"/><line x1="634.5" y1="287.1" x2="630.0" y2="279.3" stroke="#5a6b78" stroke-width="1.4"/><line x1="627.6" y1="290.7" x2="625.9" y2="287.0" stroke="#33424e" stroke-width="1"/><line x1="620.4" y1="293.6" x2="619.1" y2="289.9" stroke="#33424e" stroke-width="1"/><line x1="613.0" y1="296.0" x2="612.0" y2="292.1" stroke="#33424e" stroke-width="1"/><line x1="605.5" y1="297.6" x2="604.8" y2="293.7" stroke="#33424e" stroke-width="1"/><line x1="597.8" y1="298.7" x2="597.4" y2="294.7" stroke="#33424e" stroke-width="1"/><line x1="590.0" y1="299.0" x2="590.0" y2="290.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="582.2" y1="298.7" x2="582.6" y2="294.7" stroke="#33424e" stroke-width="1"/><line x1="574.5" y1="297.6" x2="575.2" y2="293.7" stroke="#33424e" stroke-width="1"/><line x1="567.0" y1="296.0" x2="568.0" y2="292.1" stroke="#33424e" stroke-width="1"/><line x1="559.6" y1="293.6" x2="560.9" y2="289.9" stroke="#33424e" stroke-width="1"/><line x1="552.4" y1="290.7" x2="554.1" y2="287.0" stroke="#33424e" stroke-width="1"/><line x1="545.5" y1="287.1" x2="550.0" y2="279.3" stroke="#5a6b78" stroke-width="1.4"/><line x1="539.0" y1="282.9" x2="541.2" y2="279.6" stroke="#33424e" stroke-width="1"/><line x1="532.8" y1="278.2" x2="535.4" y2="275.1" stroke="#33424e" stroke-width="1"/><line x1="527.1" y1="272.9" x2="529.9" y2="270.1" stroke="#33424e" stroke-width="1"/><line x1="521.8" y1="267.2" x2="524.9" y2="264.6" stroke="#33424e" stroke-width="1"/><line x1="517.1" y1="261.0" x2="520.4" y2="258.8" stroke="#33424e" stroke-width="1"/><line x1="512.9" y1="254.5" x2="520.7" y2="250.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="509.3" y1="247.6" x2="513.0" y2="245.9" stroke="#33424e" stroke-width="1"/><line x1="506.4" y1="240.4" x2="510.1" y2="239.1" stroke="#33424e" stroke-width="1"/><line x1="504.0" y1="233.0" x2="507.9" y2="232.0" stroke="#33424e" stroke-width="1"/><line x1="502.4" y1="225.5" x2="506.3" y2="224.8" stroke="#33424e" stroke-width="1"/><line x1="501.3" y1="217.8" x2="505.3" y2="217.4" stroke="#33424e" stroke-width="1"/><line x1="501.0" y1="210.0" x2="510.0" y2="210.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="501.3" y1="202.2" x2="505.3" y2="202.6" stroke="#33424e" stroke-width="1"/><line x1="502.4" y1="194.5" x2="506.3" y2="195.2" stroke="#33424e" stroke-width="1"/><line x1="504.0" y1="187.0" x2="507.9" y2="188.0" stroke="#33424e" stroke-width="1"/><line x1="506.4" y1="179.6" x2="510.1" y2="180.9" stroke="#33424e" stroke-width="1"/><line x1="509.3" y1="172.4" x2="513.0" y2="174.1" stroke="#33424e" stroke-width="1"/><line x1="512.9" y1="165.5" x2="520.7" y2="170.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="517.1" y1="159.0" x2="520.4" y2="161.2" stroke="#33424e" stroke-width="1"/><line x1="521.8" y1="152.8" x2="524.9" y2="155.4" stroke="#33424e" stroke-width="1"/><line x1="527.1" y1="147.1" x2="529.9" y2="149.9" stroke="#33424e" stroke-width="1"/><line x1="532.8" y1="141.8" x2="535.4" y2="144.9" stroke="#33424e" stroke-width="1"/><line x1="539.0" y1="137.1" x2="541.2" y2="140.4" stroke="#33424e" stroke-width="1"/><line x1="545.5" y1="132.9" x2="550.0" y2="140.7" stroke="#5a6b78" stroke-width="1.4"/><line x1="552.4" y1="129.3" x2="554.1" y2="133.0" stroke="#33424e" stroke-width="1"/><line x1="559.6" y1="126.4" x2="560.9" y2="130.1" stroke="#33424e" stroke-width="1"/><line x1="567.0" y1="124.0" x2="568.0" y2="127.9" stroke="#33424e" stroke-width="1"/><line x1="574.5" y1="122.4" x2="575.2" y2="126.3" stroke="#33424e" stroke-width="1"/><line x1="582.2" y1="121.3" x2="582.6" y2="125.3" stroke="#33424e" stroke-width="1"/><line x1="590.0" y1="121.0" x2="590.0" y2="130.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="597.8" y1="121.3" x2="597.4" y2="125.3" stroke="#33424e" stroke-width="1"/><line x1="605.5" y1="122.4" x2="604.8" y2="126.3" stroke="#33424e" stroke-width="1"/><line x1="613.0" y1="124.0" x2="612.0" y2="127.9" stroke="#33424e" stroke-width="1"/><line x1="620.4" y1="126.4" x2="619.1" y2="130.1" stroke="#33424e" stroke-width="1"/><line x1="627.6" y1="129.3" x2="625.9" y2="133.0" stroke="#33424e" stroke-width="1"/><line x1="634.5" y1="132.9" x2="630.0" y2="140.7" stroke="#5a6b78" stroke-width="1.4"/><line x1="641.0" y1="137.1" x2="638.8" y2="140.4" stroke="#33424e" stroke-width="1"/><line x1="647.2" y1="141.8" x2="644.6" y2="144.9" stroke="#33424e" stroke-width="1"/><line x1="652.9" y1="147.1" x2="650.1" y2="149.9" stroke="#33424e" stroke-width="1"/><line x1="658.2" y1="152.8" x2="655.1" y2="155.4" stroke="#33424e" stroke-width="1"/><line x1="662.9" y1="159.0" x2="659.6" y2="161.2" stroke="#33424e" stroke-width="1"/><line x1="667.1" y1="165.5" x2="659.3" y2="170.0" stroke="#5a6b78" stroke-width="1.4"/><line x1="670.7" y1="172.4" x2="667.0" y2="174.1" stroke="#33424e" stroke-width="1"/><line x1="673.6" y1="179.6" x2="669.9" y2="180.9" stroke="#33424e" stroke-width="1"/><line x1="676.0" y1="187.0" x2="672.1" y2="188.0" stroke="#33424e" stroke-width="1"/><line x1="677.6" y1="194.5" x2="673.7" y2="195.2" stroke="#33424e" stroke-width="1"/><line x1="678.7" y1="202.2" x2="674.7" y2="202.6" stroke="#33424e" stroke-width="1"/><path d="M590.0,127.0 A83,83 0 1 1 526.0,262.9" fill="none" stroke="#1a0d05" stroke-width="9" stroke-linecap="round" opacity="0.85"/><path d="M590.0,127.0 A83,83 0 1 1 526.0,262.9" fill="none" stroke="#ff6a3d" stroke-width="6" stroke-linecap="round"/><circle cx="590" cy="210" r="52" fill="none" stroke="#182430" stroke-width="1"/></g>
 </svg>
                 <div class="pcontent">
-                  <p class="plabel">Interactive prototype</p>
+                  <p class="plabel">Interactive demo</p>
                   <p class="ptitle">The orchestrator interface &mdash; factory floor &amp; advisory dashboard</p>
                   <button class="btn-primary" type="button"><span class="pl">&#9654;</span> Launch interactive demo</button>
-                  <p class="phint">live 3D floor &middot; ranked advisory &middot; planned-vs-inferred schedule</p>
+                  <p class="phint">260 real advisories &middot; 3D floor &middot; guided tour</p>
                 </div>
               </div>
             </div>
@@ -722,18 +722,18 @@
       <div class="container-narrow">
         <p class="section-eyebrow">The approach</p>
         <div class="prose">
-          <h2 style="margin-bottom: 28px;">Two very different outputs from one model.</h2>
+          <h2 style="margin-bottom: 28px;">One prediction, one explanation, and two checks.</h2>
           <p>
-            A single trained transformer reads the four systems as one multivariate sequence per stage &mdash;
-            the dense operational streams (receipt timing and variance from Dynamics 365; dwell, cycle time and
-            WIP from Opcenter) interleaved with the sparse discrete events (ECO releases from Teamcenter;
-            requalifications from Epsilon3). From that one model come two outputs, useful in completely different
-            ways &mdash; one looking forward, one looking backward.
+            A trained transformer reads three of the systems as one sequence per stage: receipt timing and
+            variance from Dynamics 365, dwell, cycle time and WIP from Opcenter, and engineering change
+            (ECO) churn from Teamcenter. The fourth, Epsilon3, is kept from the model on purpose, so its
+            requalification events can check a flag independently. The model gives a prediction looking
+            forward and an explanation looking backward.
           </p>
 
           <div class="plot">
             <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: four planning systems each within its own acceptable window, read together as one propagating signature into a single advisory, with cost surfacing at a downstream cell that still reads nominal."><rect x="0" y="0" width="800" height="360" fill="#0F1115"/><text x="40" y="40" fill="#C7C7CC" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Four systems within limits &#8212; one advisory</text><line x1="60" y1="92" x2="372" y2="92" stroke="#FF6B7A" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.85"/><text x="378" y="96" fill="#FF6B7A" font-family="ui-monospace, monospace" font-size="10">each system’s own limit</text><rect x="75" y="72" width="30" height="218" rx="4" fill="#1D1F23" stroke="rgba(255,255,255,0.08)"/><rect x="75" y="150" width="30" height="140" rx="4" fill="#FFA94D" opacity="0.55"/><text x="90" y="308" fill="#98989D" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">Teamcenter</text><rect x="160" y="72" width="30" height="218" rx="4" fill="#1D1F23" stroke="rgba(255,255,255,0.08)"/><rect x="160" y="162" width="30" height="128" rx="4" fill="#FFA94D" opacity="0.55"/><text x="175" y="308" fill="#98989D" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">Dynamics</text><rect x="245" y="72" width="30" height="218" rx="4" fill="#1D1F23" stroke="rgba(255,255,255,0.08)"/><rect x="245" y="150" width="30" height="140" rx="4" fill="#FFA94D" opacity="0.55"/><text x="260" y="308" fill="#98989D" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">Opcenter</text><rect x="330" y="72" width="30" height="218" rx="4" fill="#1D1F23" stroke="rgba(255,255,255,0.08)"/><rect x="330" y="176" width="30" height="114" rx="4" fill="#FFA94D" opacity="0.55"/><text x="345" y="308" fill="#98989D" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">Epsilon3</text><path d="M372 180 C440 180 470 200 512 200" stroke="#e07a3a" stroke-width="1.6" stroke-dasharray="6 6" fill="none" opacity="0.9"/><polygon points="512,200 502,194 503,206" fill="#e07a3a"/><text x="404" y="168" fill="#98989D" font-family="ui-monospace, monospace" font-size="9.5">read together, in sequence</text><circle cx="600" cy="180" r="52" fill="#05080c"/><line x1="650.0" y1="180.0" x2="644.0" y2="180.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="649.8" y1="184.4" x2="646.8" y2="184.1" stroke="#33424e" stroke-width="0.7"/><line x1="649.2" y1="188.7" x2="646.3" y2="188.2" stroke="#33424e" stroke-width="0.7"/><line x1="648.3" y1="192.9" x2="645.4" y2="192.2" stroke="#33424e" stroke-width="0.7"/><line x1="647.0" y1="197.1" x2="644.2" y2="196.1" stroke="#33424e" stroke-width="0.7"/><line x1="645.3" y1="201.1" x2="642.6" y2="199.9" stroke="#33424e" stroke-width="0.7"/><line x1="643.3" y1="205.0" x2="638.1" y2="202.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="641.0" y1="208.7" x2="638.5" y2="207.0" stroke="#33424e" stroke-width="0.7"/><line x1="638.3" y1="212.1" x2="636.0" y2="210.2" stroke="#33424e" stroke-width="0.7"/><line x1="635.4" y1="215.4" x2="633.2" y2="213.2" stroke="#33424e" stroke-width="0.7"/><line x1="632.1" y1="218.3" x2="630.2" y2="216.0" stroke="#33424e" stroke-width="0.7"/><line x1="628.7" y1="221.0" x2="627.0" y2="218.5" stroke="#33424e" stroke-width="0.7"/><line x1="625.0" y1="223.3" x2="622.0" y2="218.1" stroke="#5a6b78" stroke-width="1.1"/><line x1="621.1" y1="225.3" x2="619.9" y2="222.6" stroke="#33424e" stroke-width="0.7"/><line x1="617.1" y1="227.0" x2="616.1" y2="224.2" stroke="#33424e" stroke-width="0.7"/><line x1="612.9" y1="228.3" x2="612.2" y2="225.4" stroke="#33424e" stroke-width="0.7"/><line x1="608.7" y1="229.2" x2="608.2" y2="226.3" stroke="#33424e" stroke-width="0.7"/><line x1="604.4" y1="229.8" x2="604.1" y2="226.8" stroke="#33424e" stroke-width="0.7"/><line x1="600.0" y1="230.0" x2="600.0" y2="224.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="595.6" y1="229.8" x2="595.9" y2="226.8" stroke="#33424e" stroke-width="0.7"/><line x1="591.3" y1="229.2" x2="591.8" y2="226.3" stroke="#33424e" stroke-width="0.7"/><line x1="587.1" y1="228.3" x2="587.8" y2="225.4" stroke="#33424e" stroke-width="0.7"/><line x1="582.9" y1="227.0" x2="583.9" y2="224.2" stroke="#33424e" stroke-width="0.7"/><line x1="578.9" y1="225.3" x2="580.1" y2="222.6" stroke="#33424e" stroke-width="0.7"/><line x1="575.0" y1="223.3" x2="578.0" y2="218.1" stroke="#5a6b78" stroke-width="1.1"/><line x1="571.3" y1="221.0" x2="573.0" y2="218.5" stroke="#33424e" stroke-width="0.7"/><line x1="567.9" y1="218.3" x2="569.8" y2="216.0" stroke="#33424e" stroke-width="0.7"/><line x1="564.6" y1="215.4" x2="566.8" y2="213.2" stroke="#33424e" stroke-width="0.7"/><line x1="561.7" y1="212.1" x2="564.0" y2="210.2" stroke="#33424e" stroke-width="0.7"/><line x1="559.0" y1="208.7" x2="561.5" y2="207.0" stroke="#33424e" stroke-width="0.7"/><line x1="556.7" y1="205.0" x2="561.9" y2="202.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="554.7" y1="201.1" x2="557.4" y2="199.9" stroke="#33424e" stroke-width="0.7"/><line x1="553.0" y1="197.1" x2="555.8" y2="196.1" stroke="#33424e" stroke-width="0.7"/><line x1="551.7" y1="192.9" x2="554.6" y2="192.2" stroke="#33424e" stroke-width="0.7"/><line x1="550.8" y1="188.7" x2="553.7" y2="188.2" stroke="#33424e" stroke-width="0.7"/><line x1="550.2" y1="184.4" x2="553.2" y2="184.1" stroke="#33424e" stroke-width="0.7"/><line x1="550.0" y1="180.0" x2="556.0" y2="180.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="550.2" y1="175.6" x2="553.2" y2="175.9" stroke="#33424e" stroke-width="0.7"/><line x1="550.8" y1="171.3" x2="553.7" y2="171.8" stroke="#33424e" stroke-width="0.7"/><line x1="551.7" y1="167.1" x2="554.6" y2="167.8" stroke="#33424e" stroke-width="0.7"/><line x1="553.0" y1="162.9" x2="555.8" y2="163.9" stroke="#33424e" stroke-width="0.7"/><line x1="554.7" y1="158.9" x2="557.4" y2="160.1" stroke="#33424e" stroke-width="0.7"/><line x1="556.7" y1="155.0" x2="561.9" y2="158.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="559.0" y1="151.3" x2="561.5" y2="153.0" stroke="#33424e" stroke-width="0.7"/><line x1="561.7" y1="147.9" x2="564.0" y2="149.8" stroke="#33424e" stroke-width="0.7"/><line x1="564.6" y1="144.6" x2="566.8" y2="146.8" stroke="#33424e" stroke-width="0.7"/><line x1="567.9" y1="141.7" x2="569.8" y2="144.0" stroke="#33424e" stroke-width="0.7"/><line x1="571.3" y1="139.0" x2="573.0" y2="141.5" stroke="#33424e" stroke-width="0.7"/><line x1="575.0" y1="136.7" x2="578.0" y2="141.9" stroke="#5a6b78" stroke-width="1.1"/><line x1="578.9" y1="134.7" x2="580.1" y2="137.4" stroke="#33424e" stroke-width="0.7"/><line x1="582.9" y1="133.0" x2="583.9" y2="135.8" stroke="#33424e" stroke-width="0.7"/><line x1="587.1" y1="131.7" x2="587.8" y2="134.6" stroke="#33424e" stroke-width="0.7"/><line x1="591.3" y1="130.8" x2="591.8" y2="133.7" stroke="#33424e" stroke-width="0.7"/><line x1="595.6" y1="130.2" x2="595.9" y2="133.2" stroke="#33424e" stroke-width="0.7"/><line x1="600.0" y1="130.0" x2="600.0" y2="136.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="604.4" y1="130.2" x2="604.1" y2="133.2" stroke="#33424e" stroke-width="0.7"/><line x1="608.7" y1="130.8" x2="608.2" y2="133.7" stroke="#33424e" stroke-width="0.7"/><line x1="612.9" y1="131.7" x2="612.2" y2="134.6" stroke="#33424e" stroke-width="0.7"/><line x1="617.1" y1="133.0" x2="616.1" y2="135.8" stroke="#33424e" stroke-width="0.7"/><line x1="621.1" y1="134.7" x2="619.9" y2="137.4" stroke="#33424e" stroke-width="0.7"/><line x1="625.0" y1="136.7" x2="622.0" y2="141.9" stroke="#5a6b78" stroke-width="1.1"/><line x1="628.7" y1="139.0" x2="627.0" y2="141.5" stroke="#33424e" stroke-width="0.7"/><line x1="632.1" y1="141.7" x2="630.2" y2="144.0" stroke="#33424e" stroke-width="0.7"/><line x1="635.4" y1="144.6" x2="633.2" y2="146.8" stroke="#33424e" stroke-width="0.7"/><line x1="638.3" y1="147.9" x2="636.0" y2="149.8" stroke="#33424e" stroke-width="0.7"/><line x1="641.0" y1="151.3" x2="638.5" y2="153.0" stroke="#33424e" stroke-width="0.7"/><line x1="643.3" y1="155.0" x2="638.1" y2="158.0" stroke="#5a6b78" stroke-width="1.1"/><line x1="645.3" y1="158.9" x2="642.6" y2="160.1" stroke="#33424e" stroke-width="0.7"/><line x1="647.0" y1="162.9" x2="644.2" y2="163.9" stroke="#33424e" stroke-width="0.7"/><line x1="648.3" y1="167.1" x2="645.4" y2="167.8" stroke="#33424e" stroke-width="0.7"/><line x1="649.2" y1="171.3" x2="646.3" y2="171.8" stroke="#33424e" stroke-width="0.7"/><line x1="649.8" y1="175.6" x2="646.8" y2="175.9" stroke="#33424e" stroke-width="0.7"/><path d="M600.0,134.0 A46,46 0 1 1 564.6,209.3" fill="none" stroke="#1a0d05" stroke-width="7" stroke-linecap="round" opacity="0.85"/><path d="M600.0,134.0 A46,46 0 1 1 564.6,209.3" fill="none" stroke="#e07a3a" stroke-width="4.5" stroke-linecap="round"/><circle cx="600" cy="180" r="30" fill="none" stroke="#182430" stroke-width="1"/><text x="600" y="161" fill="#c9d6e2" font-family="ui-monospace, monospace" font-size="6" letter-spacing="1.5" text-anchor="middle">INFERENCE</text><text x="600" y="183" fill="#eef4fa" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">3–4 wk</text><text x="600" y="207" fill="#ff8a4d" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">64%</text><circle cx="710" cy="286" r="15" fill="rgba(67,176,166,0.18)" stroke="#43b0a6" stroke-width="1.4"/><circle cx="710" cy="286" r="22" fill="none" stroke="#e07a3a" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M600 226 C640 270 675 282 693 285" stroke="#e07a3a" stroke-width="1.2" stroke-dasharray="3 5" fill="none" opacity="0.7"/><text x="710" y="322" fill="#43b0a6" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">WIP surfaces</text><text x="710" y="334" fill="#98989D" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">cell reads nominal</text></svg>
-            <p class="plot-caption">Every system sits within its own acceptable window; nothing crosses a limit. Read together and in sequence, the same signature that drives the slip prediction also points at work-in-process building at a downstream cell that still reads nominal &mdash; cost surfacing where the cause isn&rsquo;t.</p>
+            <p class="plot-caption">Every system sits within its own acceptable window; nothing crosses a limit. Read together and in sequence, they can signal a slip early, while cost builds at a downstream cell that still reads nominal. Illustrative, not measured data.</p>
           </div>
 
           <h3>A forward prediction &mdash; the learned part</h3>
@@ -748,18 +748,21 @@
           <h3>A backward explanation &mdash; a by-product of the same model</h3>
           <p>
             Ask the model what its prediction rests on, using standard input attribution (SHAP and gradient
-            methods &mdash; not raw attention weights). The attribution exposes the ECO-churn &rarr;
-            supplier-variance &rarr; mill-dwell chain. No second model, no new machinery. And the same upstream
-            signature driving the <em>slip</em> is the likely driver of the <em>cost</em> problem downstream &mdash;
-            the mystery WIP at the healthy-looking cell. Two problems owned by two departments, surfaced as one
-            root cause. That is the untangle.
+            methods &mdash; not raw attention weights). I hoped it would expose the full chain, from ECO churn to
+            supplier variance to mill dwell. In testing it mostly pointed at the symptoms instead
+            (see <a href="#results">results</a>).
+          </p>
+          <p>
+            A separate rule, not the model, then looks for cost running high at a cell whose own flow looks
+            healthy, and matches it to the predicted slip. That puts two problems owned by two departments
+            side by side.
           </p>
 
           <h3>A flag for human investigation &mdash; not an automated root-cause finder</h3>
           <p>
             The attribution reports <strong>importance, not causation.</strong> Run continuously, the model
-            scores each stage, computes attributions on elevated predictions, requires a corroborating discrete
-            event (an actual ECO release, an actual requal) before a flag reaches the queue, and emits a ranked
+            scores each stage, computes attributions on elevated predictions, checks for a corroborating
+            requalification in Epsilon3, and emits a ranked
             queue of hypotheses: <em>here is the risk, here is the upstream signature that appears to drive it,
             go look.</em> It is judged by its hit rate, not by whether any single flag is true.
           </p>
@@ -794,7 +797,7 @@
           <p>
             The explanation could have been a separate causal-inference system. It isn&rsquo;t, deliberately:
             attribution is a by-product of the prediction, so one trained model yields both outputs &mdash; and
-            keeps them honestly tied to the same learned signature rather than asserting a connection between two
+            keeps them tied to the same learned signature rather than asserting a connection between two
             independent models.
           </p>
 
@@ -824,26 +827,79 @@
         <div class="prose">
           <h2 style="margin-bottom: 28px;">The churn that makes this painful is the same churn that makes it learnable.</h2>
           <p>
-            The model needs history it can learn from: past stages, each represented as its full multivariate
-            event history across the four systems, each labeled by what actually happened &mdash; did it slip, by
-            how much, what downstream cost and WIP anomalies came with it. A stable line produces almost no
+            The model needs history it can learn from: past stages, each represented as 60 working days of signals from three of
+            the systems, each labeled by what actually happened &mdash; did it slip, by how much, and where the
+            trouble started. A stable line produces almost no
             decoupling events, so there is nothing to learn from. A line where design and process are constantly
             moving generates drift as its normal condition &mdash; which means it also generates the labeled
             examples the model trains on.
           </p>
           <p>
-            The honest gating risk, stated plainly: low unit counts mean few labeled slips. A realistic build
-            pretrains on the abundant operational sequence data the systems already emit and fine-tunes on the
-            scarce labeled outcomes. And earliness is only worth something if false positives are rare &mdash;
+            The honest gating risk, stated plainly: low unit counts mean few labeled slips. With 100 slips to learn from instead of 857, the share caught on
+            validation fell from 40% to 32%. Pretraining on the abundant unlabeled data the systems already
+            emit is the natural next step. And earliness is only worth something if false positives are rare &mdash;
             <strong>precision on a data-poor line is the genuine engineering challenge here, and any version of
             this that hides that is selling something.</strong>
           </p>
           <p>
-            Because real training data of this kind isn&rsquo;t available to a prototype, the demonstrable version
+            Because real training data of this kind isn&rsquo;t available to a prototype, this one
             runs on a <strong>synthetic scenario</strong>: a small model of the four systems&rsquo; streams with a
             disturbance injected at the root, so the propagation and its downstream surfacing emerge through the
             model&rsquo;s own couplings rather than being drawn in by hand. The seam is kept clean &mdash;
             synthetic streams and a real feed present the same interface.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section" id="results">
+      <div class="container">
+        <p class="section-eyebrow">Results &middot; held-out test</p>
+        <h2 style="max-width: 22ch; margin-bottom: 16px;">It beats the dashboard. So does something simpler.</h2>
+        <p class="lede" style="max-width: 60ch; margin-bottom: 36px; color: var(--ink-2);">
+          Share of schedule slips caught, with every method tuned to flag about 5% of the stages
+          that didn&rsquo;t slip. I set the rules before any model existed and opened the test data once.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat-number">42&ndash;46%</p>
+            <p class="stat-label">Slips caught by the transformer, across 3 training seeds.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">41.9%</p>
+            <p class="stat-label">Slips caught by logistic regression on a few summary numbers. Statistically, a tie.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">32.0%</p>
+            <p class="stat-label">Slips caught by a dashboard that watches each system separately.</p>
+          </div>
+        </div>
+        <div class="prose" style="max-width: 680px;">
+          <h3>Where the transformer earned its place</h3>
+          <p>
+            I held back a second kind of disturbance, a supplier slowly losing capacity, that no
+            model saw in training. There the transformer caught 18 to 27% of slips, against 12% for
+            logistic regression and 9% for the dashboard. That is the clearest case for the learned model.
+          </p>
+          <h3>What didn&rsquo;t hold up</h3>
+          <ul>
+            <li><strong>The main result is close to the line.</strong> The same check against the dashboard failed on validation data before it passed on test.</li>
+            <li><strong>Attribution points at symptoms, not the root.</strong> It named the system where the trouble started in only 12 to 37% of the slips caught, and never for the supplier disturbance. Usually it named Opcenter, where the trouble shows up.</li>
+            <li><strong>Confidence didn&rsquo;t transfer.</strong> It was well calibrated on the disturbance the model trained on, but too low on the new one.</li>
+            <li><strong>Requiring a corroborating event barely helped.</strong> It raised the share of flags that were real from about 44% to 49%, but dropped nearly half of the slips caught.</li>
+          </ul>
+          <h3>What did</h3>
+          <p>
+            The cost check found spending running high at a healthy-looking cell on 29 to 46% of
+            caught slips, against under 2% of stages that didn&rsquo;t slip.
+          </p>
+          <h3>What I learned</h3>
+          <p>
+            <strong>Build the simple model first.</strong> I almost cut logistic regression from the
+            plan. Without it, I would have credited attention for a result that a few averages and
+            slopes can match. And since all of this runs on data from a generator I wrote, it says
+            nothing yet about a real factory.
           </p>
         </div>
       </div>
@@ -866,7 +922,7 @@
           <div class="ui-beat">
             <p class="bn">01</p>
             <h3>Two registers, stacked</h3>
-            <p>The physical plant on top &mdash; ground truth &mdash; the ranked analysis below. Truth and interpretation, in one scroll.</p>
+            <p>The physical plant on top, the ranked analysis below, in one scroll.</p>
           </div>
           <div class="ui-beat">
             <p class="bn">02</p>
@@ -876,7 +932,7 @@
           <div class="ui-beat">
             <p class="bn">03</p>
             <h3>Systems, weighted</h3>
-            <p>The four systems shown as tiles scaled by how much each drove the flag &mdash; it weighed everything; these are what mattered.</p>
+            <p>Three tiles show how much each system the model reads drove the flag. Epsilon3 sits apart, because only the corroboration check reads it.</p>
           </div>
           <div class="ui-beat">
             <p class="bn">04</p>
@@ -891,7 +947,7 @@
           <div class="ui-beat">
             <p class="bn">06</p>
             <h3>The contrast, shown</h3>
-            <p>Every system reads nominal while the advisory flags the combined, propagating signature &mdash; the thesis, demonstrated rather than asserted.</p>
+            <p>Each advisory says whether it was flagged before the per-system dashboard&rsquo;s first alarm. Most were.</p>
           </div>
         </div>
         <a class="btn-primary" href="mro_integrated_v5.html" target="_blank" rel="noopener"><span class="pl">&#9654;</span> Launch interactive demo</a>
@@ -905,7 +961,7 @@
         <div class="prose">
           <h2 style="margin-bottom: 28px;">An idea worth building the next rung of.</h2>
           <ul>
-            <li><strong>This design:</strong> four systems read as one sequence, a learned slip prediction, attribution as a hypothesis queue, corroboration by discrete events, on a synthetic scenario, advisory &mdash; through an interactive floor-and-dashboard interface.</li>
+            <li><strong>First:</strong> pretrain on unlabeled data, since more slips to learn from clearly helped.</li>
             <li><strong>Next:</strong> harden against a richer library of disturbances, and tune the flag threshold against a real human-cost function &mdash; the point where an investigated flag pays off often enough to stay trusted.</li>
             <li><strong>Then:</strong> learn the influence topology <em>between</em> systems, so a flag traces a path through the stack &mdash; churn to supplier to cell to downstream WIP &mdash; rather than a bag of weighted inputs.</li>
           </ul>
@@ -927,10 +983,9 @@
             <p class="section-eyebrow" style="margin-bottom: 14px;">Stack</p>
             <h2>What&rsquo;s under the hood.</h2>
             <p>
-              A transformer reads four planning systems as one multivariate sequence &mdash; dense operational
-              streams interleaved with sparse discrete events &mdash; and produces a calibrated slip prediction.
-              Input attribution over that same model surfaces the upstream signature the prediction rests on,
-              filtered by corroborating discrete events into a ranked queue for human investigation. A synthetic
+              A transformer reads three planning systems as one sequence and produces a calibrated slip
+              prediction. Input attribution shows which signals the prediction leaned on, and events from the
+              fourth system corroborate flags in a ranked queue for human investigation. A synthetic
               generator supplies the streams and injects the root disturbance. A Three.js front end maps the
               plant, the systems, and the advisory.
             </p>
@@ -940,7 +995,7 @@
               <p class="stack-cat-label">Model</p>
               <ul class="stack-list">
                 <li>PyTorch &middot; attention over system streams</li>
-                <li>SHAP / gradient attribution</li>
+                <li>Integrated gradients &middot; GradientShap</li>
                 <li>Calibrated confidence</li>
               </ul>
             </div>
@@ -982,7 +1037,7 @@
           <a class="link-card" href="mro_integrated_v5.html">
             <p class="link-card-label">Demo</p>
             <p class="link-card-title">Interactive demonstration</p>
-            <p class="link-card-meta">Live 3D factory floor, ranked advisory dashboard, planned-vs-inferred schedule</p>
+            <p class="link-card-meta">All 260 advisories from the test run, replayed on a 3D factory floor</p>
             <span class="arrow">&rsaquo;</span>
           </a>
           <a class="link-card" href="mro_howitworks_book.html">
@@ -995,6 +1050,12 @@
             <p class="link-card-label">Code</p>
             <p class="link-card-title">GitHub repository</p>
             <p class="link-card-meta">Source &mdash; the transformer, attribution, corroboration, and the four-system generator</p>
+            <span class="arrow">&rsaquo;</span>
+          </a>
+          <a class="link-card" href="https://github.com/williamcs50/manufacturing-reality-orchestrator/blob/main/docs/results.md" target="_blank" rel="noopener">
+            <p class="link-card-label">Results</p>
+            <p class="link-card-title">Results and what I learned</p>
+            <p class="link-card-meta">Full test tables, what held up, and what didn&rsquo;t</p>
             <span class="arrow">&rsaquo;</span>
           </a>
           <a class="link-card" href="https://github.com/williamcs50/manufacturing-reality-orchestrator/blob/main/docs/design-rationale.md" target="_blank" rel="noopener">

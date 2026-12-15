@@ -645,13 +645,13 @@
         <div class="hero-meta">
           <span><strong>Stack:</strong> Python &middot; PyTorch &middot; Transformers &middot; Three.js</span>
           <span><strong>Period:</strong> 2026</span>
-          <span><strong>Status:</strong> Design complete, implementation beginning. Everything below describes the designed system; no model has been trained yet. Progress is tracked in the <a href="build-log.html">build log</a>.</span>
+          <span><strong>Status:</strong> Complete. Trained and tested on synthetic data.</span>
         </div>
         <div class="hero-demo">
           <div class="demo-frame" id="demoFrame">
             <div class="demo-chrome">
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <span class="url">orchestrator &mdash; interface prototype</span>
+              <span class="url">orchestrator &mdash; replay of real runs</span>
             </div>
             <div class="demo-stage">
               <div class="demo-scaler"></div>
@@ -671,9 +671,9 @@
                 </svg>
                 <div class="pcontent">
                   <p class="plabel">Interactive demo</p>
-                  <p class="ptitle">The orchestrator interface prototype</p>
+                  <p class="ptitle">The orchestrator, replaying real runs</p>
                   <button class="btn-primary" type="button"><span class="pl">&#9654;</span> Launch interactive demo</button>
-                  <p class="phint">3-D engine &middot; scripted scenarios &middot; guided tour</p>
+                  <p class="phint">3-D engine &middot; 4 recorded runs &middot; guided tour</p>
                 </div>
               </div>
             </div>
@@ -727,9 +727,10 @@
           <p>
             Each sensor is treated as its own kind of signal. A dedicated <strong>encoder</strong>
             turns each channel into a common representation, and an <strong>attention layer</strong>
-            fuses those representations to weigh the channels against one another. The output is a
-            verdict: an anomaly flag, a calibrated confidence, and the channels the model weighted
-            most heavily in reaching it.
+            fuses those representations to weigh the channels against one another. The model forecasts
+            what each channel should do next, and the gap between forecast and reality becomes the
+            anomaly score. The output is a verdict: an anomaly flag, a calibrated confidence, and the
+            channels that strayed furthest from their forecasts.
           </p>
 
           <div class="plot">
@@ -788,7 +789,7 @@
             <p class="plot-caption">
               Schematic of the coupled-fault idea &mdash; illustrative, not measured data. Four
               channels sit in caution, none past its redline; the orchestrator fuses them into a
-              single coupled-anomaly verdict, drawn from the channels it weighted most.
+              single coupled-anomaly verdict.
             </p>
           </div>
 
@@ -810,18 +811,17 @@
         <div class="prose">
           <h2 style="margin-bottom: 28px;">Per-channel encoders, fused by attention.</h2>
           <p>
-            The v1 prototype will model eight representative channels, each read by the same uniform
+            The prototype models eight representative channels, each read by the same uniform
             encoder. Every encoder emits a fixed-length embedding in a shared space, so the fusion
             layer sees a uniform set of tokens and never depends on how any channel was produced. That
-            shared interface is what makes the system modular: a uniform encoder today can later be
-            swapped for one specialized to a channel's physics, or a new channel added, without
+            shared interface is what makes the system modular: a uniform encoder can later be swapped for one specialized to a channel's physics, or a new channel added, without
             changing anything above it.
           </p>
           <h3 style="margin-top: 40px;">Uniform encoders now, specialized later</h3>
           <p>
-            v1 will apply the same encoder to every channel &mdash; the honest baseline. Specializing an
+            v1 applies the same encoder to every channel &mdash; the honest baseline. Specializing an
             encoder to a channel's physics is only worth it once that uniform baseline shows where
-            it falls short, so specialization is a roadmap item, not a v1 assumption. The likely
+            it falls short, so specialization is a possible next step, not part of v1. The likely
             first candidates:
           </p>
           <ul>
@@ -835,28 +835,23 @@
               pressure, temperatures, coolant flow, feed pressure), where a residual against expected
               behavior is cheap and legible.
             </li>
-            <li>
-              <strong>Command awareness via cross-attention in the fusion layer</strong> &mdash; throttle
-              history becomes keys/values that channel embeddings attend over, so the model tells
-              &ldquo;sensors moved because of a command&rdquo; from &ldquo;sensors moved with no commanded
-              cause.&rdquo; Encoders stay pure sensor-summarizers; command context enters at the fusion
-              layer.
-            </li>
           </ul>
           <h3 style="margin-top: 40px;">The orchestrator</h3>
           <p>
             An attention layer takes the per-channel embeddings as tokens, each tagged with a learned
-            channel identity, and weighs them against one another to produce the verdict. Confidence
-            will be reported as a <strong>calibrated</strong> measure of how far behavior sits from
-            learned-normal &mdash; most reliable in the regime the model has seen, least on behavior
-            unlike its training. An overconfident miss is the dangerous failure here, so the plan is
-            post-hoc calibration (likely temperature scaling) after training.
+            channel identity, and weighs them against one another and against the recent throttle
+            history to forecast each channel. Forecast misses are then compared with the same
+            run's recent past and with healthy runs at the same point in the throttle profile.
+          </p>
+          <p>
+            Confidence is the share of healthy runs that a run looks more unusual than. It is
+            <strong>not</strong> the probability of a fault.
           </p>
           <div class="callout">
             <p>
-              The implicated channels are the ones the fusion layer weighted most heavily &mdash; a
-              direct view of the model's attention, offered as a starting point for <em>where to
-              look</em>. The working assumption is stated plainly: weighting indicates
+              The implicated channels are the ones with the largest forecast misses, offered as a
+              starting point for <em>where to look</em>. My original plan was to use attention weights,
+              but testing showed they don't point at the faulty channels. Either way, the list indicates
               <strong>relevance, not proven cause.</strong>
             </p>
           </div>
@@ -879,9 +874,9 @@
           <p>
             Grouping similar channels under one encoder, or running a single transformer over all raw
             channels concatenated, were both on the table. I rejected them: a per-channel embedding
-            maps to one physical quantity, so the fusion layer's attention weights map directly back
-            to individual sensors. That is what keeps the output legible to an operator. A group
-            embedding is a blend &mdash; when the model attends to it, you can't ask what happened in
+            maps to one physical quantity, so each forecast and its miss map directly back
+            to an individual sensor. That is what keeps the output legible to an operator. A group
+            embedding is a blend &mdash; you can't ask what happened in
             any specific channel inside it.
           </p>
           <h3 style="margin-top: 40px;">Command context in the fusion layer, not the encoders</h3>
@@ -891,14 +886,15 @@
             like a fault. Baking command signals into each encoder would couple them to command logic
             and break modularity. Instead the encoders stay focused purely on sensor data, and
             command context is handled in the fusion layer through cross-attention to a short command
-            history.
+            history. I later tested whether this reduces false alarms, and it barely did
+            (see <a href="#results">results</a>).
           </p>
           <h3 style="margin-top: 40px;">Five floor commitments</h3>
-          <p>These hold regardless of how the design evolves:</p>
+          <p>I set these before building:</p>
           <ul>
             <li>The orchestrator must catch coupled, sub-threshold faults that per-channel redlines miss <em>on the same data</em> &mdash; that baseline comparison is the result.</li>
-            <li>Training, validation, calibration, and test data are generated separately and kept disjoint, and the test split is touched once. The model sees only commands and telemetry at inference time.</li>
-            <li>Attention weights indicate which channels were relevant, not what caused the fault &mdash; and the output is presented honestly about that distinction.</li>
+            <li>Training, validation, calibration, and test data are generated separately and kept disjoint, and each test split is opened once. The model sees only commands and telemetry at inference time.</li>
+            <li>The implicated channels indicate what was relevant, not what caused the fault &mdash; and the output is presented honestly about that distinction.</li>
             <li>The system advises; it does not act. Deterministic redline protection keeps all authority.</li>
             <li>The verdict must be legible. An output a human cannot read under pressure will be ignored, and an ignored advisory system is worth nothing.</li>
           </ul>
@@ -933,6 +929,54 @@
             replace the model without touching the logic above it. This is a reduced-order model, not
             a validated simulation of any specific engine; the claim is that its behavior is
             physically plausible and correctly coupled, enough to make the detection problem genuine.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section" id="results">
+      <div class="container">
+        <p class="section-eyebrow">Results &middot; held-out test</p>
+        <h2 style="max-width: 22ch; margin-bottom: 16px;">It catches faults the redlines miss.</h2>
+        <p class="lede" style="max-width: 60ch; margin-bottom: 36px; color: var(--ink-2);">
+          Share of injected bearing faults caught within 15 seconds of onset, on a test set I
+          opened once, with the pass bar set beforehand.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat-number">58.0%</p>
+            <p class="stat-label">Faults caught by the orchestrator, averaged over 3 training seeds. False alarms were 1.4% to 2.6% of healthy runs.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">35.0%</p>
+            <p class="stat-label">Faults caught by the best baseline, a statistical check that also accounts for throttle. False alarms were 2.4%.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-number">0%</p>
+            <p class="stat-label">Faults caught by conventional per-channel redlines.</p>
+          </div>
+        </div>
+        <div class="prose" style="max-width: 680px;">
+          <h3>How it got there</h3>
+          <p>
+            My first scoring method failed. It averaged the forecast misses and caught only about
+            8% of faults. Scoring how unusual each miss was for that run raised it to 58%. Because
+            the new score hadn't been the official method on the first test set, I committed the
+            rules again and confirmed it on a second, untouched one.
+          </p>
+          <h3>What held up, and what didn't</h3>
+          <ul>
+            <li><strong>Confidence is calibrated.</strong> About 10% of healthy runs reach a confidence of 0.9 or more, as they should.</li>
+            <li><strong>Forecast misses point at the right sensors, and attention doesn't.</strong> The three channels whose misses rose most overlapped the fault's true channels 62.2% of the time, against 37.5% by chance. Attention weights did no better on faulty runs than on healthy ones.</li>
+            <li><strong>Seeing the throttle command didn't clearly help.</strong> It made forecasts more accurate but barely changed when alarms fired, so it missed the bar I'd set.</li>
+          </ul>
+          <h3>Limits</h3>
+          <p>
+            The data is synthetic, from a simplified engine model, and covers one fault type:
+            bearing wear. The system still misses about four in ten faults
+            at the 15-second mark, and its false alarms
+            sit close to the 3% cap I set.
           </p>
         </div>
       </div>
@@ -977,7 +1021,7 @@
           <div class="ui-beat">
             <p class="bn">06</p>
             <h3>The contrast, shown</h3>
-            <p>It can run the same drift the orchestrator flags while every individual limit stays quiet &mdash; the thesis, demonstrated.</p>
+            <p>In the replayed catch, the alarm comes while every channel is still under its own redline. A missed fault and a false alarm are there to replay too.</p>
           </div>
         </div>
         <a class="btn-primary" href="orchestrator.html" target="_blank" rel="noopener"><span class="pl">&#9654;</span> Launch interactive demo</a>
@@ -990,24 +1034,17 @@
         <p class="section-eyebrow">Roadmap &amp; open problems</p>
         <div class="prose">
           <h2 style="margin-bottom: 28px;">The first rung of a ladder.</h2>
-          <p>The prototype is designed so the next rungs are reachable without rebuilding.</p>
+          <p>The project is complete. If I picked it up again, this is where I'd go:</p>
           <ul>
-            <li><strong>v1 (this build):</strong> the full pipeline &mdash; per-channel encoders, command-to-response modeling, attention fusion, a verdict, and the demonstration &mdash; on synthetic data, advisory, fusing over a flat set of channels.</li>
-            <li><strong>Next:</strong> push more of the detection weight into the learned fusion and harden it against a richer fault library.</li>
-            <li><strong>Then:</strong> graph attention over a learned channel-influence topology &mdash; so a verdict traces to a connected subgraph of channels rather than a bag of weights. The learned graph becomes not just a detector but an explanation.</li>
+            <li><strong>First:</strong> test it on more fault types, and find what causes the remaining false alarms.</li>
+            <li><strong>Then:</strong> graph attention over a learned channel-influence topology &mdash; so a verdict traces to a connected subgraph of channels rather than a flat list.</li>
           </ul>
           <p>The honest unknowns sit in the same territory:</p>
           <ul>
-            <li><strong>Faithful explanation.</strong> Implicated-channel weighting can be shown to align with authored ground truth, but alignment within synthetic scenarios isn't proof of causal faithfulness. The graph-structure direction is one concrete way to attack it.</li>
+            <li><strong>Faithful explanation.</strong> The implicated channels partly match the faults I injected, but alignment within synthetic scenarios isn't proof of causal faithfulness. The graph-structure direction is one concrete way to attack it.</li>
             <li><strong>Trust under novelty.</strong> Learned components are least sure exactly where a system meant to catch the unprecedented needs them most. Bounding that is open.</li>
             <li><strong>Authority and certification.</strong> The advisory placement isn't a temporary limitation to engineer away &mdash; it reflects where trust in these methods actually stands.</li>
           </ul>
-          <p>
-            The open architectural question I want to test first: whether cross-attention over a
-            command sequence is enough to capture command-to-response dynamics, or whether a small
-            recurrent model does better. That's the first experiment once the pipeline runs
-            end-to-end.
-          </p>
         </div>
       </div>
     </section>
@@ -1073,7 +1110,7 @@
           <a class="link-card" href="orchestrator.html">
             <p class="link-card-label">Demo</p>
             <p class="link-card-title">Interactive demonstration</p>
-            <p class="link-card-meta">Live 3-D engine, orchestrator verdict, guided tour</p>
+            <p class="link-card-meta">Four recorded runs on a 3-D engine, including a miss and a false alarm</p>
             <span class="arrow">&rsaquo;</span>
           </a>
           <a class="link-card" href="https://github.com/williamcs50/rocket-engine-health-orchestrator" target="_blank" rel="noopener">
@@ -1096,9 +1133,9 @@
             <span class="arrow">&rsaquo;</span>
           </a>
           <a class="link-card" href="build-log.html">
-            <p class="link-card-label">Build log</p>
-            <p class="link-card-title">Live progress tracker</p>
-            <p class="link-card-meta">Phase-by-phase status against the 30-day plan, updated as it ships</p>
+            <p class="link-card-label">Retrospective</p>
+            <p class="link-card-title">How it was built</p>
+            <p class="link-card-meta">Every phase and its test, including the ones that failed</p>
             <span class="arrow">&rsaquo;</span>
           </a>
         </div>
@@ -1137,8 +1174,7 @@
     synthetic generator; learned attention fusion in v1). The interactive
     demo's guided-tour copy has been updated to match (physics data gen, v1 = learned,
     advisory verdict, graph-attention roadmap). No divergence.
-  - No "Key findings" stats row: the project is early-stage with no published
-    results numbers yet. Add a 3-stat row once real metrics exist.
+  - Results come from the README and runs/test2/metrics.json in the project repo.
 
   COPY / LINKS FOR WILL TO VERIFY:
   - The coupled-fault schematic SVG is illustrative, not measured data (labeled

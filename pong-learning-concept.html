@@ -180,12 +180,11 @@
       <button class="play" id="play" aria-label="Auto-advance training">&#9654;</button>
       <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" aria-label="Training time">
     </div>
-    <div class="ticks"><span>episode 0 · random play</span><span>~700 episodes · trained</span></div>
+    <div class="ticks"><span>episode 0 · random play</span><span>~2,500 episodes · trained</span></div>
 
     <p class="caption">
       <b>Illustrative concept — representative animation and curve, not measured results.</b>
-      The shipped page uses Will's real per-episode reward log and recorded gameplay at each milestone
-      checkpoint. The right paddle is the agent; its skill is tied to the slider, so the rally you see
+      The real agent trained for about 2,500 episodes, and its recorded gameplay and results are in the case study. The right paddle is the agent; its skill is tied to the slider, so the rally you see
       is the same point the curve is showing.
     </p>
   </div>
@@ -193,7 +192,7 @@
 <script>
 (function(){
   const DPR = Math.min(window.devicePixelRatio||1, 2);
-  const EPISODES = 700;
+  const EPISODES = 700, REAL_EPISODES = 2500;
 
   // ---- sound: synthesized Pong blips (off until enabled) ----
   let actx=null, soundOn=false;
@@ -349,7 +348,7 @@
   function fmt(n){return (n<0?'\u2212':'')+Math.abs(n).toFixed(1);}
   function hud(){
     const r=rewardAt(t);
-    elEp.textContent=Math.round(t*EPISODES); elRwLabel.textContent=fmt(r);
+    elEp.textContent=Math.round(t*REAL_EPISODES).toLocaleString('en-US'); elRwLabel.textContent=fmt(r);
     elEps.textContent=Math.max(0.05,1-t*1.15).toFixed(2);
     elPhase.textContent = r>=10?'Mastery':(r>-12?'Breakthrough':'Exploration');
   }

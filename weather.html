@@ -539,9 +539,9 @@
             real locations, day after day.
           </p>
           <p>
-            This project is an evaluation system: same location, three forecast sources displayed
-            side by side, with divergences flagged automatically and the accuracy of each model
-            tracked against ground truth over time.
+            This project is an evaluation system: two live forecasts side by side for the same
+            location, with divergences flagged automatically, and a scoreboard that checks three models
+            against real observations.
           </p>
         </div>
       </div>
@@ -574,7 +574,7 @@
 
           <h3 style="margin-top: 36px;">2. Disagreement alerts</h3>
           <p>
-            When GFS and AIFS predict materially different outcomes for the same day — for
+            When GFS and AIFS differ by 5°F or more, or disagree about rain — for
             example, <code>GFS 89°F vs AIFS 82°F</code> — the system surfaces the divergence as
             an alert and shows the size of the difference. These are the cases that matter:
             where the models agree is uninteresting; where they disagree is where at least one
@@ -584,8 +584,7 @@
           <h3 style="margin-top: 36px;">3. A running accuracy scoreboard</h3>
           <p>
             The system scores GFS and AIFS on instantaneous 2m temperature at 18:00 UTC with
-            a <code>+3-day</code> lead time for any location a user searches. For a set of pre-supported
-            cities, it also includes WeatherNext using pre-computed scores, producing a
+            a <code>+3-day</code> lead time for any location a user searches. For seven pre-supported cities, it also includes WeatherNext using pre-computed scores, producing a
             three-model comparison. All scores use mean absolute error in degrees Fahrenheit
             and are verified against the nearest Iowa Mesonet ASOS observation to 18:00 UTC.
             This metric was chosen because WeatherNext does not provide a daily maximum
@@ -597,7 +596,7 @@
 
       <!-- The actual finding, surfaced as a stat row -->
       <div class="container" style="margin-top: 24px;">
-        <p class="section-eyebrow" style="text-align: center;">As of June 15, 2026 &middot; refreshed periodically, not live</p>
+        <p class="section-eyebrow" style="text-align: center;">May 14 to June 12, 2026 &middot; a fixed snapshot, not live</p>
         <div class="finding-stats">
           <div class="finding">
             <p class="finding-source">GFS · Physics</p>
@@ -610,7 +609,7 @@
             <p class="finding-detail">average error · six-city aggregate</p>
           </div>
           <div class="finding">
-            <p class="finding-source">WeatherNext · GenCast</p>
+            <p class="finding-source">WeatherNext 2 · ML</p>
             <p class="finding-number">3.13°F</p>
             <p class="finding-detail">average error · six-city aggregate</p>
           </div>
@@ -620,8 +619,15 @@
       <div class="container-narrow" style="margin-top: 40px;">
         <div class="prose">
           <p>
-            Six-city aggregate over a 30-day warm-season window as of June 2026. One airport
-            station per city. Early sample, not a long-term baseline. Metric changed on
+            <strong>Both ML models beat the physics model in this sample</strong>, which I had not predicted:
+            before the run, I expected WeatherNext to finish behind GFS. But it is 30 warm-season days in
+            six cities, with one airport station each, so it's an early sample and not a long-term verdict.
+            The leads aren't perfectly equal either: WeatherNext's forecasts are 90 hours ahead, while GFS
+            and AIFS come from an archive labeled by whole days. The demo's own scoreboard covers more
+            recent dates, so its numbers will differ.
+          </p>
+          <p>
+            Metric changed on
             June 15, 2026 from daily maximum temperature to instantaneous 2m temperature at
             18:00 UTC; scores from before that date used a different metric and are not
             comparable. WeatherNext is an experimental model and not approved for operational
@@ -678,13 +684,13 @@
             Concretely, that meant:
           </p>
           <ul>
-            <li>API responses inspected directly against documentation — never trusted from AI-generated handler code alone.</li>
-            <li>Forecast values cross-checked against the official GFS and ECMWF outputs before render.</li>
-            <li>Unit and timezone conversions tested with edge cases — the single largest source of silent bugs in any weather application.</li>
-            <li>Accuracy scoring methodology validated against a small hand-checked sample before backfilling at scale.</li>
-            <li>The "model accuracy scoreboard" numbers are reproducible from public historic archives — anyone can rerun the scoring.</li>
+            <li>API responses inspected directly, never trusted from AI-generated code alone.</li>
+            <li>Pipeline results hand-checked with a separate script that pulls the raw forecast and station data.</li>
+            <li>Every score pinned to one clock time, 18:00 UTC, because time zones are an easy source of silent bugs.</li>
+            <li>Expected results written down before each scoring run, with limits that would signal a bug.</li>
+            <li>The scoring code is public. GFS and AIFS can be rescored from open archives, while WeatherNext needs Google BigQuery access.</li>
             <li>Iowa Mesonet's API silently excludes the end date from a requested date range — no error, just a missing day of ground truth. Manual comparison of expected versus returned record counts caught it.</li>
-            <li>Open-Meteo's AIFS archive retroactively revises historic forecasts without notice — scores computed one day could silently change the next. Comparing values across runs caught the drift and prompted switching WeatherNext to static pre-computed JSON rather than relying on a live archive.</li>
+            <li>Open-Meteo's AIFS archive retroactively revises historic forecasts without notice — scores computed one day could silently change the next. Comparing values across runs caught the drift. It also means the AIFS score above may not reproduce exactly.</li>
           </ul>
 
           <p>
@@ -706,8 +712,8 @@
             <p>
               Client-side JavaScript. Live forecasts from Open-Meteo (NWS for location/station
               lookup only). No backend. WeatherNext scores served from static JSON pre-computed
-              from BigQuery. Accuracy scoring runs over historic archives and observations;
-              reproducible from public APIs and committed static files.
+              from BigQuery. Accuracy scoring runs in the browser, over historic archives and
+              station observations.
             </p>
           </div>
           <div class="stack-categories">
@@ -773,10 +779,10 @@
             <p class="link-card-meta">ECMWF's published research</p>
             <span class="arrow">›</span>
           </a>
-          <a class="link-card" href="https://deepmind.google/blog/gencast-predicts-weather-and-the-risks-of-extreme-conditions-with-sota-accuracy/" target="_blank" rel="noopener">
+          <a class="link-card" href="https://developers.google.com/weathernext/guides/models-wn2" target="_blank" rel="noopener">
             <p class="link-card-label">Reading</p>
-            <p class="link-card-title">About DeepMind WeatherNext</p>
-            <p class="link-card-meta">DeepMind's GenCast research</p>
+            <p class="link-card-title">About WeatherNext 2</p>
+            <p class="link-card-meta">Google's model documentation</p>
             <span class="arrow">›</span>
           </a>
         </div>
