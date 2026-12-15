@@ -749,7 +749,7 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
           </p>
           <ul>
             <li>Loss-function tuning was the wrong tool — the issue was upstream of the model.</li>
-            <li>Cheap baseline checks (logistic regression on raw features) should precede expensive Transformer training. If a linear model can't learn the signal, the Transformer won't either.</li>
+            <li>Cheap baseline checks (logistic regression on raw features) should precede expensive Transformer training. If a linear model finds nothing, check the data before paying for a Transformer.</li>
             <li>The simulator itself is a piece of engineering — not a fixed dataset. Sensor degradation magnitudes, multi-sensor signatures per failure mode, and SNR targets are design decisions, not parameters to crank.</li>
           </ul>
         </div>
@@ -809,7 +809,7 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
           </div>
           <div class="stat">
             <p class="stat-number">8.92</p>
-            <p class="stat-label">Average RUL error in cycles (RMSE), down from 41.72 in v0.1.</p>
+            <p class="stat-label">Typical RUL error in cycles (RMSE), down from 41.72 in v0.1.</p>
           </div>
         </div>
         <p class="prose" style="max-width: 680px; color: var(--muted); font-size: 15px;">
@@ -827,9 +827,8 @@ anomaly = <span class="num">1</span> <span class="keyword">if</span> rul <= <spa
           <h2 style="margin-bottom: 28px;">Optimizing for the cost of being wrong.</h2>
           <p>
             A working model raised a sharper question: where do you set the decision threshold?
-            v0.2.0 defaulted to <code>argmax</code> (threshold 0.50), which optimizes balanced
-            accuracy. For jet engines that's the wrong objective — a missed failure and a false
-            alarm are not equally bad.
+            v0.2.0 defaulted to <code>argmax</code> (threshold 0.50), which treats a missed failure and
+            a false alarm as equally bad. For jet engines, they aren't.
           </p>
           <p>
             A missed failure can mean an in-flight engine event: aircraft on ground, secondary

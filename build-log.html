@@ -259,8 +259,8 @@
         <div class="progress-band">
           <div class="pb-top">
             <div class="pb-figure">
-              <span class="pb-pct" id="pbPct">0<span class="unit">%</span></span>
-              <span class="pb-cap" id="pbCap">complete</span>
+              <span class="pb-pct" id="pbPct"><span style="color:var(--ok)">✓</span></span>
+              <span class="pb-cap" id="pbCap">project complete</span>
             </div>
             <div class="pb-bars">
               <div class="bar-block">
@@ -292,7 +292,7 @@
             <div class="gap-metric"><div class="gm-num" id="faNum">—</div><p class="gm-lab" id="faLab">false-alarm rate</p></div>
           </div>
           <svg class="spark" id="spark" viewBox="0 0 420 170" role="img" aria-label="Faults caught: 1.2% for the simple baseline on day 4, 11.6% on day 6, 8.1% on day 7, 58.1% on day 8, and 58.0% on the final held-out test on day 10."></svg>
-          <p class="gap-note">Days 4 to 8 were measured on validation data, and day 10 on a held-out test set opened once. Day 4 is a simple statistical baseline, and the rest are the model, averaged over 3 training seeds. The jump on day 8 came from changing how the model's forecast errors were scored, not from changing the model. That version missed the false alarm cap by one healthy run, so I held it back until it passed on new data. A stronger baseline that accounts for the throttle caught 35.0% on the final test, and redlines caught 0%.</p>
+          <p class="gap-note">Days 4 to 8 were measured on validation data, and day 10 on a held-out test set opened once. Day 4 is a simple statistical baseline, and the rest are the model, averaged over 3 training seeds. The jump on day 8 came from changing how the model's forecast errors were scored, not from changing the model. That version missed the false alarm cap by one healthy run, so I held it back until it passed on new data. On day 9, the older method I had committed to caught 7.3% on a first test set and missed the false alarm cap by one run. A stronger baseline that accounts for the throttle caught 35.0% on the final test, and redlines caught 0%.</p>
         </div>
       </div>
     </section>
@@ -413,7 +413,7 @@
         tasks:[ ["Test-set lock and first test run","D9"],["Channel attribution","D9"],["Second test run and v1 release","D10"],["False alarm diagnostic, cause not found","D11"],["Demo replaying real runs","D12"] ] }
     ],
     decisions: [
-      { phase:"P0", chose:"Forecast 0.1 to 0.2 seconds ahead.", rejected:"Forecasting the very next sample, which a model can pass by copying the last value" },
+      { phase:"P0", chose:"Forecast 0.1 seconds ahead.", rejected:"Forecasting the very next sample, which a model can pass by copying the last value" },
       { phase:"P0", chose:"A 2% false alarm budget, fixed before any model existed.", rejected:"A 5% budget, which makes it too easy to catch more than a redline that never false-alarms" },
       { phase:"P2", chose:"Hide each channel's own history when scoring it.", rejected:"Letting a channel see itself, since the forecast simply follows a slow drift and misses the fault" },
       { phase:"P2", chose:"A pass bar with minimum recall and a false alarm cap.", rejected:"\"Beats the redline\", which one lucky catch could pass" },
