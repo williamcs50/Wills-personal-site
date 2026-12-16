@@ -496,7 +496,7 @@ td code{font-size:.83em}
 <tr><td><strong>Opcenter</strong> (MES)</td><td>the floor — dwell, cycle time, work-in-process</td><td>model input: dwell, cycle time, work-in-process</td></tr>
 <tr><td><strong>Epsilon3</strong> (procedures)</td><td>qualifications and requalifications, and when they run</td><td>held back from the model, used only to check flags</td></tr>
 </tbody></table></div>
-<p>The three model systems become <strong>six daily channels</strong>. Engineering changes are individual events, so they are turned into a running count over the last 20 working days. Requalifications stay out of the model completely. That way, when one lines up with a flag, it is independent evidence rather than something the model already saw (<a class="xref" href="#ch-14">Ch. 14</a>).</p>
+<p>The three model systems become <strong>six daily channels</strong>. Engineering changes are individual events, so they are turned into a running count over the last 20 working days. Requalifications stay out of the model completely. That way, when one lines up with a flag, it is evidence from a system the model never read (<a class="xref" href="#ch-14">Ch. 14</a>).</p>
 <p class="callout">The scheduling context — which procedures run when — lives in Epsilon3, a system the MRP never reads as a constraint.</p>
 
 </div>
@@ -516,7 +516,7 @@ td code{font-size:.83em}
 <div class="diagram">ECO churn  →  requalification  →  supplier variance  →  mill dwell  →  assembly waits, cost rises
 (Teamcenter)     (Epsilon3)         (Dynamics 365)      (Opcenter)      (surfaces elsewhere)</div>
 <p><strong>It starts in engineering.</strong> The barrel's design is still being resolved, so change orders on this part run above baseline. Teamcenter holds this as elevated ECO churn.</p>
-<p><strong>It reaches the supplier.</strong> Each change means part of the process has to be requalified, which Epsilon3 records. While that happens, the supplier becomes less <em>predictable</em>: deliveries arrive in lumps instead of evenly. Dynamics 365 records each receipt, and each one is within the acceptable window, so nothing flags.</p>
+<p><strong>It reaches the supplier.</strong> Each change means part of the process has to be requalified, which Epsilon3 records. While that happens, the supplier becomes less <em>predictable</em>: deliveries arrive in lumps instead of evenly, and it can also ship less until the disruption fades. Dynamics 365 records each receipt, and each one is within the acceptable window, so nothing flags.</p>
 <p><strong>It reaches the floor.</strong> Lumpy deliveries build a queue at milling, the bottleneck, and parts from a disrupted supplier need extra inspection, so cycle time drifts up a few percent. Opcenter holds this as creeping dwell.</p>
 <p class="callout">Every one of these signals is individually unremarkable. Most of the time, none crosses a threshold and every dashboard stays green.</p>
 <p>That is the point. The disturbance is one thing in the physical world, scattered across four partial representations that don't talk to each other. It is only legible as a single thing when the four are read together and in sequence. And it is not done — it has not yet surfaced where it will actually be noticed (<a class="xref" href="#ch-06">Ch. 06</a>).</p>
@@ -575,9 +575,9 @@ the first two delays are scheduled; everything after comes from the couplings</d
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The unit the model learns from is a <strong>stage</strong>: one part moving through the line, represented as 60 working days of signals from the systems. Each stage carries a <strong>label</strong> recording what actually happened — did it slip, by how much, where the trouble started, and which cells it affected.</p>
-<p>The label is never shown to the model. It exists only to grade the model's answers. At inference, the model sees only its six input channels — the outcome stays out.</p>
-<p>Stages are partitioned into non-overlapping <strong>splits</strong> — training, validation, calibration, and test — generated separately and kept apart, so that no stage used to fit the model is ever used to judge it. The calibration split earns its own keep later, making the confidence honest (<a class="xref" href="#ch-18">Ch. 18</a>); the test split was opened once. One kind of disturbance, a supplier slowly losing capacity, appears <em>only</em> in test, so it measures how the model handles trouble it never saw.</p>
+<p>The unit the model learns from is a <strong>stage</strong>: the assembly of one serial number, represented as 60 working days of signals from the systems. Each stage carries a <strong>label</strong> recording what actually happened — did it slip, by how much, where the trouble started, and which cells it affected.</p>
+<p>The label is never one of the model's inputs. During training, the model's answers are compared with whether each stage slipped, and that's how it learns. When it makes a prediction, it sees only its six input channels.</p>
+<p>Stages are partitioned into non-overlapping <strong>splits</strong> — training, validation, calibration, and test — generated separately and kept apart, so that no stage used to fit the model is ever used to judge it. The calibration split earns its own keep later, making the confidence honest (<a class="xref" href="#ch-18">Ch. 18</a>); the test split was measured once. One kind of disturbance, a supplier slowly losing capacity, appears <em>only</em> in test, so it measures how the model handles trouble it never saw.</p>
 <p class="callout">Everything the model knows about a disturbance lives inside the <em>shape</em> of six ordinary daily signals. Nothing is stored as a hint.</p>
 
 </div>
@@ -639,7 +639,7 @@ Epsilon3       requalifications  ───────────────�
 <div class="body">
 
 <p>A single system's reading is not meaningful in isolation. Supplier delivery scattering a little is unremarkable on its own — suppliers vary. Cycle time creeping up a few percent is unremarkable on its own — floors drift. Elevated change-order churn is unremarkable on its own — new designs churn.</p>
-<p>The signal is the <em>conjunction</em>, in order: churn up, then variance widening, then dwell creeping, then assembly waiting on parts — the same disturbance seen several times, from partial vantage points, none alarming alone.</p>
+<p>The signal is the <em>conjunction</em>, in order: churn up, then variance widening, then dwell creeping, then assembly waiting on parts — the same disturbance seen several times, from partial vantage points, none alarming alone. In testing, order mattered less than I expected (<a class="xref" href="#ch-22">Ch. 22</a>).</p>
 <p class="callout">The disturbance's meaning is <strong>relational</strong>, not self-contained. It exists only in how the systems move together.</p>
 <p>This is precisely why a per-system dashboard cannot catch it (<a class="xref" href="#ch-01">Ch. 01</a>) and why the systems must be read jointly. The mechanism this model uses to read them jointly — letting each system's signal be placed in the context of the others — is <strong>attention</strong> (<a class="xref" href="#ch-11">Ch. 11</a>).</p>
 
@@ -674,7 +674,7 @@ Epsilon3       requalifications  ───────────────�
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The forward output is the learned part. Trained on the history of past stages — each labeled by what actually happened to it — the transformer learns which <strong>joint early signatures</strong> tend to precede a schedule slip, such as dwell creeping while churn is up, none alarming alone. The output is an early flag: <em>this stage is developing the shape of stages that later slipped.</em></p>
+<p>The forward output is the learned part. Trained on the history of past stages — each labeled by what actually happened to it — the transformer learns which <strong>joint early signatures</strong> tend to precede a schedule slip, such as shifts in engineering changes and in work in progress at assembly, none alarming alone. The output is an early flag: <em>this stage is developing the shape of stages that later slipped.</em></p>
 <p class="callout">It reads as a probability of a future slip — not a fact, and not an alarm that a limit was crossed.</p>
 <p>It is worth being precise about what this is <em>not</em>. It is not demand forecasting — the mature, crowded thing most people mean by "AI in MRP." It forecasts a <em>schedule slip</em> from a factory's own internal, cross-system operating signals. That is a much less trodden claim, and it is the one this project is actually about.</p>
 <p>The prediction's honest weak point is stated where it belongs: earliness is only worth something if false positives are rare, and rarity is hardest to achieve on exactly the data-poor line where this matters most (<a class="xref" href="#ch-16">Ch. 16</a>).</p>
@@ -735,7 +735,7 @@ every flag is listed, marked as passed or not passed</div>
 
 <p>The churn that makes this problem painful is the same churn that makes it learnable. A stable line produces almost no decoupling events — nothing to learn from. A line where design and process are constantly moving generates drift as its normal condition, which means it also generates the labeled examples the model trains on.</p>
 <p>Training adjusts the model's parameters to reduce error against the labels, one small step at a time, over many passes — and stops once held-out error has gone five passes without improving, keeping the best version. Past that point, learning-the-pattern turns into memorizing-the-sample.</p>
-<p class="note"><span class="nl">The deepest risk</span>Because everything runs on synthetic streams (<a class="xref" href="#ch-07">Ch. 07</a>), the model could latch onto a quirk of the generator — a correlation real in the simulation but incidental to the world. It would look like signal in training and evaporate on a real feed. Guarding against that — disjoint splits, a test set touched once, a second disturbance held out until test — is the discipline the whole result depends on. The two disturbances still share some of the same path to the floor, so this shows the model handles a new <em>cause</em>, not a whole new kind of trouble.</p>
+<p class="note"><span class="nl">The deepest risk</span>Because everything runs on synthetic streams (<a class="xref" href="#ch-07">Ch. 07</a>), the model could latch onto a quirk of the generator — a correlation real in the simulation but incidental to the world. It would look like signal in training and evaporate on a real feed. Guarding against that — disjoint splits, a test set measured once, a second disturbance held out until test — is the discipline the whole result depends on. The two disturbances still share some of the same path to the floor, so this shows the model handles a new <em>cause</em>, not a whole new kind of trouble.</p>
 
 </div>
 <div class="ch-foot"><a href="#ch-14"><span class="n">Previous</span>← 14 · Corroboration</a><a href="#ch-16"><span class="n">Next</span>16 · Precision on Sparse Labels →</a></div>
@@ -855,7 +855,7 @@ every flag is listed, marked as passed or not passed</div>
 
 <p>This chapter adds no model, and it is still necessary — because the purpose is to get a human looking at the right place earlier than a dashboard would, and that fails entirely if the human cannot read the output.</p>
 <p>There is a symmetry worth stating. This system exists because a disturbance spread across four systems is unreadable to a per-system monitor. Hand a person four systems and a score and they face the same problem. <strong>The interface exists to do for the human what the model did for the data.</strong></p>
-<p>It is one scrolling view with two registers stacked. On top, a live 3D model of the plant — the physical floor, the ground the systems only describe — with a compact inference layer over it: an <em>advisory</em> (never a verdict) carrying the calibrated certainty, the three systems the model reads as tiles showing how much each drove the flag, Epsilon3 apart from them showing whether the gate passed, and the implicated zones lit in two roles — the elements the inference reads <em>from</em>, and the element it infers is <em>affected</em>, drawn as inferred rather than observed. Below, the analysis: a ranked queue of flagged events; for the selected one, the advisory in a sentence, a plain-language description in the honest correlational voice, and a recommended <em>place to look</em>; then the sources by attribution weight, the affected cell, and the planned finish against the range a slip would likely fall in.</p>
+<p>It is one scrolling view with two registers stacked. On top, a live 3D model of the plant — the physical floor, the ground the systems only describe — with a compact inference layer over it: an <em>advisory</em> (never a verdict) carrying the calibrated certainty, the three systems the model reads as tiles showing how much the flag leaned on each, Epsilon3 apart from them showing whether the gate passed, and the implicated zones lit in two roles — the elements the inference reads <em>from</em>, and the element it infers is <em>affected</em>, drawn as inferred rather than observed. Below, the analysis: a ranked queue of flagged events; for the selected one, the advisory in a sentence, a plain-language description in the honest correlational voice, and a recommended <em>place to look</em>; then the sources by attribution weight, the affected cell, and the planned finish against the range a slip would likely fall in.</p>
 <p class="callout">Presentation is a claim. An interface that shows "SN-9 — 64%" in large type has asserted a cause, whatever the footnote says.</p>
 <p>So the honest seams are built in, not appended: two outputs kept visually distinct (forward flag versus backward attribution), learned kept distinct from deterministic, importance from causation, inferred from observed. Each advisory also says whether it was flagged before the per-system dashboard's first alarm. Of the 260 in the replay, 203 were.</p>
 
@@ -875,7 +875,7 @@ every flag is listed, marked as passed or not passed</div>
 <p>Five constraints hold for this system, and were set before it was built:</p>
 <ol>
   <li><strong>It must beat the baseline it claims to beat.</strong> The system must catch cross-system, sub-threshold disturbances that per-system dashboards miss — on the same data.</li>
-  <li><strong>The data stays disjoint.</strong> Training, validation, calibration, and test splits are generated separately and kept apart. The test split was opened once. At inference, the model sees only the systems' signals — labels stay out.</li>
+  <li><strong>The data stays disjoint.</strong> Training, validation, calibration, and test splits are generated separately and kept apart. The test split was measured once. At inference, the model sees only the systems' signals — labels stay out.</li>
   <li><strong>Attribution indicates importance, not cause</strong> — and the output says so.</li>
   <li><strong>The system advises; it does not act.</strong> The existing planning stack keeps all authority over the schedule.</li>
   <li><strong>The advisory must be legible — and honest.</strong> An output a human cannot read, or reads as a harder claim than it is, will be ignored or will mislead. Legibility and honesty are one requirement.</li>
@@ -895,7 +895,7 @@ every flag is listed, marked as passed or not passed</div>
 </div></div><div class="ch-seam"></div>
 <div class="body">
 
-<p>The central claim was that reading the systems together catches slips a per-system dashboard misses. The rules for judging it were written down before any model existed: every method may flag about 5% of the stages that don't slip, and the test data is opened once.</p>
+<p>The central claim was that reading the systems together catches slips a per-system dashboard misses. The rules for judging it were written down before any model existed: every method may flag about 5% of the stages that don't slip, and the test data is measured once.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Slips caught on test</th><th>Trouble it trained on</th><th>Trouble it never saw</th></tr></thead>
 <tbody>
@@ -912,7 +912,7 @@ every flag is listed, marked as passed or not passed</div>
 <thead><tr><th>What I expected</th><th>What happened</th></tr></thead>
 <tbody>
 <tr><td>Reading systems together beats watching them apart</td><td>Held up</td></tr>
-<tr><td>Order and timing make attention the right tool</td><td>Mostly didn't: a model without attention tied it</td></tr>
+<tr><td>Order and timing make attention the right tool</td><td>Mostly didn't: a model without attention tied it, and shuffling the days cost only about 5 points on average on validation</td></tr>
 <tr><td>Attribution reveals the root cause</td><td>Didn't: it mostly points at symptoms (<a class="xref" href="#ch-13">Ch. 13</a>)</td></tr>
 <tr><td>A corroborating event makes flags much better</td><td>Barely, and at a high price (<a class="xref" href="#ch-14">Ch. 14</a>)</td></tr>
 <tr><td>Cost surfaces at a healthy-looking cell</td><td>Held up: found on 29 to 46% of caught slips, against under 2% of stages that didn't slip</td></tr>
@@ -935,8 +935,8 @@ every flag is listed, marked as passed or not passed</div>
 <tr><td><strong>Requalification</strong></td><td>A supplier or process being approved again after a change. Recorded in Epsilon3 and used only by the gate</td></tr>
 <tr><td><strong>Propagation</strong></td><td>One root cause moving through systems in sequence and surfacing where it did not start</td></tr>
 <tr><td><strong>Generator</strong></td><td>The process-model code producing simulated four-system streams; couplings carry an injected root disturbance</td></tr>
-<tr><td><strong>Stage</strong></td><td>One part's full multivariate history through the line — the unit the model learns from</td></tr>
-<tr><td><strong>Label</strong></td><td>Recorded outcome of a stage (slip, magnitude, downstream anomalies) — used only for grading, never shown to the model</td></tr>
+<tr><td><strong>Stage</strong></td><td>The assembly of one serial number, represented as 60 working days of signals — the unit the model learns from</td></tr>
+<tr><td><strong>Label</strong></td><td>Recorded outcome of a stage (slip, magnitude, downstream anomalies) — used to train and grade the model, never shown as an input</td></tr>
 <tr><td><strong>Split</strong></td><td>A non-overlapping group of stages: training / validation / calibration / test</td></tr>
 <tr><td><strong>Multivariate sequence</strong></td><td>Per-step vectors over time; three systems read as one ordered sequence</td></tr>
 <tr><td><strong>Attention</strong></td><td>The operation letting each element weigh its learned, data-computed relevance to every other</td></tr>

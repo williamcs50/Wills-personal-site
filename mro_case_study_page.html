@@ -727,7 +727,7 @@
             A trained transformer reads three of the systems as one sequence per stage: receipt timing and
             variance from Dynamics 365, dwell, cycle time and WIP from Opcenter, and engineering change
             (ECO) churn from Teamcenter. The fourth, Epsilon3, is kept from the model on purpose, so its
-            requalification events can check a flag independently. The model gives a prediction looking
+            requalification events can check a flag with evidence the model never read. The model gives a prediction looking
             forward and an explanation looking backward.
           </p>
 
@@ -739,7 +739,8 @@
           <h3>A forward prediction &mdash; the learned part</h3>
           <p>
             Trained on the history of past stages, each labeled by what actually happened, the model learns which
-            <em>early patterns</em> tend to come before a schedule slip, such as dwell creeping while churn is up,
+            <em>early patterns</em> tend to come before a schedule slip, such as shifts in engineering
+            changes and in work in progress at assembly,
             none alarming alone. The output is an early flag &mdash; <em>this stage
             is developing the shape of stages that later slipped.</em> Not demand forecasting; a schedule slip
             forecast from the factory&rsquo;s own internal, cross-system operating signals.
@@ -811,7 +812,7 @@
           <h3 style="margin-top: 40px;">Five commitments</h3>
           <ul>
             <li><strong>Beat the baseline it claims to beat.</strong> Catch cross-system, sub-threshold disturbances the per-system dashboards miss &mdash; on the same data.</li>
-            <li><strong>The data stays disjoint.</strong> Train / validation / calibration / test generated separately and kept apart; the test split touched once; labels never shown at inference.</li>
+            <li><strong>The data stays disjoint.</strong> Train / validation / calibration / test generated separately and kept apart; the test split measured once; labels never shown at inference.</li>
             <li><strong>Attribution indicates importance, not cause</strong> &mdash; and the output says so.</li>
             <li><strong>The system advises; it does not act.</strong> The existing planning stack keeps all authority over the schedule.</li>
             <li><strong>The advisory must be legible &mdash; and honest.</strong> An output a human cannot read, or reads as a harder claim than it is, is worse than none.</li>
@@ -859,7 +860,7 @@
         <h2 style="max-width: 22ch; margin-bottom: 16px;">It beats the dashboard. So does something simpler.</h2>
         <p class="lede" style="max-width: 60ch; margin-bottom: 36px; color: var(--ink-2);">
           Share of schedule slips caught, with every method tuned to flag about 5% of the stages
-          that didn&rsquo;t slip. I set the rules before any model existed and opened the test data once.
+          that didn&rsquo;t slip. I set the rules before any model existed and measured on the test data once.
         </p>
         <div class="stats">
           <div class="stat">
@@ -884,8 +885,9 @@
           </p>
           <h3>What didn&rsquo;t hold up</h3>
           <ul>
-            <li><strong>The main result is close to the line.</strong> The same check against the dashboard failed on validation data before it passed on test.</li>
-            <li><strong>Attribution points at symptoms, not the root.</strong> It named the system where the trouble started in only 12 to 37% of the slips caught, and never for the supplier disturbance. Usually it named Opcenter, where the trouble shows up.</li>
+            <li><strong>The main result is close to the line.</strong> The same check against the dashboard failed on validation data before it passed on test. Even the best seed caught fewer than half.</li>
+            <li><strong>Order mattered less than I expected.</strong> Shuffling each stage&rsquo;s days cost about 5 points on average on validation, and one seed improved.</li>
+            <li><strong>Attribution points at symptoms, not the root.</strong> It named the system where the trouble started in only 12 to 37% of the slips caught, and never for the supplier disturbance. That&rsquo;s partly my generator&rsquo;s doing, since it barely shows that problem in the system where it starts. Usually it named Opcenter, where the trouble shows up.</li>
             <li><strong>Confidence didn&rsquo;t transfer.</strong> It was well calibrated on the disturbance the model trained on, but too low on the new one.</li>
             <li><strong>Requiring a corroborating event barely helped.</strong> It raised the share of flags that were real from about 44% to 49%, but dropped nearly half of the slips caught.</li>
           </ul>
@@ -932,7 +934,7 @@
           <div class="ui-beat">
             <p class="bn">03</p>
             <h3>Systems, weighted</h3>
-            <p>Three tiles show how much each system the model reads drove the flag. Epsilon3 sits apart, because only the corroboration check reads it.</p>
+            <p>Three tiles show how much the flag leaned on each system the model reads. Epsilon3 sits apart, because only the corroboration check reads it.</p>
           </div>
           <div class="ui-beat">
             <p class="bn">04</p>
